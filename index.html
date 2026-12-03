@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Dein Adventslos 🎄</title>
+<meta property="og:title" content="Dein Adventslos 🎄">
+<meta property="og:description" content="Heute wartet ein neues Türchen">
+<style>body{margin:0;height:100vh;display:grid;place-items:center;background:#7a1020;color:#f6e7c1;font:600 18px -apple-system,system-ui,sans-serif}</style>
+<script>
+// Türchen, die schon hochgeladen sind:
+var DOORS=[3];
+var d=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Berlin'}));
+var day=(d.getMonth()===11)?d.getDate():(d.getMonth()===0?24:1);
+var open=DOORS.filter(function(n){return n<=day});
+var n=open.length?open[open.length-1]:DOORS[0];
+location.replace('./'+String(n).padStart(2,'0')+'/');
+</script></head>
+<body>Einen Moment… 🎄</body></html>
