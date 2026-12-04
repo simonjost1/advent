@@ -305,13 +305,13 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
 const field=$('field'),foil=$('foil'),symbols=$('symbols'),msg=$('msg'),again=$('again'),claim=$('claim'),lastEl=$('last'),game=$('game'),prize=$('prize'),top=$('top'),sub=$('sub');
 const fx=foil.getContext('2d');
-const KEY='advent-4-v2';
+const KEY='advent-4-v3';
 const SF='-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Inter,system-ui,sans-serif';
 
 const gift='<div class="sym"><div class="giftwrap"><img class="gift" src="geschenk-gold.png" alt="Geschenk"><span class="shine"></span></div></div>';
 window.TEARS=[[40.7,35.9],[53,36.3],[40.7,35.9],[53,36.3]];
 const MISS='<div class="sym"><svg class="bigx" viewBox="0 0 80 80" aria-hidden="true"><path d="M14 14 L66 66 M66 14 L14 66" stroke="#e0243f" stroke-width="11" stroke-linecap="round"/></svg><div class="cry" id="cry"><img src="dorsa-klar.png" alt="Niete">'+(window.TEARS||[]).map((t,k)=>'<span class="drop" style="left:'+t[0]+'%;top:'+t[1]+'%;animation-delay:'+(k*.35)+'s"></span>').join('')+'</div></div>';
-const ROUND1=[gift,gift,MISS];
+const ROUND1=[gift,MISS,gift];
 const ROUND2=[gift,gift,gift];
 
 let round=1,done=false,drawing=false,prev=null,checks=0,sample=[];
@@ -350,7 +350,7 @@ const reveal=()=>{
   if(done)return;done=true;setTimeout(showBack,0);foil.classList.add('gone');$('sheen').hidden=true;
   top.hidden=true;sub.hidden=true;
   scratchLevel(0);
-  if(round===1){const sym=symbols.children[2]&&symbols.children[2].querySelector('.sym');if(sym)sym.classList.add('revealed');
+  if(round===1){const sym=symbols.children[1]&&symbols.children[1].querySelector('.sym');if(sym)sym.classList.add('revealed');
     kissTimers.push(setTimeout(()=>{const c=$('cry');if(c)c.classList.add('show');whimperNode=playSample('whimper',.03)||null},900));
     msg.textContent='Leider verloren!';again.hidden=false;setPhase('lose');gameOver();kissTimers.push(setTimeout(kissScene,3300));}
   else{lastEl.hidden=true;msg.textContent='Yay, du hast gewonnen!';claim.hidden=false;$('pola').hidden=true;startBarks();setPhase('win');winSfx();setTimeout(winTune,350);
