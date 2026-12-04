@@ -235,6 +235,11 @@ body.won .badge3{display:grid;place-items:center;width:clamp(38px,5.2svh,46px);a
 .back[hidden]{display:none}
 .back svg{width:20px;height:20px}
 .back:active{transform:scale(.92)}
+.cafetag{position:absolute;left:10px;bottom:10px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.88);color:#1f4d2b;font:700 12px/1.2 Georgia,'Times New Roman',serif;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 4px 12px rgba(0,0,0,.18);-webkit-backdrop-filter:none}
+body.won .dish{height:clamp(110px,25svh,290px)!important}
+@media (max-height:720px){body.won .dish{height:19svh!important}}
+.sub4{margin:-10px 0 -4px;text-align:center;font-size:14px;line-height:1.35}
+.sub4 span{font-size:12px;opacity:.65}
 </style>
 </head>
 <body>
@@ -265,9 +270,9 @@ body.won .badge3{display:grid;place-items:center;width:clamp(38px,5.2svh,46px);a
     </div>
 
     <div class="prize" id="prize" hidden>
-      <div class="dishwrap"><img class="dish" src="matcha-date.webp" alt="Simon und Dorsa beim Matcha auf der Couch" style="object-position:50% 38%"></div>
+      <div class="dishwrap"><img class="dish" src="matcha-date.webp" alt="Simon und Dorsa beim Matcha auf der Couch" style="object-position:50% 72%"><span class="cafetag">179 Coffee Bar</span></div>
       <h2>1x Matcha-Date</h2>
-      <p style="margin:-10px 0 -4px;text-align:center;font-size:13px;opacity:.75">im 179 Coffee Bar, Schönhauser Allee 69 🍵</p>
+      <p class="sub4">im besten Matcha-Café der Nachbarschaft 🍵<br><span>179 Coffee Bar · Schönhauser Allee 69</span></p>
       <div class="pick">
         <p class="q">Wann gehen wir Matcha trinken?</p>
         <p class="ask" id="ask">Datum auswählen</p>
