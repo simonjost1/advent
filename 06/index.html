@@ -252,7 +252,7 @@ body.won .dish{height:clamp(110px,25svh,290px)!important}
 @keyframes wSad{0%,100%{transform:rotate(0)}50%{transform:rotate(-4deg) translateY(2%)}}
 @media(prefers-reduced-motion:reduce){.watcher img{animation:none!important}}
 .nwrap{position:relative;display:inline-block}
-.nhat{position:absolute;width:.78em;left:50%;top:-.36em;transform:translateX(-40%) rotate(-6deg);filter:drop-shadow(0 2px 3px rgba(0,0,0,.25));pointer-events:none}
+.nhat{position:absolute;width:.78em;left:50%;top:-.36em;transform:translateX(-29%) rotate(-4deg);filter:drop-shadow(0 2px 3px rgba(0,0,0,.25));pointer-events:none}
 body.won .nhat{display:none}
 </style>
 </head>
@@ -333,7 +333,7 @@ let cellS=[],reacted=new Set(),wTimer=null;
 const wSet=(img,cls)=>{const w=$('pola'),i=$('wimg');if(!w||!i)return;clearTimeout(wTimer);i.src='ch-'+img+'.webp';w.classList.remove('in','happy','sad');void w.offsetWidth;if(cls)w.classList.add(cls)};
 const cellCheck=()=>{const data=fx.getImageData(0,0,foil.width,foil.height).data;cellS.forEach((arr,idx)=>{if(reacted.has(idx)||!arr.length)return;let c=0;for(const k of arr){if(data[k]<40)c++}
   if(c/arr.length>.3){reacted.add(idx);const isMiss=!!symbols.children[idx].querySelector('.bigx');
-    if(isMiss){wSet('sad','sad')}else if(!$('pola').classList.contains('sad')){wSet('happy','happy');playSample('hop',.025,1.1);wTimer=setTimeout(()=>{if(!$('pola').classList.contains('sad'))wSet('watch','')},2200)}}})};
+    if(isMiss){wSet('sad','sad');playSample('dsad',.12)}else if(!$('pola').classList.contains('sad')){wSet('happy','happy');if(!playSample('dhappy',.12))playSample('hop',.025,1.1);wTimer=setTimeout(()=>{if(!$('pola').classList.contains('sad'))wSet('watch','')},2200)}}})};
 
 const paintFoil=()=>{
   const r=field.getBoundingClientRect(),d=devicePixelRatio||1;
@@ -442,7 +442,7 @@ sendA.addEventListener('click',e=>{
 /* sound: off by default; chill loop only while scratching, retro jingles for lose and win */
 let ac=null,master=null,soundOn=false,phase='scratch',music=null;
 const SAMPLES={};
-const loadSamples=()=>{['kiss','scratch','whimper','growl','hop','pick','drum','sparkle','shim'].forEach(n=>{fetch('sfx-'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>new Promise((res,rej)=>ac.decodeAudioData(b,res,rej))).then(buf=>{SAMPLES[n]=buf}).catch(()=>{})})};
+const loadSamples=()=>{['kiss','scratch','whimper','growl','hop','pick','drum','sparkle','shim','dhappy','dsad'].forEach(n=>{fetch('sfx-'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>new Promise((res,rej)=>ac.decodeAudioData(b,res,rej))).then(buf=>{SAMPLES[n]=buf}).catch(()=>{})})};
 const playSample=(n,vol=1,rate=1)=>{if(!ac||!soundOn||!SAMPLES[n])return false;const b=ac.createBufferSource();b.buffer=SAMPLES[n];b.playbackRate.value=rate;const g=ac.createGain();g.gain.value=vol;b.connect(g);g.connect(master);b.start();return {src:b,gain:g}};
 let whimperNode=null;
 const stopWhimper=()=>{if(whimperNode&&ac){try{whimperNode.gain.gain.setTargetAtTime(0,ac.currentTime,.05);whimperNode.src.stop(ac.currentTime+.3)}catch(e){}}whimperNode=null};
