@@ -251,20 +251,23 @@ body.won .dish{height:clamp(110px,25svh,290px)!important}
 @keyframes wHop{from{transform:translateY(0)}to{transform:translateY(-16%) rotate(-3deg)}}
 @keyframes wSad{0%,100%{transform:rotate(0)}50%{transform:rotate(-4deg) translateY(2%)}}
 @media(prefers-reduced-motion:reduce){.watcher img{animation:none!important}}
+.nwrap{position:relative;display:inline-block}
+.nhat{position:absolute;width:.62em;left:-.16em;top:-.32em;transform:rotate(-14deg);filter:drop-shadow(0 2px 2px rgba(0,0,0,.18));pointer-events:none}
+body.won .nhat{display:none}
 </style>
 </head>
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
 <main>
   <header class="top" id="top">
-    <p class="date">Sonntag, 6. Dezember · Nikolaus</p>
-    <h1>Frohen Nikolaus,<br>mein Schatz 🎅</h1>
+    <p class="date">Sonntag, 6. Dezember</p>
+    <h1>Hallo,<br>mein Schatz</h1>
   </header>
 
   <section class="ticket" aria-label="Rubbellos Türchen 6">
     <div class="band"><span>Adventslos</span><span class="badge3" aria-label="Türchen 6">6</span><span>Nr. 06 / 24</span></div>
     <div class="head">
-      <span class="num">6</span>
+      <span class="num"><span class="nwrap">6<svg class="nhat" viewBox="0 0 64 52" aria-hidden="true"><path d="M8 40 C14 18 30 4 50 8 C56 10 58 18 56 28 C52 22 46 20 40 22 C34 26 30 34 28 42 Z" fill="#d62038"/><path d="M8 40 C14 18 30 4 50 8" fill="none" stroke="#a5122a" stroke-width="2" opacity=".5"/><rect x="2" y="36" width="34" height="11" rx="5.5" fill="#fff" transform="rotate(-8 19 41)"/><circle cx="56" cy="30" r="6.5" fill="#fff"/></svg></span></span>
       <p class="sub" id="sub">Bitte rubbeln</p>
     </div>
 
@@ -281,9 +284,9 @@ body.won .dish{height:clamp(110px,25svh,290px)!important}
     </div>
 
     <div class="prize" id="prize" hidden>
-      <div class="dishwrap"><img class="dish" src="massage.webp" alt="Simon massiert Dorsa den Nacken" style="object-position:50% 35%"></div>
-      <h2>1x Massage</h2>
-      <p class="sub4">Rücken &amp; Nacken, 30 Minuten nur für dich 💆‍♀️<br><span>mit warmem Öl, Kerzen und ganz viel Zeit</span></p>
+      <div class="dishwrap"><img class="dish" src="massage.webp" alt="Simon massiert Dorsa den Nacken" style="object-position:50% 58%"></div>
+      <h2>Rücken-Nacken-Massage</h2>
+      <p class="sub4">30 Minuten</p>
       <div class="pick">
         <p class="q">Wann darf ich dich massieren?</p>
         <p class="ask" id="ask">Datum auswählen</p>
