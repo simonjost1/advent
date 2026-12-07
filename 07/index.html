@@ -259,12 +259,12 @@ body.won .dish{height:clamp(110px,25svh,290px)!important}
 .watcher.party{height:clamp(150px,25svh,250px);align-items:flex-end;margin-top:10px}
 .watcher.party .wbox{height:64%;animation:wParty .9s ease-in-out infinite}
 .watcher.party .pt{display:block}
-.watcher.party .pt-d{animation:ptInL .7s cubic-bezier(.3,1.35,.5,1) both,ptHop .9s ease-in-out .7s infinite}
-.watcher.party .pt-s{animation:ptInR .7s cubic-bezier(.3,1.35,.5,1) .15s both,ptHop .9s ease-in-out 1.3s infinite}
+.watcher.party .pt-d{animation:ptInL .8s cubic-bezier(.25,1.2,.5,1) both,ptHop 1.1s ease-in-out .8s infinite}
+.watcher.party .pt-s{animation:ptInR .8s cubic-bezier(.25,1.2,.5,1) .15s both,ptHop 1.1s ease-in-out 1.4s infinite}
 @keyframes wParty{0%,100%{transform:translateY(0) scale(1,1)}15%{transform:translateY(0) scale(1.06,.92)}50%{transform:translateY(-22%) rotate(-4deg)}85%{transform:translateY(0) scale(1.04,.95)}}
 @keyframes ptInL{from{transform:translateX(-150%) rotate(-10deg);opacity:0}to{transform:none;opacity:1}}
 @keyframes ptInR{from{transform:translateX(150%) rotate(10deg);opacity:0}to{transform:none;opacity:1}}
-@keyframes ptHop{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6%) rotate(-1.5deg)}}
+@keyframes ptHop{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-2.5%) rotate(-.6deg)}}
 .claim .charlie{display:none}
 .claim{margin-top:14px}
 .btn.pressed{transform:scale(.94);filter:brightness(.85);transition:transform .08s,filter .08s}
