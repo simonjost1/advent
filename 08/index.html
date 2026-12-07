@@ -238,7 +238,7 @@ body.won .badge3{display:grid;place-items:center;width:clamp(38px,5.2svh,46px);a
 .back:active{transform:scale(.92)}
 .cafelogo{position:absolute;left:10px;bottom:10px;width:clamp(44px,12svh,72px);height:auto;aspect-ratio:1;border-radius:12px;border:2px solid rgba(255,255,255,.9);box-shadow:0 6px 16px rgba(0,0,0,.28)}
 body.won .dish{height:clamp(110px,25svh,290px)!important}
-@media (max-height:720px){body.won .dish{height:20.5svh!important}body.won .grid button{height:clamp(22px,3.6svh,30px)!important}}
+@media (max-height:720px){body.won .dish{height:19.2svh!important}body.won .grid button{height:clamp(22px,3.6svh,30px)!important}}
 @media (min-height:721px){body.won .dish{height:clamp(150px,29svh,300px)!important}body.won .grid button{height:clamp(24px,3.5svh,34px)!important}}
 .sub4{margin:-10px 0 -4px;text-align:center;font-size:14px;line-height:1.35}
 .sub4 span{font-size:13px;opacity:.7}
@@ -314,8 +314,8 @@ body.won .dish{height:clamp(110px,25svh,290px)!important}
 
     <div class="prize" id="prize" hidden>
       <div class="dishwrap"><img class="dish" src="kirschbluete.webp" alt="Simon und Dorsa unter Kirschblüten" style="object-position:50% 60%"></div>
-      <h2 style="font-size:clamp(22px,6.6vw,28px);white-space:nowrap">Kirschblüten-Date</h2>
-      <p class="sub4">Gärten der Welt</p>
+      <h2 style="font-size:clamp(18px,5.3vw,24px);white-space:nowrap">Spaziergang unter Kirschblüten</h2>
+      <p class="sub4">in den Gärten der Welt, Berlin<br><span>Im April blühen dort die Kirschbäume, und wir schlendern zusammen drunter durch 🌸</span></p>
       <div class="pick">
         <p class="q">Wann gehen wir unter die Kirschblüten?</p>
         <p class="ask" id="ask">Datum auswählen</p>
@@ -349,7 +349,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
 const field=$('field'),foil=$('foil'),symbols=$('symbols'),msg=$('msg'),again=$('again'),claim=$('claim'),lastEl=$('last'),game=$('game'),prize=$('prize'),top=$('top'),sub=$('sub');
 const fx=foil.getContext('2d');
-const KEY='advent-8-v1';
+const KEY='advent-8-v2';
 const SF='-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Inter,system-ui,sans-serif';
 
 const gift='<div class="sym"><div class="giftwrap"><img class="gift" src="geschenk-gold.png" alt="Geschenk"><span class="shine"></span></div></div>';
@@ -358,7 +358,7 @@ const MISS='<div class="sym"><svg class="bigx" viewBox="0 0 80 80" aria-hidden="
 const ROUND1=[gift,gift,MISS];
 const ROUND2=[gift,MISS,gift];
 const ROUND3=[gift,gift,gift];
-const ROUNDS=[ROUND1,ROUND2,ROUND3];
+const ROUNDS=[ROUND1,ROUND3];
 
 let round=1,done=false,drawing=false,prev=null,checks=0,sample=[];
 let cellS=[],reacted=new Set(),wTimer=null;
@@ -405,11 +405,11 @@ const reveal=()=>{
   if(done)return;done=true;setTimeout(showBack,0);foil.classList.add('gone');$('sheen').hidden=true;
   top.hidden=true;sub.hidden=true;
   scratchLevel(0);
-  if(round<3){const wasSad=$('pola').classList.contains('sad');wSet('sad','sad');$('pola').classList.add('weep');if(!wasSad)playSample('dsad',.12);
+  if(round<2){const wasSad=$('pola').classList.contains('sad');wSet('sad','sad');$('pola').classList.add('weep');if(!wasSad)playSample('dsad',.12);
     const bx=symbols.querySelector('.bigx');if(bx)bx.parentNode.classList.add('revealed');
     const pr=$('pola').getBoundingClientRect();if(pr.bottom>innerHeight)scrollBy({top:pr.bottom-innerHeight+16,behavior:'smooth'});
     msg.textContent=round===1?'Leider verloren!':'Oh nein, schon wieder eine Niete!';again.hidden=false;setPhase('lose');gameOver();
-    const who=round===1?'simon':'dorsa';kissTimers.push(setTimeout(()=>charlieKiss(who),1800));}
+    kissTimers.push(setTimeout(()=>charlieKiss('simon'),1800));kissTimers.push(setTimeout(()=>charlieKiss('dorsa'),1950));}
   else{lastEl.hidden=true;msg.textContent='Yay, du hast gewonnen!';claim.hidden=false;wSet('happy','party');if(!playSample('dhappy',.12))playSample('hop',.03);setTimeout(()=>{const pr=$('pola').getBoundingClientRect();if(pr.bottom>innerHeight)scrollBy({top:pr.bottom-innerHeight+16,behavior:'smooth'})},250);startBarks();setPhase('win');winSfx();setTimeout(winTune,350);
     try{localStorage.setItem(KEY,'won')}catch(e){}
     if(!reduce){burst();rain()}}
@@ -420,7 +420,7 @@ foil.addEventListener('pointermove',e=>{if(!drawing||done)return;const p=pos(e);
 const stop=()=>{scratchLevel(0);if(!drawing)return;drawing=false;if(cleared()>.56)reveal();};
 foil.addEventListener('pointerup',stop);foil.addEventListener('pointercancel',stop);
 
-again.addEventListener('click',()=>{clearKiss();sfx('tap');setPhase('scratch');setTimeout(()=>{const p=$('pola').getBoundingClientRect();if(p.bottom>innerHeight)scrollBy({top:p.bottom-innerHeight+16,behavior:'smooth'})},120);again.hidden=true;msg.textContent='';lastEl.hidden=round+1!==3;setRound(round+1);});
+again.addEventListener('click',()=>{clearKiss();sfx('tap');setPhase('scratch');setTimeout(()=>{const p=$('pola').getBoundingClientRect();if(p.bottom>innerHeight)scrollBy({top:p.bottom-innerHeight+16,behavior:'smooth'})},120);again.hidden=true;msg.textContent='';lastEl.hidden=round+1!==2;setRound(round+1);});
 let barkTimer=null;
 const startBarks=()=>{clearInterval(barkTimer);const c=$('charlie');if(!c)return;c.querySelectorAll('.cbody,.cstand,.cjump,.cshadow').forEach(el=>{el.style.animation='none';void el.offsetWidth;el.style.animation=''});
   let n=0;const first=1+Math.floor(Math.random()*2),growls=new Set([first]);if(Math.random()<.6)growls.add(first+3+Math.floor(Math.random()*4));
@@ -620,7 +620,7 @@ const charlieClick=()=>{if(again.hidden||$('pola').hidden)return;const wb=docume
   T({t:4200,fn:()=>{d.classList.remove('hold','fade');again.classList.remove('lift');pola.classList.remove('solo');(window._cAns||[]).forEach(a=>a.cancel());window._cAns=[];again.click()}});
 };
 let won=false;try{won=localStorage.getItem(KEY)==='won'}catch(e){}
-const showPrize=()=>{showPrizeBase();step=4;showBack()};
+const showPrize=()=>{showPrizeBase();step=3;showBack()};
 /* back: one step back, and that step starts fresh */
 const goStep=n=>{
   clearKiss();clearInterval(barkTimer);revealing=false;
@@ -632,10 +632,10 @@ const goStep=n=>{
   msg.textContent='';again.hidden=true;claim.hidden=true;foil.classList.remove('gone');
   const p=$('pola');p.classList.remove('pop');
   if(n===1){top.hidden=false;sub.hidden=false;lastEl.hidden=true;p.hidden=true}
-  else{top.hidden=true;sub.hidden=true;lastEl.hidden=n!==3;p.hidden=false}
+  else{top.hidden=true;sub.hidden=true;lastEl.hidden=n!==2;p.hidden=false}
   setRound(n);scrollTo({top:0});
 };
-$('back').addEventListener('click',()=>{sfx('tap');goStep(step===4?3:step>1?(done?step:step-1):1)});
+$('back').addEventListener('click',()=>{sfx('tap');goStep(step===3?2:step>1?(done?step:step-1):1)});
 const start=()=>{if(won){phase='win';showPrize();}else setRound(1);};
 if(document.readyState==='complete')start();else addEventListener('load',start);
 new ResizeObserver(()=>{if(!done&&!won&&!game.hidden&&symbols.children.length)paintFoil()}).observe(field);
