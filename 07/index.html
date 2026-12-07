@@ -267,7 +267,13 @@ body.won .dish{height:clamp(110px,25svh,290px)!important}
 @keyframes ptHop{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-2.5%) rotate(-.6deg)}}
 .claim .charlie{display:none}
 .claim{margin-top:14px}
-.btn.pressed{transform:scale(.94);filter:brightness(.85);transition:transform .08s,filter .08s}
+.btn.pressed{transform:scale(.93);filter:brightness(.82);transition:transform .08s,filter .08s}
+.btn.lift{position:relative;z-index:6}
+.dim.hold{display:block;position:fixed;inset:0;z-index:5;pointer-events:none;opacity:1;animation:dimHold .6s ease-out both;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);background:rgba(0,0,0,.22)}
+.dim.hold.fade{animation:dimOut .35s ease-in both}
+@keyframes dimHold{from{opacity:0}to{opacity:1}}@keyframes dimOut{from{opacity:1}to{opacity:0}}
+.watcher.solo{z-index:7}
+.watcher.solo .wbox{filter:drop-shadow(0 14px 18px rgba(0,0,0,.45))}
 .watcher.weep .tears{display:block}
 .watcher .drop{width:5.5%}
 @keyframes pant{from{transform:scale(1,1)}to{transform:scale(1.012,.985)}}
@@ -357,9 +363,11 @@ const ROUNDS=[ROUND1,ROUND2,ROUND3];
 let round=1,done=false,drawing=false,prev=null,checks=0,sample=[];
 let cellS=[],reacted=new Set(),wTimer=null;
 const wSet=(img,cls)=>{const w=$('pola'),i=$('wimg');if(!w||!i)return;clearTimeout(wTimer);i.src='ch-'+img+'.webp';w.classList.remove('in','happy','sad','weep','party');void w.offsetWidth;if(cls)w.classList.add(cls)};
-const cellCheck=()=>{const data=fx.getImageData(0,0,foil.width,foil.height).data;cellS.forEach((arr,idx)=>{if(reacted.has(idx)||!arr.length)return;let c=0;for(const k of arr){if(data[k]<40)c++}
-  if(c/arr.length>.3){reacted.add(idx);const isMiss=!!symbols.children[idx].querySelector('.bigx');
-    if(isMiss){wSet('sad','sad');playSample('dsad',.12)}else if(!$('pola').classList.contains('sad')){wSet('happy','happy');if(!playSample('dhappy',.12))playSample('hop',.025,1.1);wTimer=setTimeout(()=>{if(!$('pola').classList.contains('sad'))wSet('watch','')},2200)}}})};
+const cellCheck=()=>{if(done)return;const data=fx.getImageData(0,0,foil.width,foil.height).data;let missOpen=false;cellS.forEach((arr,idx)=>{if(!arr.length)return;let c=0;for(const k of arr){if(data[k]<40)c++}
+  const ratio=c/arr.length,isMiss=!!symbols.children[idx].querySelector('.bigx');if(isMiss&&ratio>.5)missOpen=true;if(reacted.has(idx))return;
+  if(ratio>.3){reacted.add(idx);
+    if(isMiss){wSet('sad','sad');playSample('dsad',.12)}else if(!$('pola').classList.contains('sad')){wSet('happy','happy');if(!playSample('dhappy',.12))playSample('hop',.025,1.1);wTimer=setTimeout(()=>{if(!$('pola').classList.contains('sad'))wSet('watch','')},2200)}}});
+  if(missOpen){drawing=false;scratchLevel(0);reveal()}};
 
 const paintFoil=()=>{
   const r=field.getBoundingClientRect(),d=devicePixelRatio||1;
@@ -555,7 +563,7 @@ const smack=()=>{if(!ac||!soundOn)return;if(playSample('kiss',.03))return;const 
     n.connect(bp);bp.connect(g);g.connect(master);n.start(t+o);
     const s=ac.createOscillator(),sg=ac.createGain();s.type='sine';s.frequency.setValueAtTime(k?520:380,t+o);s.frequency.exponentialRampToValueAtTime(k?1300:950,t+o+.05);
     sg.gain.setValueAtTime(0,t+o);sg.gain.linearRampToValueAtTime(k?.07:.1,t+o+.006);sg.gain.exponentialRampToValueAtTime(.0001,t+o+.07);s.connect(sg);sg.connect(master);s.start(t+o);s.stop(t+o+.09)})};
-const clearKiss=()=>{stopWhimper();kissTimers.forEach(clearTimeout);kissTimers=[];kisser.hidden=true;kisser.classList.remove('lean');const kd=$('kisserD');kd.hidden=true;kd.classList.remove('lean');if(window._cAn){try{window._cAn.cancel()}catch(e){}window._cAn=null}again.classList.remove('pressed');document.querySelectorAll('.heart').forEach(h=>h.remove())};
+const clearKiss=()=>{stopWhimper();kissTimers.forEach(clearTimeout);kissTimers=[];kisser.hidden=true;kisser.classList.remove('lean');const kd=$('kisserD');kd.hidden=true;kd.classList.remove('lean');(window._cAns||[]).forEach(x=>{try{x.cancel()}catch(e){}});window._cAns=[];again.classList.remove('pressed','lift');$('pola').classList.remove('solo');$('dim').classList.remove('hold','fade');document.querySelectorAll('.heart').forEach(h=>h.remove())};
 const kissScene=()=>{stopWhimper();
   const img=document.querySelector('.cry img');if(!img)return;const r=img.getBoundingClientRect();if(!r.width)return;
   const cx=r.left+r.width*.63,cy=r.top+r.height*.40;            // Dorsa's cheek on the right side
@@ -592,12 +600,25 @@ const charlieKiss=who=>{const k=KISS[who],el=$(k.el),img=$('wimg');if(!el||!img|
   else kissTimers.push(setTimeout(()=>{if($('pola').classList.contains('happy'))wSet('watch','')},2900));
 };
 /* after the second blank Charlie jumps onto the button and presses it himself */
-const charlieClick=()=>{if(again.hidden||$('pola').hidden)return;const wb=document.querySelector('#pola .wbox');if(!wb||!wb.animate){again.click();return}
-  const br=again.getBoundingClientRect(),wr=wb.getBoundingClientRect();
-  const dx=br.left+br.width*.5-(wr.left+wr.width/2),dy=br.top+br.height*.45-(wr.top+wr.height*.8);
-  wSet('happy','');playSample('hop',.03,1.1);
-  const an=window._cAn=wb.animate([{transform:'translate(0,0) scale(1)'},{transform:`translate(${dx*.55}px,${dy-70}px) scale(.8) rotate(-10deg)`,offset:.55},{transform:`translate(${dx}px,${dy}px) scale(.62)`}],{duration:700,easing:'cubic-bezier(.4,0,.6,1)',fill:'forwards'});
-  an.onfinish=()=>{again.classList.add('pressed');sfx('tap');const t=setTimeout(()=>{again.classList.remove('pressed');an.cancel();again.click()},260);kissTimers.push(t)};
+const charlieClick=()=>{if(again.hidden||$('pola').hidden)return;const wb=document.querySelector('#pola .wbox'),img=$('wimg');if(!wb||!wb.animate){again.click();return}
+  const T=f=>kissTimers.push(setTimeout(f.fn,f.t));const A=(k,o)=>{const a=wb.animate(k,Object.assign({fill:'forwards'},o));(window._cAns=window._cAns||[]).push(a);return a};
+  const br=again.getBoundingClientRect(),wr=wb.getBoundingClientRect(),h=wr.height;
+  const dx=br.left+br.width/2-(wr.left+wr.width/2),endS=.9,dy=br.top+br.height*.5+h*endS*.5-wr.bottom;
+  wSet('watch','');const pola=$('pola');pola.classList.add('solo');
+  /* 1: Charlie stands up, background softly blurs, he comes to the front */
+  const d=$('dim');d.classList.remove('on','fade');d.classList.add('hold');again.classList.add('lift');playSample('shim',.2);
+  A([{transform:'none'},{transform:'translateY(-6%) scale(1.28)'}],{duration:900,easing:'cubic-bezier(.3,1.25,.5,1)'});
+  /* 2: he looks at the button, crouches */
+  T({t:1300,fn:()=>{A([{transform:'translateY(-6%) scale(1.28)'},{transform:'translateY(-2%) scale(1.34,1.14) rotate(-4deg)'}],{duration:380,easing:'ease-in'})}});
+  /* 3: jump up to the button */
+  T({t:1700,fn:()=>{img.src='ch-happy.webp';playSample('hop',.03,1.05);
+    A([{transform:'translateY(-2%) scale(1.34,1.14) rotate(-4deg)'},{transform:`translate(${dx*.45}px,${dy*.55-90}px) scale(1.05) rotate(-9deg)`,offset:.5},{transform:`translate(${dx}px,${dy}px) scale(${endS}) rotate(0deg)`}],{duration:1150,easing:'cubic-bezier(.45,0,.55,1)'})}});
+  /* 4: lands with both paws on the button and pushes it */
+  T({t:2850,fn:()=>{img.src='ch-watch.webp';A([{transform:`translate(${dx}px,${dy}px) scale(${endS})`},{transform:`translate(${dx}px,${dy+6}px) scale(${endS*1.04},${endS*.9})`}],{duration:160,easing:'ease-out'});again.classList.add('pressed');sfx('tap');playSample('pick',.25)}});
+  T({t:3350,fn:()=>{again.classList.remove('pressed');A([{transform:`translate(${dx}px,${dy+6}px) scale(${endS*1.04},${endS*.9})`},{transform:`translate(${dx}px,${dy-10}px) scale(${endS})`}],{duration:220,easing:'ease-out'})}});
+  /* 5: blur fades, new round starts */
+  T({t:3850,fn:()=>{d.classList.add('fade')}});
+  T({t:4200,fn:()=>{d.classList.remove('hold','fade');again.classList.remove('lift');pola.classList.remove('solo');(window._cAns||[]).forEach(a=>a.cancel());window._cAns=[];again.click()}});
 };
 let won=false;try{won=localStorage.getItem(KEY)==='won'}catch(e){}
 const showPrize=()=>{showPrizeBase();step=4;showBack()};
