@@ -238,7 +238,7 @@ body.won .badge3{display:grid;place-items:center;width:clamp(38px,5.2svh,46px);a
 .back:active{transform:scale(.92)}
 .cafelogo{position:absolute;left:10px;bottom:10px;width:clamp(44px,12svh,72px);height:auto;aspect-ratio:1;border-radius:12px;border:2px solid rgba(255,255,255,.9);box-shadow:0 6px 16px rgba(0,0,0,.28)}
 body.won .dish{height:clamp(110px,25svh,290px)!important}
-@media (max-height:720px){body.won .dish{height:16.4svh!important}body.won .sub4 br,body.won .sub4 span{display:none}}
+@media (max-height:720px){body.won .dish{height:17svh!important}}
 @media (min-height:721px){body.won .dish{height:clamp(104px,20.5svh,220px)!important}}
 .sub4{margin:-10px 0 -4px;text-align:center;font-size:14px;line-height:1.35}
 .sub4 span{font-size:13px;opacity:.7}
@@ -252,6 +252,22 @@ body.won .dish{height:clamp(110px,25svh,290px)!important}
 .watcher.weep .wbox{animation:wSob 1.5s ease-in-out infinite}
 @keyframes wSob{0%,100%{transform:rotate(-3deg) translateY(2%)}20%{transform:rotate(-3deg) translateY(0)}40%{transform:rotate(-4deg) translateY(2%)}55%{transform:rotate(-2deg) translateY(.5%)}75%{transform:rotate(-3.5deg) translateY(2%)}}
 .watcher .tears{position:absolute;inset:0;display:none}
+.watcher .wbox{z-index:2}
+.watcher .pt{position:absolute;bottom:0;height:100%;width:auto;display:none;z-index:1;filter:drop-shadow(0 8px 10px rgba(0,0,0,.3));-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent 97%);mask-image:linear-gradient(to bottom,#000 70%,transparent 97%)}
+.watcher .pt-d{right:58%;transform-origin:50% 100%}
+.watcher .pt-s{left:58%;transform-origin:50% 100%}
+.watcher.party{height:clamp(150px,25svh,250px);align-items:flex-end;margin-top:10px}
+.watcher.party .wbox{height:64%;animation:wParty .9s ease-in-out infinite}
+.watcher.party .pt{display:block}
+.watcher.party .pt-d{animation:ptInL .7s cubic-bezier(.3,1.35,.5,1) both,ptHop .9s ease-in-out .7s infinite}
+.watcher.party .pt-s{animation:ptInR .7s cubic-bezier(.3,1.35,.5,1) .15s both,ptHop .9s ease-in-out 1.3s infinite}
+@keyframes wParty{0%,100%{transform:translateY(0) scale(1,1)}15%{transform:translateY(0) scale(1.06,.92)}50%{transform:translateY(-22%) rotate(-4deg)}85%{transform:translateY(0) scale(1.04,.95)}}
+@keyframes ptInL{from{transform:translateX(-150%) rotate(-10deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes ptInR{from{transform:translateX(150%) rotate(10deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes ptHop{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6%) rotate(-1.5deg)}}
+.claim .charlie{display:none}
+.claim{margin-top:14px}
+.btn.pressed{transform:scale(.94);filter:brightness(.85);transition:transform .08s,filter .08s}
 .watcher.weep .tears{display:block}
 .watcher .drop{width:5.5%}
 @keyframes pant{from{transform:scale(1,1)}to{transform:scale(1.012,.985)}}
@@ -293,7 +309,7 @@ body.won .dish{height:clamp(110px,25svh,290px)!important}
     <div class="prize" id="prize" hidden>
       <div class="dishwrap"><img class="dish" src="freiluftkino.webp" alt="Simon und Dorsa im Freiluftkino" style="object-position:50% 50%"></div>
       <h2 style="font-size:clamp(22px,6.6vw,28px);white-space:nowrap">Freiluftkino-Date</h2>
-      <p class="sub4">im Volkspark Friedrichshain, bei uns ums Eck<br><span>Decke, Popcorn und laue Sommernacht</span></p>
+      <p class="sub4">Freiluftkino Friedrichshain</p>
       <div class="pick">
         <p class="q">An welchem Sommerabend gehen wir?</p>
         <p class="ask" id="ask">Datum auswählen</p>
@@ -311,7 +327,7 @@ body.won .dish{height:clamp(110px,25svh,290px)!important}
       <span class="bars" aria-hidden="true"></span>
     </div>
   </section>
-  <div class="watcher" id="pola" hidden aria-hidden="true"><span class="wbox"><img id="wimg" src="ch-watch.webp" alt=""><span class="tears"><span class="drop" style="left:41.5%;top:27%"></span><span class="drop" style="left:66%;top:18.5%;animation-delay:.5s"></span><span class="drop" style="left:42.5%;top:27%;animation-delay:.95s"></span><span class="drop" style="left:67%;top:18.5%;animation-delay:1.35s"></span></span></span></div>
+  <div class="watcher" id="pola" hidden aria-hidden="true"><img class="pt pt-d" src="dorsa-jubel.webp" alt=""><img class="pt pt-s" src="simon-jubel.webp" alt=""><span class="wbox"><img id="wimg" src="ch-watch.webp" alt=""><span class="tears"><span class="drop" style="left:41.5%;top:27%"></span><span class="drop" style="left:66%;top:18.5%;animation-delay:.5s"></span><span class="drop" style="left:42.5%;top:27%;animation-delay:.95s"></span><span class="drop" style="left:67%;top:18.5%;animation-delay:1.35s"></span></span></span></div>
   <button type="button" class="sound" id="sound" aria-pressed="false" aria-label="Ton einschalten"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M3.5 9.6c0-.6.4-1 1-1h2.7l4.2-3.5c.6-.5 1.6-.1 1.6.8v12.2c0 .9-1 1.3-1.6.8l-4.2-3.5H4.5c-.6 0-1-.4-1-1z"/><path class="wav" d="M16.2 9.2a4 4 0 0 1 0 5.6"/><path class="wav wav2" d="M18.7 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="cut" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
   <div class="dim" id="dim" aria-hidden="true"></div>
   <div class="reveal" id="reveal" hidden><div class="rv-flash"></div><img class="rv-gift" src="geschenk-gold.png" alt=""></div>
@@ -340,7 +356,7 @@ const ROUNDS=[ROUND1,ROUND2,ROUND3];
 
 let round=1,done=false,drawing=false,prev=null,checks=0,sample=[];
 let cellS=[],reacted=new Set(),wTimer=null;
-const wSet=(img,cls)=>{const w=$('pola'),i=$('wimg');if(!w||!i)return;clearTimeout(wTimer);i.src='ch-'+img+'.webp';w.classList.remove('in','happy','sad','weep');void w.offsetWidth;if(cls)w.classList.add(cls)};
+const wSet=(img,cls)=>{const w=$('pola'),i=$('wimg');if(!w||!i)return;clearTimeout(wTimer);i.src='ch-'+img+'.webp';w.classList.remove('in','happy','sad','weep','party');void w.offsetWidth;if(cls)w.classList.add(cls)};
 const cellCheck=()=>{const data=fx.getImageData(0,0,foil.width,foil.height).data;cellS.forEach((arr,idx)=>{if(reacted.has(idx)||!arr.length)return;let c=0;for(const k of arr){if(data[k]<40)c++}
   if(c/arr.length>.3){reacted.add(idx);const isMiss=!!symbols.children[idx].querySelector('.bigx');
     if(isMiss){wSet('sad','sad');playSample('dsad',.12)}else if(!$('pola').classList.contains('sad')){wSet('happy','happy');if(!playSample('dhappy',.12))playSample('hop',.025,1.1);wTimer=setTimeout(()=>{if(!$('pola').classList.contains('sad'))wSet('watch','')},2200)}}})};
@@ -386,7 +402,7 @@ const reveal=()=>{
     const pr=$('pola').getBoundingClientRect();if(pr.bottom>innerHeight)scrollBy({top:pr.bottom-innerHeight+16,behavior:'smooth'});
     msg.textContent=round===1?'Leider verloren!':'Oh nein, schon wieder eine Niete!';again.hidden=false;setPhase('lose');gameOver();
     const who=round===1?'simon':'dorsa';kissTimers.push(setTimeout(()=>charlieKiss(who),2600));}
-  else{lastEl.hidden=true;msg.textContent='Yay, du hast gewonnen!';claim.hidden=false;$('pola').hidden=true;startBarks();setPhase('win');winSfx();setTimeout(winTune,350);
+  else{lastEl.hidden=true;msg.textContent='Yay, du hast gewonnen!';claim.hidden=false;wSet('happy','party');if(!playSample('dhappy',.12))playSample('hop',.03);setTimeout(()=>{const pr=$('pola').getBoundingClientRect();if(pr.bottom>innerHeight)scrollBy({top:pr.bottom-innerHeight+16,behavior:'smooth'})},250);startBarks();setPhase('win');winSfx();setTimeout(winTune,350);
     try{localStorage.setItem(KEY,'won')}catch(e){}
     if(!reduce){burst();rain()}}
 };
@@ -539,7 +555,7 @@ const smack=()=>{if(!ac||!soundOn)return;if(playSample('kiss',.03))return;const 
     n.connect(bp);bp.connect(g);g.connect(master);n.start(t+o);
     const s=ac.createOscillator(),sg=ac.createGain();s.type='sine';s.frequency.setValueAtTime(k?520:380,t+o);s.frequency.exponentialRampToValueAtTime(k?1300:950,t+o+.05);
     sg.gain.setValueAtTime(0,t+o);sg.gain.linearRampToValueAtTime(k?.07:.1,t+o+.006);sg.gain.exponentialRampToValueAtTime(.0001,t+o+.07);s.connect(sg);sg.connect(master);s.start(t+o);s.stop(t+o+.09)})};
-const clearKiss=()=>{stopWhimper();kissTimers.forEach(clearTimeout);kissTimers=[];kisser.hidden=true;kisser.classList.remove('lean');const kd=$('kisserD');kd.hidden=true;kd.classList.remove('lean');document.querySelectorAll('.heart').forEach(h=>h.remove())};
+const clearKiss=()=>{stopWhimper();kissTimers.forEach(clearTimeout);kissTimers=[];kisser.hidden=true;kisser.classList.remove('lean');const kd=$('kisserD');kd.hidden=true;kd.classList.remove('lean');if(window._cAn){try{window._cAn.cancel()}catch(e){}window._cAn=null}again.classList.remove('pressed');document.querySelectorAll('.heart').forEach(h=>h.remove())};
 const kissScene=()=>{stopWhimper();
   const img=document.querySelector('.cry img');if(!img)return;const r=img.getBoundingClientRect();if(!r.width)return;
   const cx=r.left+r.width*.63,cy=r.top+r.height*.40;            // Dorsa's cheek on the right side
@@ -572,7 +588,16 @@ const charlieKiss=who=>{const k=KISS[who],el=$(k.el),img=$('wimg');if(!el||!img|
   kissTimers.push(setTimeout(()=>{wSet('happy','happy');if(!playSample('dhappy',.12))playSample('hop',.025,1.1)},700));
   kissTimers.push(setTimeout(()=>{el.classList.remove('lean');el.style.transition='transform .3s cubic-bezier(.5,0,.9,.4)';el.style.transform=`translate(${off}px,${fy}px)`;whoosh(!k.right)},900));
   kissTimers.push(setTimeout(()=>{el.hidden=true},1300));
-  kissTimers.push(setTimeout(()=>{if($('pola').classList.contains('happy'))wSet('watch','')},2900));
+  if(who==='dorsa')kissTimers.push(setTimeout(charlieClick,2100));
+  else kissTimers.push(setTimeout(()=>{if($('pola').classList.contains('happy'))wSet('watch','')},2900));
+};
+/* after the second blank Charlie jumps onto the button and presses it himself */
+const charlieClick=()=>{if(again.hidden||$('pola').hidden)return;const wb=document.querySelector('#pola .wbox');if(!wb||!wb.animate){again.click();return}
+  const br=again.getBoundingClientRect(),wr=wb.getBoundingClientRect();
+  const dx=br.left+br.width*.5-(wr.left+wr.width/2),dy=br.top+br.height*.45-(wr.top+wr.height*.8);
+  wSet('happy','');playSample('hop',.03,1.1);
+  const an=window._cAn=wb.animate([{transform:'translate(0,0) scale(1)'},{transform:`translate(${dx*.55}px,${dy-70}px) scale(.8) rotate(-10deg)`,offset:.55},{transform:`translate(${dx}px,${dy}px) scale(.62)`}],{duration:700,easing:'cubic-bezier(.4,0,.6,1)',fill:'forwards'});
+  an.onfinish=()=>{again.classList.add('pressed');sfx('tap');const t=setTimeout(()=>{again.classList.remove('pressed');an.cancel();again.click()},260);kissTimers.push(t)};
 };
 let won=false;try{won=localStorage.getItem(KEY)==='won'}catch(e){}
 const showPrize=()=>{showPrizeBase();step=4;showBack()};
