@@ -238,8 +238,8 @@ body.won .badge3{display:grid;place-items:center;width:clamp(38px,5.2svh,46px);a
 .back:active{transform:scale(.92)}
 .cafelogo{position:absolute;left:10px;bottom:10px;width:clamp(44px,12svh,72px);height:auto;aspect-ratio:1;border-radius:12px;border:2px solid rgba(255,255,255,.9);box-shadow:0 6px 16px rgba(0,0,0,.28)}
 body.won .dish{height:clamp(110px,25svh,290px)!important}
-@media (max-height:720px){body.won .dish{height:17.2svh!important}body.won .grid button{height:clamp(20px,3.1svh,28px)!important}}
-@media (min-height:721px){body.won .dish{height:clamp(140px,27svh,290px)!important}body.won .grid button{height:clamp(23px,3.1svh,32px)!important}}
+@media (max-height:720px){body.won .dish{height:20svh!important}body.won .grid button{height:clamp(20px,3.1svh,28px)!important}}
+@media (min-height:721px){body.won .dish{height:clamp(150px,30svh,310px)!important}body.won .grid button{height:clamp(23px,3.1svh,32px)!important}}
 .sub4{margin:-10px 0 -4px;text-align:center;font-size:14px;line-height:1.35}
 .sub4 span{font-size:13px;opacity:.7}
 .watcher{align-self:center;position:relative;z-index:6;height:clamp(96px,17svh,165px);margin:4px 0 0;display:flex;justify-content:center;pointer-events:none}
@@ -314,8 +314,8 @@ body.won .dish{height:clamp(110px,25svh,290px)!important}
 
     <div class="prize" id="prize" hidden>
       <div class="dishwrap"><img class="dish" src="flohmarkt.webp" alt="Simon und Dorsa auf dem Flohmarkt im Mauerpark" style="object-position:50% 58%"></div>
-      <h2 style="font-size:clamp(20px,6vw,26px);white-space:nowrap">Flohmarkt &amp; Karaoke</h2>
-      <p class="sub4">im Mauerpark, bei uns ums Eck<br><span>Wir stöbern was Schönes für unsere Wohnung, danach singen wir beim Karaoke mit 🎤</span></p>
+      <h2 style="font-size:clamp(22px,6.6vw,28px);white-space:nowrap">Flohmarkt-Date</h2>
+      <p class="sub4">Mauerpark</p>
       <div class="pick">
         <p class="q">An welchem Sonntag gehen wir?</p>
         <p class="ask" id="ask">Datum auswählen</p>
@@ -349,7 +349,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
 const field=$('field'),foil=$('foil'),symbols=$('symbols'),msg=$('msg'),again=$('again'),claim=$('claim'),lastEl=$('last'),game=$('game'),prize=$('prize'),top=$('top'),sub=$('sub');
 const fx=foil.getContext('2d');
-const KEY='advent-9-v1';
+const KEY='advent-9-v2';
 const SF='-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Inter,system-ui,sans-serif';
 
 const gift='<div class="sym"><div class="giftwrap"><img class="gift" src="geschenk-gold.png" alt="Geschenk"><span class="shine"></span></div></div>';
@@ -467,7 +467,7 @@ $('nextm').addEventListener('click',()=>{view=new Date(view.getFullYear(),view.g
 renderCal();showDay();setTimeout(()=>{if(typeof syncSend==='function')syncSend()},0);
 const waLink=()=>{
   const nice=chosen.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  const text='Zu Flohmarkt und Karaoke im Mauerpark möchte ich am '+nice+' 🎤';
+  const text='Zum Flohmarkt im Mauerpark möchte ich am '+nice+' 🛍️';
   return 'https://wa.me/4915164500266?text='+encodeURIComponent(text)};
 const sendA=$('send');const syncSend=()=>{if(chosen)sendA.setAttribute('href',waLink());else sendA.removeAttribute('href')};
 sendA.addEventListener('click',e=>{
