@@ -158,7 +158,7 @@ canvas#foil.gone{opacity:0;pointer-events:none}
 .kisser{position:fixed;left:0;top:0;z-index:7;pointer-events:none;will-change:transform;transition:transform .38s cubic-bezier(.2,.9,.25,1)}
 .kisser img{display:block;width:100%;height:100%;filter:drop-shadow(-6px 8px 12px rgba(0,0,0,.25));-webkit-mask-image:linear-gradient(to bottom,#000 58%,transparent 86%);mask-image:linear-gradient(to bottom,#000 58%,transparent 86%)}
 .kisser.lean img{animation:lean .32s ease-in-out}
-.kisser img{transform-origin:15% 31%}@keyframes lean{0%,100%{transform:translateX(0) rotate(0)}45%{transform:translateX(-3.5%) rotate(-3deg)}}
+.kisser img{transform-origin:2% 26%}@keyframes lean{0%,100%{transform:translateX(0) rotate(0)}45%{transform:translateX(-3.5%) rotate(-3deg)}}
 .kisser.kd img{filter:drop-shadow(6px 8px 12px rgba(0,0,0,.25));transform-origin:95% 29%}.kisser.kd.lean img{animation:leanR .32s ease-in-out}@keyframes leanR{0%,100%{transform:translateX(0) rotate(0)}45%{transform:translateX(3.5%) rotate(3deg)}}
 .heart{position:fixed;z-index:8;pointer-events:none;font-size:13px;animation:heart 1.8s ease-out forwards}
 .heart{opacity:0}
@@ -333,14 +333,14 @@ body.won .dish{height:clamp(110px,25svh,290px)!important}
       <span class="bars" aria-hidden="true"></span>
     </div>
   </section>
-  <div class="watcher" id="pola" hidden aria-hidden="true"><img class="pt pt-d" src="dorsa-jubel.webp" alt=""><img class="pt pt-s" src="simon-jubel.webp" alt=""><span class="wbox"><img id="wimg" src="ch-watch.webp" alt=""><span class="tears"><span class="drop" style="left:41.5%;top:27%"></span><span class="drop" style="left:66%;top:18.5%;animation-delay:.5s"></span><span class="drop" style="left:42.5%;top:27%;animation-delay:.95s"></span><span class="drop" style="left:67%;top:18.5%;animation-delay:1.35s"></span></span></span></div>
+  <div class="watcher" id="pola" hidden aria-hidden="true"><img class="pt pt-s" src="tobi-jubel.webp" alt=""><span class="wbox"><img id="wimg" src="ch-watch.webp" alt=""><span class="tears"><span class="drop" style="left:41.5%;top:27%"></span><span class="drop" style="left:66%;top:18.5%;animation-delay:.5s"></span><span class="drop" style="left:42.5%;top:27%;animation-delay:.95s"></span><span class="drop" style="left:67%;top:18.5%;animation-delay:1.35s"></span></span></span></div>
   <button type="button" class="sound" id="sound" aria-pressed="false" aria-label="Ton einschalten"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M3.5 9.6c0-.6.4-1 1-1h2.7l4.2-3.5c.6-.5 1.6-.1 1.6.8v12.2c0 .9-1 1.3-1.6.8l-4.2-3.5H4.5c-.6 0-1-.4-1-1z"/><path class="wav" d="M16.2 9.2a4 4 0 0 1 0 5.6"/><path class="wav wav2" d="M18.7 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="cut" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
   <div class="dim" id="dim" aria-hidden="true"></div>
   <div class="reveal" id="reveal" hidden><div class="rv-flash"></div><img class="rv-gift" src="geschenk-gold.png" alt=""></div>
 </main>
 <button type="button" class="back" id="back" aria-label="Zurück" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <canvas id="confetti" aria-hidden="true"></canvas>
-<div class="kisser" id="kisser" aria-hidden="true" hidden><img src="simon-kuss.webp" alt=""></div>
+<div class="kisser" id="kisser" aria-hidden="true" hidden><img src="tobi-kuss.webp" alt=""></div>
 <div class="kisser kd" id="kisserD" aria-hidden="true" hidden><img src="dorsa-kuss.webp" alt=""></div>
 
 <script>
@@ -349,7 +349,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
 const field=$('field'),foil=$('foil'),symbols=$('symbols'),msg=$('msg'),again=$('again'),claim=$('claim'),lastEl=$('last'),game=$('game'),prize=$('prize'),top=$('top'),sub=$('sub');
 const fx=foil.getContext('2d');
-const KEY='advent-11-v2';
+const KEY='advent-11-v1';
 const SF='-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Inter,system-ui,sans-serif';
 
 const gift='<div class="sym"><div class="giftwrap"><img class="gift" src="geschenk-gold.png" alt="Geschenk"><span class="shine"></span></div></div>';
@@ -358,7 +358,7 @@ const MISS='<div class="sym"><svg class="bigx" viewBox="0 0 80 80" aria-hidden="
 const ROUND1=[gift,gift,MISS];
 const ROUND2=[gift,MISS,gift];
 const ROUND3=[gift,gift,gift];
-const ROUNDS=[ROUND1,ROUND2,ROUND3];
+const ROUNDS=[ROUND1,ROUND3];
 
 let round=1,done=false,drawing=false,prev=null,checks=0,sample=[];
 let cellS=[],reacted=new Set(),wTimer=null;
@@ -405,11 +405,11 @@ const reveal=()=>{
   if(done)return;done=true;setTimeout(showBack,0);foil.classList.add('gone');$('sheen').hidden=true;
   top.hidden=true;sub.hidden=true;
   scratchLevel(0);
-  if(round<3){const wasSad=$('pola').classList.contains('sad');wSet('sad','sad');$('pola').classList.add('weep');if(!wasSad)playSample('dsad',.12);
+  if(round<2){const wasSad=$('pola').classList.contains('sad');wSet('sad','sad');$('pola').classList.add('weep');if(!wasSad)playSample('dsad',.12);
     const bx=symbols.querySelector('.bigx');if(bx)bx.parentNode.classList.add('revealed');
     const pr=$('pola').getBoundingClientRect();if(pr.bottom>innerHeight)scrollBy({top:pr.bottom-innerHeight+16,behavior:'smooth'});
     msg.textContent=round===1?'Leider verloren!':'Oh nein, schon wieder eine Niete!';again.hidden=false;setPhase('lose');gameOver();
-    const who=round===1?'dorsa':'simon';kissTimers.push(setTimeout(()=>charlieKiss(who),1800));}
+    kissTimers.push(setTimeout(()=>charlieKiss('simon'),1800));}
   else{lastEl.hidden=true;msg.textContent='Yay, du hast gewonnen!';claim.hidden=false;wSet('happy','party');if(!playSample('dhappy',.12))playSample('hop',.03);setTimeout(()=>{const pr=$('pola').getBoundingClientRect();if(pr.bottom>innerHeight)scrollBy({top:pr.bottom-innerHeight+16,behavior:'smooth'})},250);startBarks();setPhase('win');winSfx();setTimeout(winTune,350);
     try{localStorage.setItem(KEY,'won')}catch(e){}
     if(!reduce){burst();rain()}}
@@ -420,7 +420,7 @@ foil.addEventListener('pointermove',e=>{if(!drawing||done)return;const p=pos(e);
 const stop=()=>{scratchLevel(0);if(!drawing)return;drawing=false;if(cleared()>.56)reveal();};
 foil.addEventListener('pointerup',stop);foil.addEventListener('pointercancel',stop);
 
-again.addEventListener('click',()=>{clearKiss();sfx('tap');setPhase('scratch');setTimeout(()=>{const p=$('pola').getBoundingClientRect();if(p.bottom>innerHeight)scrollBy({top:p.bottom-innerHeight+16,behavior:'smooth'})},120);again.hidden=true;msg.textContent='';lastEl.hidden=round+1!==3;setRound(round+1);});
+again.addEventListener('click',()=>{clearKiss();sfx('tap');setPhase('scratch');setTimeout(()=>{const p=$('pola').getBoundingClientRect();if(p.bottom>innerHeight)scrollBy({top:p.bottom-innerHeight+16,behavior:'smooth'})},120);again.hidden=true;msg.textContent='';lastEl.hidden=round+1!==2;setRound(round+1);});
 let barkTimer=null;
 const startBarks=()=>{clearInterval(barkTimer);const c=$('charlie');if(!c)return;c.querySelectorAll('.cbody,.cstand,.cjump,.cshadow').forEach(el=>{el.style.animation='none';void el.offsetWidth;el.style.animation=''});
   let n=0;const first=1+Math.floor(Math.random()*2),growls=new Set([first]);if(Math.random()<.6)growls.add(first+3+Math.floor(Math.random()*4));
@@ -441,7 +441,7 @@ claim.addEventListener('click',()=>{if(revealing)return;revealing=true;
     setTimeout(()=>{rv.hidden=true;rv.classList.remove('boom','out');revealing=false},760)},1600);
 });
 
-/* date pick: own calendar, open-air season mid May to mid September 2027 */
+/* date pick: own calendar, cherry blossom season April 2027 */
 const ok=$('ok'),cal=$('cal'),grid=$('grid');
 const MIN=new Date(2027,4,1),MAXM=new Date(2027,9,1),MAXD=new Date(2027,8,30);
 let view=new Date(2027,4,1),chosen=null;
@@ -581,7 +581,7 @@ const kissScene=()=>{stopWhimper();
   kissTimers.push(setTimeout(()=>{kisser.hidden=true},1200));
 };
 /* Simon (from the right) or Dorsa (from the left) kisses crying Charlie, then he is happy again */
-const KISS={simon:{el:'kisser',ar:520/783,lx:.148,ly:.311,tx:.74,ty:.30,right:true,sc:1.3},
+const KISS={simon:{el:'kisser',ar:492/792,lx:.015,ly:.26,tx:.74,ty:.30,right:true,sc:1.3},
             dorsa:{el:'kisserD',ar:520/792,lx:.955,ly:.29,tx:.27,ty:.27,right:false,sc:1.35}};
 const charlieKiss=who=>{const k=KISS[who],el=$(k.el),img=$('wimg');if(!el||!img||$('pola').hidden)return;const r=img.getBoundingClientRect();if(!r.width)return;
   const cx=r.left+r.width*k.tx,cy=r.top+r.height*k.ty,h=r.height*k.sc,w=h*k.ar;
@@ -620,7 +620,7 @@ const charlieClick=()=>{if(again.hidden||$('pola').hidden)return;const wb=docume
   T({t:4200,fn:()=>{d.classList.remove('hold','fade');again.classList.remove('lift');pola.classList.remove('solo');(window._cAns||[]).forEach(a=>a.cancel());window._cAns=[];again.click()}});
 };
 let won=false;try{won=localStorage.getItem(KEY)==='won'}catch(e){}
-const showPrize=()=>{showPrizeBase();step=4;showBack()};
+const showPrize=()=>{showPrizeBase();step=3;showBack()};
 /* back: one step back, and that step starts fresh */
 const goStep=n=>{
   clearKiss();clearInterval(barkTimer);revealing=false;
@@ -632,10 +632,10 @@ const goStep=n=>{
   msg.textContent='';again.hidden=true;claim.hidden=true;foil.classList.remove('gone');
   const p=$('pola');p.classList.remove('pop');
   if(n===1){top.hidden=false;sub.hidden=false;lastEl.hidden=true;p.hidden=true}
-  else{top.hidden=true;sub.hidden=true;lastEl.hidden=n!==3;p.hidden=false}
+  else{top.hidden=true;sub.hidden=true;lastEl.hidden=n!==2;p.hidden=false}
   setRound(n);scrollTo({top:0});
 };
-$('back').addEventListener('click',()=>{sfx('tap');goStep(step===4?3:step>1?(done?step:step-1):1)});
+$('back').addEventListener('click',()=>{sfx('tap');goStep(step===3?2:step>1?(done?step:step-1):1)});
 const start=()=>{if(won){phase='win';showPrize();}else setRound(1);};
 if(document.readyState==='complete')start();else addEventListener('load',start);
 new ResizeObserver(()=>{if(!done&&!won&&!game.hidden&&symbols.children.length)paintFoil()}).observe(field);
