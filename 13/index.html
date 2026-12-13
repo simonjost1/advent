@@ -353,7 +353,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
 const field=$('field'),foil=$('foil'),symbols=$('symbols'),msg=$('msg'),again=$('again'),claim=$('claim'),lastEl=$('last'),game=$('game'),prize=$('prize'),top=$('top'),sub=$('sub');
 const fx=foil.getContext('2d');
-const KEY='advent-13-v2';
+const KEY='advent-13-v3';
 const SF='-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Inter,system-ui,sans-serif';
 
 const gift='<div class="sym"><div class="giftwrap"><img class="gift" src="geschenk-gold.png" alt="Geschenk"><span class="shine"></span></div></div>';
@@ -362,7 +362,7 @@ const MISS='<div class="sym"><svg class="bigx" viewBox="0 0 80 80" aria-hidden="
 const ROUND1=[gift,gift,MISS];
 const ROUND2=[gift,MISS,gift];
 const ROUND3=[gift,gift,gift];
-const ROUNDS=[ROUND1,ROUND3];
+const ROUNDS=[ROUND3];
 
 let round=1,done=false,drawing=false,prev=null,checks=0,sample=[];
 let cellS=[],reacted=new Set(),wTimer=null;
@@ -409,7 +409,7 @@ const reveal=()=>{
   if(done)return;done=true;setTimeout(showBack,0);foil.classList.add('gone');$('sheen').hidden=true;
   top.hidden=true;sub.hidden=true;
   scratchLevel(0);
-  if(round<2){const wasSad=$('pola').classList.contains('sad');wSet('sad','sad');$('pola').classList.add('weep');if(!wasSad)playSample('dsad',.12);
+  if(round<1){const wasSad=$('pola').classList.contains('sad');wSet('sad','sad');$('pola').classList.add('weep');if(!wasSad)playSample('dsad',.12);
     const bx=symbols.querySelector('.bigx');if(bx)bx.parentNode.classList.add('revealed');
     const pr=$('pola').getBoundingClientRect();if(pr.bottom>innerHeight)scrollBy({top:pr.bottom-innerHeight+16,behavior:'smooth'});
     msg.textContent=round===1?'Leider verloren!':'Oh nein, schon wieder eine Niete!';again.hidden=false;setPhase('lose');gameOver();
