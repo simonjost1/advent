@@ -285,6 +285,9 @@ body.won .dish{height:clamp(110px,25svh,290px)!important}
 @media(prefers-reduced-motion:reduce){.watcher .wbox{animation:none!important}}
 .nwrap{position:relative;display:inline-block}
 .nhat{position:absolute;width:.78em;left:50%;top:-.36em;transform:translateX(-29%) rotate(-4deg);filter:drop-shadow(0 2px 3px rgba(0,0,0,.25));pointer-events:none}
+.watcher.party .pt{display:none!important}
+.watcher.party{height:clamp(170px,28svh,270px)}
+.watcher.party .wbox{height:62%}
 </style>
 </head>
 <body>
@@ -296,9 +299,9 @@ body.won .dish{height:clamp(110px,25svh,290px)!important}
   </header>
 
   <section class="ticket" aria-label="Rubbellos Türchen 15">
-    <div class="band"><span>Adventslos</span><span class="badge3" aria-label="Türchen 15">15</span><span>Nr. 15 / 24</span></div>
+    <div class="band"><span>Adventslos</span><span class="badge3" aria-label="Türchen 15">16</span><span>Nr. 16 / 24</span></div>
     <div class="head">
-      <span class="num">15</span>
+      <span class="num">16</span>
       <p class="sub" id="sub">Bitte rubbeln</p>
     </div>
 
@@ -319,7 +322,7 @@ body.won .dish{height:clamp(110px,25svh,290px)!important}
       <h2 style="font-size:clamp(22px,6.6vw,28px);white-space:nowrap">Fahrradtour</h2>
       <p class="sub4">raus an den Müggelsee 🚲</p>
       <div class="pick">
-        <p class="q">Wann spielen wir?</p>
+        <p class="q">Wann radeln wir?</p>
         <p class="ask" id="ask">Datum auswählen</p>
         <div class="cal" id="cal"><div class="hint" id="hint" role="alert">Such dir zuerst einen Tag aus 😊</div>
           <div class="calhead"><button type="button" id="prevm" aria-label="Vorheriger Monat">‹</button><strong id="mlabel"></strong><button type="button" id="nextm" aria-label="Nächster Monat">›</button></div>
@@ -353,7 +356,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
 const field=$('field'),foil=$('foil'),symbols=$('symbols'),msg=$('msg'),again=$('again'),claim=$('claim'),lastEl=$('last'),game=$('game'),prize=$('prize'),top=$('top'),sub=$('sub');
 const fx=foil.getContext('2d');
-const KEY='advent-16-v2';
+const KEY='advent-16-v3';
 const SF='-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Inter,system-ui,sans-serif';
 
 const gift='<div class="sym"><div class="giftwrap"><img class="gift" src="geschenk-gold.png" alt="Geschenk"><span class="shine"></span></div></div>';
@@ -414,7 +417,7 @@ const reveal=()=>{
     const pr=$('pola').getBoundingClientRect();if(pr.bottom>innerHeight)scrollBy({top:pr.bottom-innerHeight+16,behavior:'smooth'});
     msg.textContent=round===1?'Leider verloren!':'Oh nein, schon wieder eine Niete!';again.hidden=false;setPhase('lose');gameOver();
     kissTimers.push(setTimeout(()=>charlieKiss('dorsa'),1800));}
-  else{lastEl.hidden=true;msg.textContent='Yay, du hast gewonnen!';claim.hidden=false;wSet('happy','party');if(!playSample('dhappy',.12))playSample('hop',.03);setTimeout(()=>{const pr=$('pola').getBoundingClientRect();if(pr.bottom>innerHeight)scrollBy({top:pr.bottom-innerHeight+16,behavior:'smooth'})},250);startBarks();setPhase('win');winSfx();setTimeout(winTune,350);
+  else{lastEl.hidden=true;msg.textContent='Yay, du hast gewonnen!';claim.hidden=false;wSet('happy','party');startFlips();if(!playSample('dhappy',.12))playSample('hop',.03);setTimeout(()=>{const pr=$('pola').getBoundingClientRect();if(pr.bottom>innerHeight)scrollBy({top:pr.bottom-innerHeight+16,behavior:'smooth'})},250);startBarks();setPhase('win');winSfx();setTimeout(winTune,350);
     try{localStorage.setItem(KEY,'won')}catch(e){}
     if(!reduce){burst();rain()}}
 };
@@ -528,6 +531,29 @@ const gameOver=()=>{if(!ac||!soundOn)return;const t=ac.currentTime+.03;
   lp.type='lowpass';lp.frequency.value=1600;g.gain.setValueAtTime(0,t+.22);g.gain.linearRampToValueAtTime(.09,t+.26);g.gain.exponentialRampToValueAtTime(.0001,t+.85);
   o.connect(lp);lp.connect(g);g.connect(master);o.start(t+.22);o.stop(t+.9)};
 /* modern success: quick bright pluck arpeggio with sparkle */
+
+/* Charlie backflips on win */
+const flipSfx=dbl=>{if(!ac||!soundOn)return;const t=ac.currentTime+.02,up=dbl?.45:.32,land=dbl?.78:.58;
+  const len=Math.floor(ac.sampleRate*.8),b=ac.createBuffer(1,len,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
+  const src=ac.createBufferSource();src.buffer=b;const f=ac.createBiquadFilter();f.type='bandpass';f.Q.value=1.4;
+  f.frequency.setValueAtTime(350,t);f.frequency.exponentialRampToValueAtTime(2800,t+up);f.frequency.exponentialRampToValueAtTime(450,t+land);
+  const g=ac.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.08,t+.07);g.gain.exponentialRampToValueAtTime(.0001,t+land);
+  src.connect(f);f.connect(g);g.connect(master);src.start(t);src.stop(t+.8);
+  const o=ac.createOscillator(),og=ac.createGain();o.type='sine';o.frequency.setValueAtTime(240,t);o.frequency.exponentialRampToValueAtTime(dbl?1050:760,t+.24);
+  og.gain.setValueAtTime(.0001,t);og.gain.exponentialRampToValueAtTime(.045,t+.03);og.gain.exponentialRampToValueAtTime(.0001,t+.3);o.connect(og);og.connect(master);o.start(t);o.stop(t+.32);
+  const L=t+land,k=ac.createOscillator(),kg=ac.createGain();k.frequency.setValueAtTime(150,L);k.frequency.exponentialRampToValueAtTime(48,L+.13);
+  kg.gain.setValueAtTime(.13,L);kg.gain.exponentialRampToValueAtTime(.0001,L+.2);k.connect(kg);kg.connect(master);k.start(L);k.stop(L+.22);
+  setTimeout(()=>playSample('hop',.035,1+Math.random()*.08),land*1000+80);
+  if(dbl)setTimeout(()=>{if(!ac||!soundOn)return;const t2=ac.currentTime+.01;[84,88,91,96].forEach((n,i)=>pluck(hz(n),t2+i*.06,.025,.5))},land*1000+250)};
+let flipTimer=null,flipN=0;
+const doFlip=()=>{const w=$('pola'),wb=w&&w.querySelector('.wbox');if(!wb||w.hidden||!w.classList.contains('party')||!wb.animate){clearInterval(flipTimer);flipTimer=null;return}
+  flipN++;const dbl=flipN%3===0,r=dbl?720:360,D=dbl?860:660;
+  wb.style.transformOrigin='50% 58%';
+  wb.animate([{transform:'translateY(0) rotate(0deg) scale(1,1)'},{transform:'translateY(0) rotate(0deg) scale(1.14,.84)',offset:.13},
+    {transform:`translateY(-60%) rotate(${-r*.5}deg) scale(.96,1.04)`,offset:.5},{transform:`translateY(0) rotate(${-r}deg) scale(1,1)`,offset:.86},
+    {transform:`translateY(0) rotate(${-r}deg) scale(1.16,.84)`,offset:.93},{transform:`translateY(0) rotate(${-r}deg) scale(1,1)`}],{duration:D,easing:'ease-in-out'});
+  flipSfx(dbl)};
+const startFlips=()=>{if(reduce)return;clearInterval(flipTimer);flipN=0;setTimeout(()=>{doFlip();flipTimer=setInterval(doFlip,1750)},650)};
 const winSfx=()=>{if(!ac||!soundOn)return;const t=ac.currentTime+.03;
   [72,76,79,84].forEach((n,k)=>pluck(hz(n),t+k*.07,.035,.5));
   [96,100,103].forEach((n,k)=>osc(hz(n),t+.3+k*.04,.25,.012,'sine',master,.003))};
