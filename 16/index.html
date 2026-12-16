@@ -315,9 +315,9 @@ body.won .dish{height:clamp(110px,25svh,290px)!important}
     </div>
 
     <div class="prize" id="prize" hidden>
-      <div class="dishwrap"><img class="dish" src="iranisch.webp" alt="Iranisches Essen für zwei in Charlottenburg" style="object-position:50% 20%"></div>
-      <h2 style="font-size:clamp(22px,6.6vw,28px);white-space:nowrap">Iranisch essen</h2>
-      <p class="sub4">in Charlottenburg, mit extra Tahdig 🧡</p>
+      <div class="dishwrap"><img class="dish" src="fahrradtour.webp" alt="Simon und Dorsa auf dem Fahrrad am Müggelsee" style="object-position:50% 40%"></div>
+      <h2 style="font-size:clamp(22px,6.6vw,28px);white-space:nowrap">Fahrradtour</h2>
+      <p class="sub4">raus an den Müggelsee 🚲</p>
       <div class="pick">
         <p class="q">Wann spielen wir?</p>
         <p class="ask" id="ask">Datum auswählen</p>
@@ -353,7 +353,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
 const field=$('field'),foil=$('foil'),symbols=$('symbols'),msg=$('msg'),again=$('again'),claim=$('claim'),lastEl=$('last'),game=$('game'),prize=$('prize'),top=$('top'),sub=$('sub');
 const fx=foil.getContext('2d');
-const KEY='advent-16-v1';
+const KEY='advent-16-v2';
 const SF='-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Inter,system-ui,sans-serif';
 
 const gift='<div class="sym"><div class="giftwrap"><img class="gift" src="geschenk-gold.png" alt="Geschenk"><span class="shine"></span></div></div>';
@@ -471,7 +471,7 @@ $('nextm').addEventListener('click',()=>{view=new Date(view.getFullYear(),view.g
 renderCal();showDay();setTimeout(()=>{if(typeof syncSend==='function')syncSend()},0);
 const waLink=()=>{
   const nice=chosen.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  const text='Zum iranischen Essen in Charlottenburg möchte ich am '+nice+' 🍢';
+  const text='Zur Fahrradtour an den Müggelsee möchte ich am '+nice+' 🚲';
   return 'https://wa.me/4915164500266?text='+encodeURIComponent(text)};
 const sendA=$('send');const syncSend=()=>{if(chosen)sendA.setAttribute('href',waLink());else sendA.removeAttribute('href')};
 sendA.addEventListener('click',e=>{
