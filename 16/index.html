@@ -288,6 +288,9 @@ body.won .dish{height:clamp(110px,25svh,290px)!important}
 .watcher.party .pt{display:none!important}
 .watcher.party{height:clamp(170px,28svh,270px)}
 .watcher.party .wbox{height:62%}
+.watcher.party{z-index:8}
+.watcher .fshadow{display:none}
+.watcher.party .fshadow{display:block;position:absolute;left:50%;bottom:-2px;width:34%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),rgba(0,0,0,0));transform:translateX(-50%);opacity:.55;z-index:1;pointer-events:none}
 </style>
 </head>
 <body>
@@ -334,7 +337,7 @@ body.won .dish{height:clamp(110px,25svh,290px)!important}
     </div>
 
     <div class="stub">
-      <p>Einlösbar nur bei Simon<br>Gültig Mai bis September 2027</p>
+      <p>Einlösbar nur bei Simon<br>Gültig Juni bis September 2027</p>
       <span class="bars" aria-hidden="true"></span>
     </div>
   </section>
@@ -356,7 +359,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
 const field=$('field'),foil=$('foil'),symbols=$('symbols'),msg=$('msg'),again=$('again'),claim=$('claim'),lastEl=$('last'),game=$('game'),prize=$('prize'),top=$('top'),sub=$('sub');
 const fx=foil.getContext('2d');
-const KEY='advent-16-v3';
+const KEY='advent-16-v4';
 const SF='-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Inter,system-ui,sans-serif';
 
 const gift='<div class="sym"><div class="giftwrap"><img class="gift" src="geschenk-gold.png" alt="Geschenk"><span class="shine"></span></div></div>';
@@ -448,16 +451,16 @@ claim.addEventListener('click',()=>{if(revealing)return;revealing=true;
     setTimeout(()=>{rv.hidden=true;rv.classList.remove('boom','out');revealing=false},760)},1600);
 });
 
-/* date pick: own calendar, park season May to September 2027 */
+/* date pick: own calendar, park season June to September 2027 */
 const ok=$('ok'),cal=$('cal'),grid=$('grid');
-const MIN=new Date(2027,4,1),MAXM=new Date(2027,9,1),MAXD=new Date(2027,8,30);
-let view=new Date(2027,4,1),chosen=null;
+const MIN=new Date(2027,5,1),MAXM=new Date(2027,9,1),MAXD=new Date(2027,8,30);
+let view=new Date(2027,5,1),chosen=null;
 try{const d=localStorage.getItem(KEY+'-date');if(d){const [y,m,dd]=d.split('-');chosen=new Date(+y,+m-1,+dd);view=new Date(+y,+m-1,1)}}catch(e){}
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const showDay=()=>{$('ask').innerHTML=chosen?'Datum auswählen <span class="picked">· '+chosen.toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'long'})+'</span>':'Datum auswählen'};
 const renderCal=()=>{
   $('mlabel').textContent=view.toLocaleDateString('de-DE',{month:'long',year:'numeric'});
-  $('prevm').disabled=view<=new Date(2027,4,1);$('nextm').disabled=view>=new Date(MAXM.getFullYear(),MAXM.getMonth()-1,1);
+  $('prevm').disabled=view<=new Date(2027,5,1);$('nextm').disabled=view>=new Date(MAXM.getFullYear(),MAXM.getMonth()-1,1);
   let h=['Mo','Di','Mi','Do','Fr','Sa','So'].map(w=>'<span class="wd">'+w+'</span>').join('');
   const first=(new Date(view.getFullYear(),view.getMonth(),1).getDay()+6)%7,days=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
   for(let k=0;k<first;k++)h+='<span></span>';
@@ -532,28 +535,36 @@ const gameOver=()=>{if(!ac||!soundOn)return;const t=ac.currentTime+.03;
   o.connect(lp);lp.connect(g);g.connect(master);o.start(t+.22);o.stop(t+.9)};
 /* modern success: quick bright pluck arpeggio with sparkle */
 
-/* Charlie backflips on win */
-const flipSfx=dbl=>{if(!ac||!soundOn)return;const t=ac.currentTime+.02,up=dbl?.45:.32,land=dbl?.78:.58;
-  const len=Math.floor(ac.sampleRate*.8),b=ac.createBuffer(1,len,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
-  const src=ac.createBufferSource();src.buffer=b;const f=ac.createBiquadFilter();f.type='bandpass';f.Q.value=1.4;
-  f.frequency.setValueAtTime(350,t);f.frequency.exponentialRampToValueAtTime(2800,t+up);f.frequency.exponentialRampToValueAtTime(450,t+land);
-  const g=ac.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.08,t+.07);g.gain.exponentialRampToValueAtTime(.0001,t+land);
-  src.connect(f);f.connect(g);g.connect(master);src.start(t);src.stop(t+.8);
-  const o=ac.createOscillator(),og=ac.createGain();o.type='sine';o.frequency.setValueAtTime(240,t);o.frequency.exponentialRampToValueAtTime(dbl?1050:760,t+.24);
-  og.gain.setValueAtTime(.0001,t);og.gain.exponentialRampToValueAtTime(.045,t+.03);og.gain.exponentialRampToValueAtTime(.0001,t+.3);o.connect(og);og.connect(master);o.start(t);o.stop(t+.32);
-  const L=t+land,k=ac.createOscillator(),kg=ac.createGain();k.frequency.setValueAtTime(150,L);k.frequency.exponentialRampToValueAtTime(48,L+.13);
-  kg.gain.setValueAtTime(.13,L);kg.gain.exponentialRampToValueAtTime(.0001,L+.2);k.connect(kg);kg.connect(master);k.start(L);k.stop(L+.22);
-  setTimeout(()=>playSample('hop',.035,1+Math.random()*.08),land*1000+80);
-  if(dbl)setTimeout(()=>{if(!ac||!soundOn)return;const t2=ac.currentTime+.01;[84,88,91,96].forEach((n,i)=>pluck(hz(n),t2+i*.06,.025,.5))},land*1000+250)};
+/* Charlie backflips on win (front view: rotateX with crouch, airtime, landing) */
+const flipSfx=(dbl,D)=>{if(!ac||!soundOn)return;const t0=ac.currentTime+.02,t=t0+D*.22/1000,land=t0+D*.84/1000,air=land-t;
+  const len=Math.floor(ac.sampleRate*1.2),b=ac.createBuffer(1,len,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
+  const src=ac.createBufferSource();src.buffer=b;const f=ac.createBiquadFilter();f.type='bandpass';f.Q.value=1.1;
+  f.frequency.setValueAtTime(300,t);f.frequency.exponentialRampToValueAtTime(dbl?3200:2400,t+air*.5);f.frequency.exponentialRampToValueAtTime(380,land);
+  const g=ac.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.07,t+air*.45);g.gain.exponentialRampToValueAtTime(.0001,land+.02);
+  src.connect(f);f.connect(g);g.connect(master);src.start(t);src.stop(land+.1);
+  const sc=ac.createOscillator(),sg=ac.createGain();sc.type='triangle';sc.frequency.setValueAtTime(90,t0+D*.1/1000);sc.frequency.exponentialRampToValueAtTime(55,t);
+  sg.gain.setValueAtTime(.0001,t0);sg.gain.exponentialRampToValueAtTime(.05,t-.04);sg.gain.exponentialRampToValueAtTime(.0001,t+.05);sc.connect(sg);sg.connect(master);sc.start(t0);sc.stop(t+.06);
+  [0,.055].forEach((o,k)=>{const L=land+o,kk=ac.createOscillator(),kg=ac.createGain();kk.frequency.setValueAtTime(k?120:160,L);kk.frequency.exponentialRampToValueAtTime(45,L+.12);
+    kg.gain.setValueAtTime(k?.08:.13,L);kg.gain.exponentialRampToValueAtTime(.0001,L+.18);kk.connect(kg);kg.connect(master);kk.start(L);kk.stop(L+.2)});
+  setTimeout(()=>playSample('hop',.035,1+Math.random()*.08),D*.84+140);
+  if(dbl)setTimeout(()=>{if(!ac||!soundOn)return;const t2=ac.currentTime+.01;[84,88,91,96].forEach((n,i)=>pluck(hz(n),t2+i*.06,.025,.5))},D*.84+320)};
 let flipTimer=null,flipN=0;
-const doFlip=()=>{const w=$('pola'),wb=w&&w.querySelector('.wbox');if(!wb||w.hidden||!w.classList.contains('party')||!wb.animate){clearInterval(flipTimer);flipTimer=null;return}
-  flipN++;const dbl=flipN%3===0,r=dbl?720:360,D=dbl?860:660;
-  wb.style.transformOrigin='50% 58%';
-  wb.animate([{transform:'translateY(0) rotate(0deg) scale(1,1)'},{transform:'translateY(0) rotate(0deg) scale(1.14,.84)',offset:.13},
-    {transform:`translateY(-60%) rotate(${-r*.5}deg) scale(.96,1.04)`,offset:.5},{transform:`translateY(0) rotate(${-r}deg) scale(1,1)`,offset:.86},
-    {transform:`translateY(0) rotate(${-r}deg) scale(1.16,.84)`,offset:.93},{transform:`translateY(0) rotate(${-r}deg) scale(1,1)`}],{duration:D,easing:'ease-in-out'});
-  flipSfx(dbl)};
-const startFlips=()=>{if(reduce)return;clearInterval(flipTimer);flipN=0;setTimeout(()=>{doFlip();flipTimer=setInterval(doFlip,1750)},650)};
+const fr=(y,rx,sx,sy,bl)=>({transform:`perspective(520px) translateY(${y}%) rotateX(${rx}deg) scale(${sx},${sy})`,filter:`drop-shadow(0 8px 10px rgba(0,0,0,.35)) blur(${bl}px)`});
+const doFlip=()=>{const w=$('pola'),wb=w&&w.querySelector('.wbox');if(!wb||w.hidden||!w.classList.contains('party')||!wb.animate){flipTimer=null;return}
+  flipN++;const dbl=flipN%4===0,R=dbl?720:360,H=dbl?-135:-95,D=dbl?1500:1100;
+  wb.style.transformOrigin='50% 55%';
+  const k=[Object.assign(fr(0,0,1,1,0),{offset:0}),Object.assign(fr(7,0,1.12,.78,0),{offset:.16,easing:'cubic-bezier(.2,.8,.3,1)'}),
+    Object.assign(fr(-14,R*.04,.92,1.14,0),{offset:.24,easing:'cubic-bezier(.25,.6,.45,1)'}),
+    Object.assign(fr(H,R*.5,1,1,1.4),{offset:.52,easing:'cubic-bezier(.55,0,.8,.45)'}),
+    Object.assign(fr(-12,R*.95,1,1,.6),{offset:.8,easing:'ease-in'}),
+    Object.assign(fr(0,R,1.16,.8,0),{offset:.85,easing:'ease-out'}),Object.assign(fr(-5,R,.97,1.05,0),{offset:.93}),Object.assign(fr(0,R,1,1,0),{offset:1})];
+  wb.animate(k,{duration:D});
+  const sh=w.querySelector('.fshadow');if(sh&&sh.animate)sh.animate([{transform:'translateX(-50%) scale(1)',opacity:.55},{transform:'translateX(-50%) scale(1.15,1)',opacity:.6,offset:.16},
+    {transform:`translateX(-50%) scale(${dbl?.35:.45})`,opacity:.18,offset:.52},{transform:'translateX(-50%) scale(1.2,1)',opacity:.6,offset:.85},{transform:'translateX(-50%) scale(1)',opacity:.55}],{duration:D});
+  flipSfx(dbl,D);flipTimer=setTimeout(doFlip,D+(dbl?1300:950))};
+const startFlips=()=>{if(reduce)return;clearTimeout(flipTimer);flipN=0;const w=$('pola');
+  if(w&&!w.querySelector('.fshadow')){const sh=document.createElement('span');sh.className='fshadow';w.appendChild(sh)}
+  flipTimer=setTimeout(doFlip,650)};
 const winSfx=()=>{if(!ac||!soundOn)return;const t=ac.currentTime+.03;
   [72,76,79,84].forEach((n,k)=>pluck(hz(n),t+k*.07,.035,.5));
   [96,100,103].forEach((n,k)=>osc(hz(n),t+.3+k*.04,.25,.012,'sine',master,.003))};
@@ -657,7 +668,7 @@ const goStep=n=>{
   const rv=$('reveal');rv.hidden=true;rv.classList.remove('boom','out');
   raining=false;ps=[];
   try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'-date')}catch(e){}
-  chosen=null;view=new Date(2027,4,1);renderCal();showDay();if(typeof syncSend==='function')syncSend();
+  chosen=null;view=new Date(2027,5,1);renderCal();showDay();if(typeof syncSend==='function')syncSend();
   document.body.classList.remove('won');prize.hidden=true;prize.classList.remove('enter');game.hidden=false;
   msg.textContent='';again.hidden=true;claim.hidden=true;foil.classList.remove('gone');
   const p=$('pola');p.classList.remove('pop');
