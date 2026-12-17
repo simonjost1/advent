@@ -321,8 +321,8 @@ body.won .dish{height:clamp(110px,25svh,290px)!important}
     </div>
 
     <div class="prize" id="prize" hidden>
-      <div class="dishwrap"><img class="dish" src="noosh-essen.webp" alt="Persische Kebab-Platte im Noosh" style="object-position:50% 50%"></div>
-      <img src="noosh-schild.webp" alt="Noosh" style="display:block;height:40px;width:auto;margin:12px auto 2px;border-radius:8px">
+      <div class="dishwrap"><img class="dish" src="noosh-essen.webp" alt="Persische Kebab-Platte im Noosh" style="object-position:50% 75%"></div>
+      <img src="noosh-schild.webp" alt="Noosh" style="display:block;width:auto;height:clamp(52px,8svh,72px);margin:0 auto -4px;border-radius:12px;box-shadow:0 6px 18px rgba(0,202,224,.3)">
       <h2 style="font-size:clamp(22px,6.6vw,28px);white-space:nowrap">Iranisch essen</h2>
       <p class="sub4">im Noosh in Charlottenburg 🧡</p>
       <div class="pick">
@@ -360,7 +360,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
 const field=$('field'),foil=$('foil'),symbols=$('symbols'),msg=$('msg'),again=$('again'),claim=$('claim'),lastEl=$('last'),game=$('game'),prize=$('prize'),top=$('top'),sub=$('sub');
 const fx=foil.getContext('2d');
-const KEY='advent-17-v1';
+const KEY='advent-17-v2';
 const SF='-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Inter,system-ui,sans-serif';
 
 const gift='<div class="sym"><div class="giftwrap"><img class="gift" src="geschenk-gold.png" alt="Geschenk"><span class="shine"></span></div></div>';
