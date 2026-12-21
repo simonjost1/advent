@@ -2,6 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
+<script>const door22URL=new URL(location.href);if(door22URL.searchParams.get('v')!=='8'){door22URL.searchParams.set('v','8');history.replaceState(history.state,'',door22URL)}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Türchen 22</title>
 <meta name="robots" content="noindex,nofollow">
@@ -312,6 +313,14 @@ body.won .dish{height:clamp(110px,25svh,290px)!important}
 .watcher.kissy .wbox{animation:kissPop .5s cubic-bezier(.3,1.6,.5,1)}
 @keyframes kissPop{0%{transform:scale(.92)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
 .heart{position:fixed;z-index:80;pointer-events:none;font-size:26px;will-change:transform,opacity}
+/* The MP4 contains the picture and its grayscale matte side by side. */
+.dennis-source{position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.dennis-cutout{position:fixed;left:50%;top:0;z-index:65;width:min(82vw,39svh,360px);height:auto;pointer-events:none;transform:translateX(-50%);animation:dennisIn .18s ease-out both}
+.dennis-cutout[hidden],.dennis-actions[hidden]{display:none}
+.dennis-actions{display:grid;gap:8px}
+.dennis-skip{justify-self:center;border:0;background:none;color:inherit;text-decoration:underline;padding:10px 16px;font:inherit;cursor:pointer}
+@keyframes dennisIn{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.dennis-cutout{animation:none}}
 </style>
 </head>
 <body>
@@ -338,6 +347,10 @@ body.won .dish{height:clamp(110px,25svh,290px)!important}
       <p class="last" id="last" hidden>Letzte Chance</p>
       <p class="msg" id="msg"></p>
       <button type="button" class="btn" id="again" hidden>Noch 1x Versuch</button>
+      <div class="dennis-actions" id="dennis-actions" hidden>
+        <button type="button" class="btn" id="dennis-play">Geburtstagsgruß mit Ton abspielen</button>
+        <button type="button" class="dennis-skip" id="dennis-skip">Weiter zum Gewinn</button>
+      </div>
       <button type="button" class="btn claim" id="claim" hidden>Zum Gewinn</button>
     </div>
 
@@ -371,6 +384,8 @@ body.won .dish{height:clamp(110px,25svh,290px)!important}
 <div class="gate" id="gate"><button type="button" id="gatebtn" aria-label="Ton einschalten und starten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3l5-4v13l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M18.6 6.4a7.6 7.6 0 0 1 0 11.2"/></svg></button><p>Ton an 🔊</p><small>Tippen zum Starten</small></div>
 <img src="ch-kiss.webp" alt="" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">
 <div class="hb" id="hb" hidden><span>Happy Birthday,<br>Dorsa! 🎂</span></div>
+<video class="dennis-source" id="dennis-video" src="dennis-v8.mp4" preload="auto" playsinline webkit-playsinline aria-hidden="true"></video>
+<canvas class="dennis-cutout" id="dennis-cutout" width="352" height="480" role="img" aria-label="Dennis gratuliert Dorsa zum Geburtstag" hidden></canvas>
 <canvas id="confetti" aria-hidden="true"></canvas>
 <div class="kclip" aria-hidden="true">
 <div class="kisser" id="kisser" aria-hidden="true" hidden><img src="simon-kuss.webp" alt=""></div>
@@ -394,7 +409,7 @@ const ROUND2=[gift,MISS,gift];
 const ROUND3=[gift,gift,gift];
 const ROUNDS=[ROUND3];
 
-let round=1,done=false,drawing=false,prev=null,checks=0,sample=[];
+let round=1,done=false,drawing=false,prev=null,checks=0,sample=[],scratchReady=false;
 let cellS=[],reacted=new Set(),wTimer=null;
 const wSet=(img,cls)=>{const w=$('pola'),i=$('wimg');if(!w||!i)return;clearTimeout(wTimer);i.src='ch-'+img+'.webp';w.classList.remove('in','happy','sad','weep','party');void w.offsetWidth;if(cls)w.classList.add(cls)};
 const cellCheck=()=>{if(done)return;const data=fx.getImageData(0,0,foil.width,foil.height).data;let missOpen=false;cellS.forEach((arr,idx)=>{if(!arr.length)return;let c=0;for(const k of arr){if(data[k]<40)c++}
@@ -432,7 +447,7 @@ const paintFoil=()=>{
 let step=1;
 const showBack=()=>{const b=$('back');if(b)b.hidden=!(step>1||done)};
 const setRound=n=>{step=n;
-  round=n;done=false;checks=0;foil.style.transition='none';symbols.style.visibility='hidden';
+  round=n;done=false;drawing=false;checks=0;scratchReady=false;foil.style.transition='none';symbols.style.visibility='hidden';
   symbols.innerHTML=ROUNDS[n-1].map(x=>'<div class="cell">'+x+'</div>').join('');
   paintFoil();symbols.style.visibility='';if(!document.body.classList.contains('won')){$('pola').hidden=false;wSet('watch','in')}$('sheen').hidden=false;if(typeof setPhase==='function')setPhase('scratch');requestAnimationFrame(()=>{foil.style.transition=''});showBack();
 };
@@ -450,14 +465,14 @@ const reveal=()=>{
     const pr=$('pola').getBoundingClientRect();if(pr.bottom>innerHeight)scrollBy({top:pr.bottom-innerHeight+16,behavior:'smooth'});
     msg.textContent=round===1?'Leider verloren!':'Oh nein, schon wieder eine Niete!';again.hidden=false;setPhase('lose');gameOver();
     kissTimers.push(setTimeout(()=>charlieKiss('dorsa'),1800));}
-  else{lastEl.hidden=true;msg.textContent='Yay, du hast gewonnen!';claim.hidden=false;wSet('happy','happy');window.hbShow&&window.hbShow();setTimeout(()=>{wSet('kiss','kissy');playSample('kiss',.5);window.heartsFrom&&window.heartsFrom($('wimg'))},1300);setTimeout(()=>{const pr=$('pola').getBoundingClientRect();if(pr.bottom>innerHeight)scrollBy({top:pr.bottom-innerHeight+16,behavior:'smooth'})},250);setPhase('win');winSfx();
-    try{localStorage.setItem(KEY,'won')}catch(e){}
+  else{lastEl.hidden=true;msg.textContent='Yay, du hast gewonnen!';wSet('happy','happy');window.hbShow&&window.hbShow();kissTimers.push(setTimeout(()=>{wSet('kiss','kissy');playSample('kiss',.5);window.heartsFrom&&window.heartsFrom($('wimg'))},1300));setTimeout(()=>{const pr=$('pola').getBoundingClientRect();if(pr.bottom>innerHeight)scrollBy({top:pr.bottom-innerHeight+16,behavior:'smooth'})},250);setPhase('win');winSfx();
+    startDennis();
     if(!reduce){burst();rain()}}
 };
 
 foil.addEventListener('pointerdown',e=>{if(done)return;$('sheen').hidden=true;scratchStart();drawing=true;foil.setPointerCapture(e.pointerId);prev=pos(e);scratch(prev,prev);});
-foil.addEventListener('pointermove',e=>{if(!drawing||done)return;const p=pos(e);const sp=Math.hypot(p.x-prev.x,p.y-prev.y);coinGrains(sp);scratch(prev,p);prev=p;if(++checks%8===0){cellCheck();if(cleared()>.58)reveal();}});
-const stop=()=>{scratchLevel(0);if(!drawing)return;drawing=false;if(cleared()>.56)reveal();};
+foil.addEventListener('pointermove',e=>{if(!drawing||done)return;const p=pos(e);const sp=Math.hypot(p.x-prev.x,p.y-prev.y);coinGrains(sp);scratch(prev,p);prev=p;if(!scratchReady&&++checks%8===0){cellCheck();scratchReady=cleared()>.58;}});
+const stop=()=>{scratchLevel(0);if(!drawing)return;drawing=false;if(scratchReady||cleared()>.56)reveal();};
 foil.addEventListener('pointerup',stop);foil.addEventListener('pointercancel',stop);
 
 again.addEventListener('click',()=>{clearKiss();sfx('tap');setPhase('scratch');setTimeout(()=>{const p=$('pola').getBoundingClientRect();if(p.bottom>innerHeight)scrollBy({top:p.bottom-innerHeight+16,behavior:'smooth'})},120);again.hidden=true;msg.textContent='';lastEl.hidden=round+1!==2;setRound(round+1);});
@@ -547,7 +562,7 @@ const songPlay=()=>{if(!ac||!soundOn||song)return;loadSong().then(b=>{if(!b||son
 const songStop=()=>{if(!song)return;const x=song;song=null;try{x.g.gain.setTargetAtTime(0,ac.currentTime,.1);setTimeout(()=>{try{x.sr.stop()}catch(e){}},500)}catch(e){}};
 window.songStart=()=>{songOn=true;stopMusic(.9);songPlay()};
 const startMusic=(style=phase)=>{if(!ac||!soundOn||music)return;if(songOn){songPlay();return}const bus=ac.createGain();bus.gain.value=0;bus.connect(master);const m={bus,timer:null,src:null};music=m;
-  loadBG().then(b=>{if(music!==m||!b)return;const src=ac.createBufferSource();src.buffer=b;src.loop=true;src.connect(bus);src.start();m.src=src;bus.gain.setTargetAtTime(BGML,ac.currentTime,.4)}).catch(()=>{})};
+  loadBG().then(b=>{if(music!==m||!b)return;const src=ac.createBufferSource();src.buffer=b;src.loop=true;src.connect(bus);src.start();m.src=src;bus.gain.setTargetAtTime(dennisDucked ? .10 : BGML,ac.currentTime,.4)}).catch(()=>{})};
 const stopMusic=(fade=.25)=>{if(!music)return;const m=music;music=null;clearTimeout(m.timer);setTimeout(()=>{try{m.src&&m.src.stop()}catch(e){}},fade*1000+380);
   try{m.bus.gain.cancelScheduledValues(ac.currentTime);m.bus.gain.setTargetAtTime(0,ac.currentTime,fade/3)}catch(e){}
   setTimeout(()=>{try{m.bus.disconnect()}catch(e){}},fade*1000+400)};
@@ -693,7 +708,7 @@ let won=false;try{won=localStorage.getItem(KEY)==='won'}catch(e){}
 const showPrize=()=>{showPrizeBase();step=3;showBack()};
 /* back: one step back, and that step starts fresh */
 const goStep=n=>{
-  clearKiss();clearInterval(barkTimer);revealing=false;
+  clearKiss();resetDennis();clearInterval(barkTimer);revealing=false;won=false;songOn=false;songStop();
   const rv=$('reveal');rv.hidden=true;rv.classList.remove('boom','out');
   raining=false;ps=[];
   try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'-date')}catch(e){}
@@ -705,7 +720,121 @@ const goStep=n=>{
   else{top.hidden=true;sub.hidden=true;lastEl.hidden=n!==2;p.hidden=false}
   setRound(n);scrollTo({top:0});
 };
-$('back').addEventListener('click',()=>{sfx('tap');goStep(step===3?2:step>1?(done?step:step-1):1)});
+$('back').addEventListener('click',()=>{sfx('tap');goStep(step===3?ROUNDS.length:step>1?(done?step:step-1):1)});
+const dennisVideo=$('dennis-video'), dennisCanvas=$('dennis-cutout'), dennisActions=$('dennis-actions');
+const dennisCtx=dennisCanvas.getContext('2d');
+const dennisBuffer=document.createElement('canvas');
+dennisBuffer.width=dennisCanvas.width*2;
+dennisBuffer.height=dennisCanvas.height;
+const dennisFrames=dennisBuffer.getContext('2d',{willReadFrequently:true});
+const dennisLead=44/24;
+let dennisState='idle', dennisRun=0, dennisTimer=0, dennisKissEnds=0, dennisDucked=false;
+
+function duckDennisMusic(duck) {
+  dennisDucked=duck;
+  if(music&&ac)music.bus.gain.setTargetAtTime(duck ? .10 : BGML,ac.currentTime,duck ? .08 : .24);
+}
+function positionDennis() {
+  if(dennisCanvas.hidden)return;
+  const bounds=field.getBoundingClientRect();
+  dennisCanvas.style.left=bounds.left+bounds.width/2+'px';
+  dennisCanvas.style.top=Math.max(8,bounds.bottom+42-dennisCanvas.offsetHeight)+'px';
+}
+addEventListener('resize',positionDennis);
+addEventListener('scroll',positionDennis,{passive:true});
+
+function resetDennis() {
+  dennisRun++;
+  dennisState='idle';
+  clearTimeout(dennisTimer);
+  dennisVideo.pause();
+  if(dennisVideo.readyState)dennisVideo.currentTime=0;
+  dennisCanvas.hidden=true;
+  dennisActions.hidden=true;
+  duckDennisMusic(false);
+}
+function finishDennis() {
+  resetDennis();
+  claim.hidden=false;
+  try{localStorage.setItem(KEY,'won')}catch(e){}
+}
+function offerDennisRetry(run) {
+  if(run!==dennisRun||dennisState!=='playing')return;
+  dennisRun++;
+  dennisState='retry';
+  clearTimeout(dennisTimer);
+  dennisVideo.pause();
+  dennisCanvas.hidden=true;
+  duckDennisMusic(false);
+  setTimeout(()=>{
+    if(dennisState==='retry'&&dennisRun===run+1)dennisActions.hidden=false;
+  },Math.max(0,dennisKissEnds-performance.now()));
+}
+function watchDennis(run) {
+  clearTimeout(dennisTimer);
+  dennisTimer=setTimeout(()=>offerDennisRetry(run),7000);
+}
+function paintDennis() {
+  const w=dennisCanvas.width,h=dennisCanvas.height;
+  dennisFrames.drawImage(dennisVideo,0,0,w*2,h);
+  const color=dennisFrames.getImageData(0,0,w,h);
+  const matte=dennisFrames.getImageData(w,0,w,h).data;
+  for(let i=0;i<matte.length;i+=4)color.data[i+3]=matte[i]<6?0:matte[i];
+  dennisCtx.putImageData(color,0,0);
+}
+function playDennis(retry=false) {
+  const run=++dennisRun;
+  dennisState='playing';
+  dennisActions.hidden=true;
+  if(!dennisCtx||!dennisFrames||dennisVideo.error){
+    offerDennisRetry(run);
+    return;
+  }
+  if(retry&&dennisVideo.readyState)dennisVideo.currentTime=dennisLead;
+  dennisVideo.muted=false;
+  watchDennis(run);
+  const render=()=>{
+    if(run!==dennisRun||dennisState!=='playing')return;
+    if(dennisVideo.readyState>=2&&performance.now()>=dennisKissEnds&&dennisVideo.currentTime>=dennisLead-.04){
+      duckDennisMusic(true);
+      try{paintDennis()}catch(e){offerDennisRetry(run);return}
+      if(dennisCanvas.hidden){dennisCanvas.hidden=false;positionDennis()}
+    }
+    if(dennisVideo.requestVideoFrameCallback)dennisVideo.requestVideoFrameCallback(render);
+    else requestAnimationFrame(render);
+  };
+  // Call play synchronously from scratch release or the explicit retry button.
+  try {
+    const playback=dennisVideo.play();
+    if(playback)playback.catch(()=>offerDennisRetry(run));
+    if(dennisVideo.requestVideoFrameCallback)dennisVideo.requestVideoFrameCallback(render);
+    else requestAnimationFrame(render);
+  } catch(e) {
+    offerDennisRetry(run);
+  }
+}
+function startDennis() {
+  dennisKissEnds=performance.now()+1800;
+  playDennis();
+}
+dennisVideo.addEventListener('timeupdate',()=>{
+  if(dennisState==='playing'&&!dennisVideo.paused){
+    watchDennis(dennisRun);
+    if(dennisVideo.currentTime>=dennisLead-.23&&!dennisDucked)duckDennisMusic(true);
+  }
+});
+dennisVideo.addEventListener('ended',()=>{if(dennisState==='playing')finishDennis()});
+dennisVideo.addEventListener('error',()=>{if(dennisState==='playing')offerDennisRetry(dennisRun)});
+$('dennis-play').addEventListener('click',()=>{
+  if(dennisState!=='retry')return;
+  if(dennisVideo.error)dennisVideo.load();
+  duckDennisMusic(true);
+  playDennis(true);
+});
+$('dennis-skip').addEventListener('click',finishDennis);
+$('gatebtn').addEventListener('click',()=>{
+  if(!won&&dennisVideo.networkState===HTMLMediaElement.NETWORK_IDLE&&dennisVideo.readyState<2)dennisVideo.load();
+});
 const start=()=>{if(won){phase='win';showPrize();window.songStart&&window.songStart();}else setRound(1);};
 if(document.readyState==='complete')start();else addEventListener('load',start);
 new ResizeObserver(()=>{if(!done&&!won&&!game.hidden&&symbols.children.length)paintFoil()}).observe(field);
