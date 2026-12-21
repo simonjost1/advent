@@ -305,6 +305,12 @@ body.won .dish{height:clamp(110px,25svh,290px)!important}
 .gate p{margin:0;color:#fff;font-size:18px;font-weight:700;text-align:center}
 .gate small{color:rgba(255,255,255,.75);font-size:14px}
 @keyframes gpulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}100%{box-shadow:0 0 0 34px rgba(255,255,255,0)}}
+.watcher{height:clamp(130px,23svh,210px)}
+.watcher .wbox,.watcher.in .wbox{animation:none}
+.watcher.in .wbox{animation:wIn .55s cubic-bezier(.3,1.5,.5,1) both}
+.watcher.kissy .wbox{animation:kissPop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes kissPop{0%{transform:scale(.92)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+.heart{position:fixed;z-index:80;pointer-events:none;font-size:26px;will-change:transform,opacity}
 </style>
 </head>
 <body>
@@ -331,7 +337,7 @@ body.won .dish{height:clamp(110px,25svh,290px)!important}
       <p class="last" id="last" hidden>Letzte Chance</p>
       <p class="msg" id="msg"></p>
       <button type="button" class="btn" id="again" hidden>Noch 1x Versuch</button>
-      <button type="button" class="btn claim" id="claim" hidden>Zum Gewinn<span class="charlie" id="charlie" aria-hidden="true"><span class="cshadow"></span><span class="cbody"><img class="cstand" src="charlie-stand.webp" alt=""><img class="cjump" src="charlie-jump.webp" alt=""></span></span></button>
+      <button type="button" class="btn claim" id="claim" hidden>Zum Gewinn</button>
     </div>
 
     <div class="prize" id="prize" hidden>
@@ -362,6 +368,7 @@ body.won .dish{height:clamp(110px,25svh,290px)!important}
 </main>
 <button type="button" class="back" id="back" aria-label="Zurück" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <div class="gate" id="gate"><button type="button" id="gatebtn" aria-label="Ton einschalten und starten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3l5-4v13l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M18.6 6.4a7.6 7.6 0 0 1 0 11.2"/></svg></button><p>Ton an 🔊</p><small>Tippen zum Starten</small></div>
+<img src="ch-kiss.webp" alt="" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">
 <div class="hb" id="hb" hidden><span>Happy Birthday,<br>Dorsa! 🎂</span></div>
 <canvas id="confetti" aria-hidden="true"></canvas>
 <div class="kclip" aria-hidden="true">
@@ -375,7 +382,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
 const field=$('field'),foil=$('foil'),symbols=$('symbols'),msg=$('msg'),again=$('again'),claim=$('claim'),lastEl=$('last'),game=$('game'),prize=$('prize'),top=$('top'),sub=$('sub');
 const fx=foil.getContext('2d');
-const KEY='advent-22-v3';
+const KEY='advent-22-v4';
 const SF='-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Inter,system-ui,sans-serif';
 
 const gift='<div class="sym"><div class="cake" role="img" aria-label="Geburtstagstorte">🎂</div></div>';
@@ -442,7 +449,7 @@ const reveal=()=>{
     const pr=$('pola').getBoundingClientRect();if(pr.bottom>innerHeight)scrollBy({top:pr.bottom-innerHeight+16,behavior:'smooth'});
     msg.textContent=round===1?'Leider verloren!':'Oh nein, schon wieder eine Niete!';again.hidden=false;setPhase('lose');gameOver();
     kissTimers.push(setTimeout(()=>charlieKiss('dorsa'),1800));}
-  else{lastEl.hidden=true;msg.textContent='Yay, du hast gewonnen!';claim.hidden=false;wSet('happy','party');startFlips();window.hbShow&&window.hbShow();if(!playSample('dhappy',.12))playSample('hop',.03);setTimeout(()=>{const pr=$('pola').getBoundingClientRect();if(pr.bottom>innerHeight)scrollBy({top:pr.bottom-innerHeight+16,behavior:'smooth'})},250);startBarks();setPhase('win');winSfx();setTimeout(winTune,350);
+  else{lastEl.hidden=true;msg.textContent='Yay, du hast gewonnen!';claim.hidden=false;wSet('happy','happy');window.hbShow&&window.hbShow();setTimeout(()=>{wSet('kiss','kissy');playSample('kiss',.5);window.heartsFrom&&window.heartsFrom($('wimg'))},1300);setTimeout(()=>{const pr=$('pola').getBoundingClientRect();if(pr.bottom>innerHeight)scrollBy({top:pr.bottom-innerHeight+16,behavior:'smooth'})},250);setPhase('win');winSfx();
     try{localStorage.setItem(KEY,'won')}catch(e){}
     if(!reduce){burst();rain()}}
 };
@@ -516,7 +523,7 @@ window.popAt=el=>{try{const r=el.getBoundingClientRect();if(typeof burstAt==='fu
  const n=ac.createBufferSource();n.buffer=b;const f=ac.createBiquadFilter();f.type='highpass';f.frequency.value=900;const g=ac.createGain();g.gain.value=.9;n.connect(f);f.connect(g);g.connect(master);n.start(t);
  const o=ac.createOscillator(),og=ac.createGain();o.frequency.setValueAtTime(180,t);o.frequency.exponentialRampToValueAtTime(50,t+.12);og.gain.setValueAtTime(.5,t);og.gain.exponentialRampToValueAtTime(.001,t+.14);o.connect(og);og.connect(master);o.start(t);o.stop(t+.16)}}catch(e){}};
 window.hbShow=()=>{const h=document.getElementById('hb');if(!h)return;h.hidden=false;const sp=h.querySelector('span');sp.style.animation='none';void sp.offsetWidth;sp.style.animation='';setTimeout(()=>{h.hidden=true},2900);if(typeof burstAt==='function'){burstAt(innerWidth*.25,innerHeight*.35);setTimeout(()=>burstAt(innerWidth*.75,innerHeight*.4),300)}};
-const playSample=(n,vol=1,rate=1)=>{if(!ac||!soundOn||!SAMPLES[n])return false;const b=ac.createBufferSource();b.buffer=SAMPLES[n];b.playbackRate.value=rate;const g=ac.createGain();g.gain.value=vol;b.connect(g);g.connect(master);b.start();return {src:b,gain:g}};
+const playSample=(n,vol=1,rate=1)=>{if(n==='hop'||n==='growl'||n==='whimper')return false;if(!ac||!soundOn||!SAMPLES[n])return false;const b=ac.createBufferSource();b.buffer=SAMPLES[n];b.playbackRate.value=rate;const g=ac.createGain();g.gain.value=vol;b.connect(g);g.connect(master);b.start();return {src:b,gain:g}};
 let whimperNode=null;
 const stopWhimper=()=>{if(whimperNode&&ac){try{whimperNode.gain.gain.setTargetAtTime(0,ac.currentTime,.05);whimperNode.src.stop(ac.currentTime+.3)}catch(e){}}whimperNode=null};
 const ensureAudio=()=>{if(ac)return;try{ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.55;master.connect(ac.destination);loadSamples()}catch(e){ac=null}};
@@ -721,6 +728,11 @@ function rain(){if(reduce)return;raining=true;run()}
 }
 
 {const g=document.getElementById('gate'),gb=document.getElementById('gatebtn');if(g&&gb){gb.addEventListener('click',()=>{const sb=document.getElementById('sound');if(sb&&!sb.classList.contains('on'))sb.click();g.classList.add('out');setTimeout(()=>{g.remove()},450);const t=document.querySelector('.ticket');if(t&&!document.body.classList.contains('won'))setTimeout(()=>t.scrollIntoView({behavior:'smooth',block:'start'}),200)})}}
+
+window.heartsFrom=el=>{if(!el)return;const r=el.getBoundingClientRect(),x0=r.left+r.width*.5,y0=r.top+r.height*.32;
+ for(let i=0;i<16;i++){const h=document.createElement('span');h.className='heart';h.textContent=['❤️','💖','💕','💗'][i%4];h.style.left=x0+'px';h.style.top=y0+'px';h.style.fontSize=(18+Math.random()*20)+'px';document.body.appendChild(h);
+  const dx=(Math.random()-.5)*260,dy=-(160+Math.random()*300),rot=(Math.random()-.5)*60,d=1600+Math.random()*1200;
+  h.animate([{transform:'translate(-50%,-50%) scale(.2)',opacity:0},{transform:`translate(calc(-50% + ${dx*.3}px),calc(-50% + ${dy*.25}px)) scale(1)`,opacity:1,offset:.2},{transform:`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) rotate(${rot}deg) scale(.9)`,opacity:0}],{duration:d,delay:i*70,easing:'cubic-bezier(.2,.6,.4,1)',fill:'forwards'}).onfinish=()=>h.remove()}};
 </script>
 </body>
 </html>
