@@ -306,17 +306,26 @@ body.won .dish{height:clamp(110px,25svh,290px)!important}
 @keyframes loopy{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-50%,0)}}
 .loop.big{width:min(92vw,calc(92svh*9/16));aspect-ratio:9/16;border-radius:14px}
 .loop.big .track{animation-duration:70s}
-.teabtn{width:52px;height:52px;padding:0;font-size:28px;line-height:52px;border-radius:50%;background:#fff4d6;box-shadow:0 4px 14px rgba(0,0,0,.12);animation:teaw 2.6s ease-in-out infinite}
+.teabtn{width:74px;height:74px;padding:0;font-size:40px;line-height:74px;border-radius:50%;background:#fff4d6;box-shadow:0 4px 14px rgba(0,0,0,.12);animation:teaw 2.6s ease-in-out infinite}
 @keyframes teaw{0%,100%{transform:rotate(0)}8%{transform:rotate(-12deg)}16%{transform:rotate(10deg)}24%{transform:rotate(0)}}
 #boyv{position:fixed;width:2px;height:2px;opacity:.01;left:0;top:0;pointer-events:none}
 #pola{display:none!important}
-.tablewrap{position:relative;width:min(80vw,330px);aspect-ratio:432/622;margin:-40px auto 0;pointer-events:none}
+.tablewrap{position:relative;z-index:5;width:min(80vw,330px);aspect-ratio:432/622;margin:calc(16px - min(80vw,330px)*0.881) auto 0;pointer-events:none}
 .tablewrap .tbl{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
 .tablewrap.play .tbl{visibility:hidden}
 .boyc{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
 body.won .tablewrap{display:none}
-body.won .tablewrap.float{display:block;position:fixed;left:50%;bottom:-10px;margin:0;transform:translateX(-50%);z-index:75;width:min(56vw,240px);animation:tUp .3s ease-out}
-@keyframes tUp{from{transform:translate(-50%,40%);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+body.won .tablewrap.float{display:block;position:fixed;left:50%;bottom:-14px;margin:0;transform:translateX(-50%);z-index:75;width:min(60vw,260px);animation:tUp .45s cubic-bezier(.2,.8,.3,1)}
+body.won .tablewrap.float.leave{animation:tDown .55s cubic-bezier(.5,0,.8,.4) forwards}
+@keyframes tDown{from{transform:translate(-50%,0);opacity:1}to{transform:translate(-50%,75%);opacity:0}}
+@keyframes tUp{from{transform:translate(-50%,75%);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+.gate{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(3,18,13,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:opacity .4s ease}
+.gate.out{opacity:0;pointer-events:none}
+.gate button{width:124px;height:124px;border-radius:50%;border:0;background:#fff;color:#c21d48;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(255,255,255,.5);animation:gpulse 1.6s ease-out infinite;cursor:pointer}
+.gate button svg{width:62px;height:62px}
+.gate p{margin:0;color:#fff;font-size:18px;font-weight:700;text-align:center}
+.gate small{color:rgba(255,255,255,.75);font-size:14px}
+@keyframes gpulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}100%{box-shadow:0 0 0 34px rgba(255,255,255,0)}}
 .colfull{position:fixed;inset:0;z-index:60;background:rgba(10,12,10,.94);display:flex;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top)) 14px}
 .colfull[hidden]{display:none}
 .colfull img{max-width:100%;max-height:100%;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
@@ -361,7 +370,7 @@ body.won .dish.show,body.won .dish.collage{height:clamp(300px,54svh,540px)!impor
     </div>
 
     <div class="prize" id="prize" hidden>
-      <div class="dishwrap"><div class="dish collage loop" id="col" role="img" aria-label="Collage unserer Urlaubsmomente"><div class="track"><img src="strip2.jpg" alt=""><img src="strip2.jpg" alt=""></div></div></div>
+      <div class="dishwrap"><div class="dish collage loop" id="col" role="img" aria-label="Collage unserer Urlaubsmomente"><div class="track"><img src="strip3.jpg" alt=""><img src="strip3.jpg" alt=""></div></div></div>
       <h2 style="font-size:clamp(19px,5.5vw,25px);white-space:nowrap">Ich vermisse dich, mein Schatz</h2>
       <p class="sub4">Ich freue mich so sehr darauf, nächstes Jahr wieder mit dir in den Urlaub zu fliegen ❤️</p><button type="button" class="teabtn" id="teabtn" aria-label="Eistee">🥤</button>
       <div class="pick" style="display:none">
@@ -388,9 +397,10 @@ body.won .dish.show,body.won .dish.collage{height:clamp(300px,54svh,540px)!impor
   <div class="reveal" id="reveal" hidden><div class="rv-flash"></div><img class="rv-gift" src="geschenk-gold.png" alt=""></div>
 </main>
 <button type="button" class="back" id="back" aria-label="Zurück" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="gate" id="gate"><button type="button" id="gatebtn" aria-label="Ton einschalten und starten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3l5-4v13l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M18.6 6.4a7.6 7.6 0 0 1 0 11.2"/></svg></button><p>Ton an 🔊</p><small>Tippen zum Starten</small></div>
 <canvas id="confetti" aria-hidden="true"></canvas>
 <video id="boyv" src="boy-table.mp4" playsinline preload="auto"></video>
-<div class="colfull" id="colfull" hidden><div class="loop big"><div class="track"><img src="strip2.jpg" alt=""><img src="strip2.jpg" alt=""></div></div><button type="button" id="colx" aria-label="Schließen">×</button></div>
+<div class="colfull" id="colfull" hidden><div class="loop big"><div class="track"><img src="strip3.jpg" alt=""><img src="strip3.jpg" alt=""></div></div><button type="button" id="colx" aria-label="Schließen">×</button></div>
 <div class="kclip" aria-hidden="true">
 <div class="kisser" id="kisser" aria-hidden="true" hidden><img src="simon-kuss.webp" alt=""></div>
 <div class="kisser kd" id="kisserD" aria-hidden="true" hidden><img src="dorsa-kuss.webp" alt=""></div>
@@ -402,7 +412,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
 const field=$('field'),foil=$('foil'),symbols=$('symbols'),msg=$('msg'),again=$('again'),claim=$('claim'),lastEl=$('last'),game=$('game'),prize=$('prize'),top=$('top'),sub=$('sub');
 const fx=foil.getContext('2d');
-const KEY='advent-21-v6';
+const KEY='advent-21-v7';
 const SF='-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Inter,system-ui,sans-serif';
 
 const gift='<div class="sym"><div class="giftwrap"><img class="gift" src="geschenk-gold.png" alt="Geschenk"><span class="shine"></span></div></div>';
@@ -766,12 +776,14 @@ const draw=()=>{const w=v.videoWidth,h=v.videoHeight/2;if(!w){raf=requestAnimati
  if(!v.paused&&!v.ended)raf=requestAnimationFrame(draw)};
 window.boyPrime=()=>{if(primed)return;primed=true;try{v.muted=false;const p=v.play();if(p&&p.then)p.then(()=>{v.pause();v.currentTime=0}).catch(()=>{primed=false})}catch(e){}};
 const tw=document.getElementById('tablewrap');
-window.boyShow=size=>{clearTimeout(hideT);cancelAnimationFrame(raf);if(size==='small')tw.classList.add('float');tw.classList.add('play');
+window.boyShow=size=>{clearTimeout(hideT);cancelAnimationFrame(raf);if(size==='small'){tw.classList.remove('leave');tw.classList.add('float')}tw.classList.add('play');
  v.currentTime=0;v.muted=false;window.__duck&&window.__duck(true);
  const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;v.play().catch(()=>{})});raf=requestAnimationFrame(draw)};
-v.addEventListener('ended',()=>{draw();window.__duck&&window.__duck(false);if(tw.classList.contains('float'))hideT=setTimeout(()=>{tw.classList.remove('float','play');ctx.clearRect(0,0,cv.width,cv.height)},1500)});
+v.addEventListener('ended',()=>{draw();window.__duck&&window.__duck(false);if(tw.classList.contains('float'))hideT=setTimeout(()=>{tw.classList.add('leave');setTimeout(()=>{tw.classList.remove('float','play','leave');ctx.clearRect(0,0,cv.width,cv.height)},560)},1100)});
 const tb=document.getElementById('teabtn');if(tb)tb.addEventListener('click',()=>window.boyShow('small'));
 }}
+
+{const g=document.getElementById('gate'),gb=document.getElementById('gatebtn');if(g&&gb){gb.addEventListener('click',()=>{const sb=document.getElementById('sound');if(sb&&!sb.classList.contains('on'))sb.click();window.boyPrime&&window.boyPrime();g.classList.add('out');setTimeout(()=>{g.remove()},450);const t=document.querySelector('.ticket');if(t&&!document.body.classList.contains('won'))setTimeout(()=>t.scrollIntoView({behavior:'smooth',block:'start'}),200)})}}
 </script>
 </body>
 </html>
