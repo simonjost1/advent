@@ -2,9 +2,11 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<script>const door22URL=new URL(location.href);if(door22URL.searchParams.get('v')!=='13'){door22URL.searchParams.set('v','13');history.replaceState(history.state,'',door22URL)}</script>
+<script>const door22URL=new URL(location.href);if(door22URL.searchParams.get('v')!=='14'){door22URL.searchParams.set('v','14');history.replaceState(history.state,'',door22URL)}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Türchen 22</title>
+<link rel="preload" as="image" href="dart-hand.webp">
+<link rel="preload" as="image" href="dart-stuck.webp">
 <meta name="robots" content="noindex,nofollow">
 <meta property="og:title" content="Adventslos #6 🎄">
 <meta property="og:description" content="Rubbel dein Türchen frei">
@@ -74,14 +76,13 @@ h1{margin:0;font-size:32px;font-weight:700;letter-spacing:-.025em;line-height:1.
 .dart-zone{position:relative;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
 .dart-zone.aiming{cursor:grabbing}
 .dart-zone .balloon-target{touch-action:none;cursor:inherit}
-.dart-rack{position:relative;height:86px;display:grid;place-items:center;overflow:visible}
+.dart-rack{position:relative;height:108px;display:grid;place-items:center;overflow:visible}
 .dart-rack[hidden],.held-dart[hidden]{display:none}
-.dart-rack svg,.held-dart{display:block;width:139px;height:99px;pointer-events:none;filter:drop-shadow(0 5px 5px rgba(65,36,25,.22))}
-.dart-rack svg{position:absolute;top:2px;left:50%;transform:translateX(-50%);transition:opacity .12s}
-.dart-zone.aiming .dart-rack svg,.dart-rack.throwing svg{opacity:0}
-.held-dart{position:fixed;left:0;top:0;z-index:12}
-.dart-flying,.dart-stuck{display:block;width:72px;height:24px}
-.dart-flying,.dart-stuck{pointer-events:none;filter:drop-shadow(0 2px 3px rgba(66,36,9,.34))}
+.dart-rack img,.held-dart{display:block;width:105px;height:131px;pointer-events:none;filter:drop-shadow(0 5px 5px rgba(65,36,25,.22))}
+.dart-rack img{position:absolute;top:0;left:50%;transform:translateX(-50%);transition:opacity .12s}
+.dart-zone.aiming .dart-rack img,.dart-rack.throwing img{opacity:0}
+.held-dart{position:fixed;left:0;top:0;z-index:12;transform-origin:27% 32%}
+.dart-flying,.dart-stuck{display:block;width:78px;height:78px;transform-origin:10.2% 90.7%;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(66,36,9,.34))}
 .dart-flying{position:fixed;left:0;top:0;z-index:8}
 .dart-wall{position:absolute;inset:0;z-index:3;pointer-events:none}
 .dart-stuck{position:absolute}
@@ -394,29 +395,7 @@ body.won .dish{height:clamp(110px,25svh,290px)!important}
         <div class="sheen" id="sheen" aria-hidden="true"><span></span><span></span><span></span></div>
         <div class="dart-wall" id="dart-wall" aria-hidden="true"></div>
       </div>
-      <div class="dart-rack" id="dart-rack" aria-hidden="true"><svg viewBox="0 0 160 114" aria-hidden="true">
-          <defs>
-            <linearGradient id="grip-skin" x1="0" x2="1" y2="1">
-              <stop stop-color="#f3ba88"/><stop offset=".58" stop-color="#d98a59"/><stop offset="1" stop-color="#a9563d"/>
-            </linearGradient>
-            <linearGradient id="grip-shadow" x1="0" x2="1" y2="1">
-              <stop stop-color="#b56548"/><stop offset="1" stop-color="#e8a677"/>
-            </linearGradient>
-            <symbol id="held-dart-art" viewBox="0 0 160 114">
-              <path d="M124 111c-6-19-17-25-34-32-15-6-20-18-15-25 4-7 14-7 22-1l24 19 25 16 14 26Z" fill="url(#grip-shadow)" stroke="#8f4a39" stroke-width="1.8"/>
-              <path d="M112 96c-10-8-20-15-27-26-3-5-12-11-19-18-5-5-5-11-1-15 4-3 10-3 15 0l20 16c10-6 21-4 30 4 8 8 11 20 17 27l13 12v18h-35Z" fill="url(#grip-skin)" stroke="#8f4a39" stroke-width="2"/>
-              <path d="M74 58 49 15l-2-9 7 7 30 43Z" fill="#f5dfa0" stroke="#855a26" stroke-width="1.7"/>
-              <path d="M86 73 69 54l5-5 18 19Z" fill="#d3a24a" stroke="#775024" stroke-width="1.6"/>
-              <path d="m73 54 8-6 4 5-8 6Z" fill="#f9e4a2" stroke="#8c5a25" stroke-width="1.1"/>
-              <path d="M85 65 67 61l6 13 13 7 17-4-6-7-2-11Z" fill="#bf2548" stroke="#7e1634" stroke-width="1.8" stroke-linejoin="round"/>
-              <path d="m86 66 17 11-17 4-4-6Zm-1 0 10-7 2 11Z" fill="#ee6681"/>
-              <path d="M117 80c-9-8-16-14-22-20-6-5-13-7-18-5-6 2-8 7-5 12 3 5 11 9 17 14l9 11c4 7 11 12 19 16" fill="url(#grip-skin)" stroke="#995039" stroke-width="1.8" stroke-linecap="round"/>
-              <path d="M75 60c3-4 9-5 13-2l5 5c-3 3-7 6-11 4l-5-3Z" fill="#f8c3a0" stroke="#cc875e" stroke-width="1.1"/>
-              <path d="M100 77c5 2 8 5 10 8m13-24 5 5" fill="none" stroke="#ac5e43" stroke-width="1.2" stroke-linecap="round" opacity=".62"/>
-            </symbol>
-          </defs>
-          <use href="#held-dart-art" x="0" y="0" width="160" height="114"></use>
-        </svg></div>
+      <div class="dart-rack" id="dart-rack" aria-hidden="true"><img src="dart-hand.webp" alt="" draggable="false"></div>
       </div>
       <p class="dart-status" id="dart-status" role="status"></p>
       <p class="last" id="last" hidden>Letzte Chance</p>
@@ -461,8 +440,8 @@ body.won .dish{height:clamp(110px,25svh,290px)!important}
 <div class="dennis-focus" id="dennis-focus" aria-hidden="true"></div>
 <canvas class="dennis-cutout" id="dennis-cutout" width="352" height="480" role="img" aria-label="Dennis gratuliert Dorsa zum Geburtstag" hidden></canvas>
 <div class="reveal" id="reveal" hidden aria-hidden="true"><div class="rv-flash"></div><img class="rv-gift" src="geschenk-gold.png" alt=""></div>
-<svg class="held-dart" id="held-dart" viewBox="0 0 160 114" aria-hidden="true" hidden><use href="#held-dart-art" x="0" y="0" width="160" height="114"></use></svg>
-<svg class="dart-flying" id="dart-flying" viewBox="0 0 72 24" aria-hidden="true" style="display:none"><path d="M12 12h53M69 12l-12-6v12z" fill="#f7dd92" stroke="#976218" stroke-width="2" stroke-linejoin="round"/><path d="M18 12 8 4H3l5 8-5 8h5z" fill="#c82450" stroke="#851436" stroke-width="1.4" stroke-linejoin="round"/><path d="M29 9v6m5-6v6" stroke="#c82450" stroke-width="1.5"/></svg>
+<img class="held-dart" id="held-dart" src="dart-hand.webp" alt="" draggable="false" aria-hidden="true" hidden>
+<img class="dart-flying" id="dart-flying" src="dart-stuck.webp" alt="" draggable="false" aria-hidden="true" style="display:none">
 <canvas id="confetti" aria-hidden="true"></canvas>
 <div class="kclip" aria-hidden="true">
 <div class="kisser" id="kisser" aria-hidden="true" hidden><img src="simon-kuss.webp" alt=""></div>
@@ -477,7 +456,7 @@ const field=$('field'),symbols=$('symbols'),msg=$('msg'),again=$('again'),lastEl
 const balloonTiles=[...$('balloon-motion').children], sheen=$('sheen'), sheenTiles=[...sheen.children];
 const dartRack=$('dart-rack'), dart=$('dart-flying'), dartStatus=$('dart-status'), dartWall=$('dart-wall');
 const dartZone=$('dart-zone'), heldDart=$('held-dart');
-const KEY='advent-22-v9', WIN_KEY='advent-22-v13';
+const KEY='advent-22-v9', WIN_KEY='advent-22-v14';
 
 const gift='<div class="sym"><div class="cake" role="img" aria-label="Geburtstagstorte">🎂</div></div>';
 window.TEARS=[[40.7,35.9],[53,36.3],[40.7,35.9],[53,36.3]];
@@ -542,27 +521,28 @@ const reveal=()=>{
   setTimeout(()=>{const pr=$('pola').getBoundingClientRect();if(pr.bottom>innerHeight)scrollBy({top:pr.bottom-innerHeight+16,behavior:'smooth'})},250);
   setPhase('win');winSfx();if(!reduce){burst();rain()}
 };
-const dartTipOffset=angle=>({x:31*Math.cos(angle),y:31*Math.sin(angle)});
+// The artwork has its point at 10.2%, 90.7% and leans down-left by 135°.
+const dartPlacement=(angle,scale)=>`translate(-10.2%,-90.7%) rotate(${angle-3*Math.PI/4}rad) scale(${scale})`;
 const animateDartTo=(from,aim,angle)=>{
   if(!DART_FLIGHT||!dart.animate)return;
-  const tip=dartTipOffset(angle),projectedRise=Math.max(10,(from.y-aim.y)*.18);
-  const place=(x,y,spin,scale)=>`translate(${x-36}px,${y-12}px) rotate(${spin}rad) scale(${scale})`;
+  const projectedRise=Math.max(10,(from.y-aim.y)*.18);
+  const place=(x,y,spin,scale)=>`translate(${x}px,${y}px) ${dartPlacement(spin,scale)}`;
   dart.style.display='block';
   dartAnimation=dart.animate([
     {transform:place(from.x,from.y,angle+.23,.94)},
     {transform:place((from.x+aim.x)/2,(from.y+aim.y)/2-projectedRise,angle-.08,.83),offset:.56},
-    {transform:place(aim.x-tip.x,aim.y-tip.y,angle,1)}
+    {transform:place(aim.x,aim.y,angle,1)}
   ],{duration:DART_FLIGHT,fill:'both',easing:'cubic-bezier(.34,.08,.63,1)'});
   whoosh(true);
 };
 const stickDart=(aim,angle)=>{
-  const wall=dartWall.getBoundingClientRect(),tip=dartTipOffset(angle);
+  const wall=dartWall.getBoundingClientRect();
   if(!wall.width||!wall.height)return;
   const arrow=dart.cloneNode(true);
   arrow.removeAttribute('id');arrow.removeAttribute('style');arrow.setAttribute('class','dart-stuck');
   arrow.style.left=`${100*(aim.x-wall.left)/wall.width}%`;
   arrow.style.top=`${100*(aim.y-wall.top)/wall.height}%`;
-  arrow.style.transform=`translate(${-36-tip.x}px,${-12-tip.y}px) rotate(${angle}rad)`;
+  arrow.style.transform=dartPlacement(angle,1);
   dartWall.appendChild(arrow);
 };
 const dodgeBalloon=(tile,aim)=>{
@@ -628,7 +608,7 @@ const stopAiming=()=>{
   dartZone.classList.remove('aiming');
 };
 const aimHand=(point,tilt=0)=>{
-  heldDart.style.transform=`translate(${point.x-67}px,${point.y-51}px) rotate(${tilt}deg)`;
+  heldDart.style.transform=`translate(${point.x}px,${point.y}px) translate(-27%,-32%) rotate(${tilt}deg)`;
 };
 const recordGrip=event=>{
   const point={x:event.clientX,y:event.clientY,time:event.timeStamp};
