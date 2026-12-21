@@ -383,7 +383,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
 const field=$('field'),foil=$('foil'),symbols=$('symbols'),msg=$('msg'),again=$('again'),claim=$('claim'),lastEl=$('last'),game=$('game'),prize=$('prize'),top=$('top'),sub=$('sub');
 const fx=foil.getContext('2d');
-const KEY='advent-22-v5';
+const KEY='advent-22-v6';
 const SF='-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Inter,system-ui,sans-serif';
 
 const gift='<div class="sym"><div class="cake" role="img" aria-label="Geburtstagstorte">🎂</div></div>';
@@ -470,12 +470,12 @@ const showPrizeBase=()=>{clearInterval(barkTimer);document.body.classList.add('w
 let revealing=false;
 claim.addEventListener('click',()=>{if(revealing)return;revealing=true;
   const rv=$('reveal');clearInterval(barkTimer);
-  if(reduce){showPrize();scrollTo({top:0});revealing=false;return}
+  if(reduce){showPrize();window.songStart&&window.songStart();scrollTo({top:0});revealing=false;return}
   rv.hidden=false;rv.classList.remove('boom','out');
   if(music&&ac)music.bus.gain.setTargetAtTime(.25,ac.currentTime,.2);
   playSample('drum',.4);
   setTimeout(()=>{rv.classList.add('boom');playSample('sparkle',.45);winSfx();
-    showPrize();scrollTo({top:0});prize.classList.remove('enter');void prize.offsetWidth;prize.classList.add('enter');burstAt(innerWidth/2,innerHeight/2);
+    showPrize();window.songStart&&window.songStart();scrollTo({top:0});prize.classList.remove('enter');void prize.offsetWidth;prize.classList.add('enter');burstAt(innerWidth/2,innerHeight/2);
     if(music&&ac)music.bus.gain.setTargetAtTime(BGML,ac.currentTime,.6);
     setTimeout(()=>{rv.classList.add('out')},280);
     setTimeout(()=>{rv.hidden=true;rv.classList.remove('boom','out');revealing=false},760)},1600);
@@ -541,7 +541,12 @@ const STYLES={
     mel:[[79,0],[76,.5],[72,1],[76,1.5],[81,4],[79,4.5],[76,5],[72,5.5],[77,8],[76,8.5],[72,9],[69,9.5],[74,12],[76,12.5],[79,13],[84,14]]}
 };
 let BGB=null;const BGML=.55;const loadBG=()=>{if(BGB||!ac)return Promise.resolve(BGB);return fetch('bgm.wav').then(r=>r.arrayBuffer()).then(a=>new Promise((res,rej)=>ac.decodeAudioData(a,res,rej))).then(b=>BGB=b)};
-const startMusic=(style=phase)=>{if(!ac||!soundOn||music)return;const bus=ac.createGain();bus.gain.value=0;bus.connect(master);const m={bus,timer:null,src:null};music=m;
+let SONGB=null,song=null,songOn=false;const loadSong=()=>{if(SONGB||!ac)return Promise.resolve(SONGB);return fetch('song.m4a').then(r=>r.arrayBuffer()).then(x=>new Promise((res,rej)=>ac.decodeAudioData(x,res,rej))).then(b=>SONGB=b)};
+window.songPrefetch=()=>{loadSong().catch(()=>{})};
+const songPlay=()=>{if(!ac||!soundOn||song)return;loadSong().then(b=>{if(!b||song||!soundOn)return;const g=ac.createGain();g.gain.value=0;g.connect(master);const sr=ac.createBufferSource();sr.buffer=b;sr.loop=true;sr.connect(g);sr.start();g.gain.setTargetAtTime(.85,ac.currentTime+.2,.45);song={sr,g}}).catch(()=>{})};
+const songStop=()=>{if(!song)return;const x=song;song=null;try{x.g.gain.setTargetAtTime(0,ac.currentTime,.1);setTimeout(()=>{try{x.sr.stop()}catch(e){}},500)}catch(e){}};
+window.songStart=()=>{songOn=true;stopMusic(.9);songPlay()};
+const startMusic=(style=phase)=>{if(!ac||!soundOn||music)return;if(songOn){songPlay();return}const bus=ac.createGain();bus.gain.value=0;bus.connect(master);const m={bus,timer:null,src:null};music=m;
   loadBG().then(b=>{if(music!==m||!b)return;const src=ac.createBufferSource();src.buffer=b;src.loop=true;src.connect(bus);src.start();m.src=src;bus.gain.setTargetAtTime(BGML,ac.currentTime,.4)}).catch(()=>{})};
 const stopMusic=(fade=.25)=>{if(!music)return;const m=music;music=null;clearTimeout(m.timer);setTimeout(()=>{try{m.src&&m.src.stop()}catch(e){}},fade*1000+380);
   try{m.bus.gain.cancelScheduledValues(ac.currentTime);m.bus.gain.setTargetAtTime(0,ac.currentTime,fade/3)}catch(e){}
@@ -608,7 +613,7 @@ const setPhase=p=>{phase=p;clearTimeout(musicDelay);if(!music)startMusic(p)};
 const sbtn=$('sound');
 sbtn.addEventListener('click',e=>{e.stopPropagation();ensureAudio();if(ac&&ac.state==='suspended')ac.resume();
   soundOn=!soundOn;sbtn.classList.toggle('on',soundOn);sbtn.setAttribute('aria-pressed',String(soundOn));sbtn.setAttribute('aria-label',soundOn?'Ton ausschalten':'Ton einschalten');
-  if(soundOn){master.gain.setTargetAtTime(.55,ac.currentTime,.05);startMusic(phase)}else{stopMusic(.1);scratchLevel(0)}});
+  if(soundOn){master.gain.setTargetAtTime(.55,ac.currentTime,.05);startMusic(phase);window.songPrefetch&&window.songPrefetch()}else{stopMusic(.1);songStop();scratchLevel(0)}});
 
 
 /* Simon slides in from the right and kisses Dorsa's cheek */
@@ -701,7 +706,7 @@ const goStep=n=>{
   setRound(n);scrollTo({top:0});
 };
 $('back').addEventListener('click',()=>{sfx('tap');goStep(step===3?2:step>1?(done?step:step-1):1)});
-const start=()=>{if(won){phase='win';showPrize();}else setRound(1);};
+const start=()=>{if(won){phase='win';showPrize();window.songStart&&window.songStart();}else setRound(1);};
 if(document.readyState==='complete')start();else addEventListener('load',start);
 new ResizeObserver(()=>{if(!done&&!won&&!game.hidden&&symbols.children.length)paintFoil()}).observe(field);
 
