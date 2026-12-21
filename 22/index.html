@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<script>const door22URL=new URL(location.href);if(door22URL.searchParams.get('v')!=='12'){door22URL.searchParams.set('v','12');history.replaceState(history.state,'',door22URL)}</script>
+<script>const door22URL=new URL(location.href);if(door22URL.searchParams.get('v')!=='13'){door22URL.searchParams.set('v','13');history.replaceState(history.state,'',door22URL)}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Türchen 22</title>
 <meta name="robots" content="noindex,nofollow">
@@ -71,11 +71,16 @@ h1{margin:0;font-size:32px;font-weight:700;letter-spacing:-.025em;line-height:1.
 @keyframes balloonPop{0%{opacity:1;transform:scale(1)}32%{opacity:1;transform:scale(1.12);filter:brightness(1.24)}100%{opacity:0;transform:scale(1.36)}}
 .sheen span.popped{visibility:hidden}
 .cell.covered .cake{visibility:hidden;animation:none}
-.dart-rack{height:32px;display:grid;place-items:center;color:#d6a23f}
-.dart-rack[hidden]{display:none}
-.dart-rack svg,.dart-flying,.dart-stuck{display:block;width:72px;height:24px}
-.dart-rack svg{transform:rotate(-90deg);transition:opacity .12s}
-.dart-rack.throwing svg{opacity:0}
+.dart-zone{position:relative;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.dart-zone.aiming{cursor:grabbing}
+.dart-zone .balloon-target{touch-action:none;cursor:inherit}
+.dart-rack{position:relative;height:86px;display:grid;place-items:center;overflow:visible}
+.dart-rack[hidden],.held-dart[hidden]{display:none}
+.dart-rack svg,.held-dart{display:block;width:139px;height:99px;pointer-events:none;filter:drop-shadow(0 5px 5px rgba(65,36,25,.22))}
+.dart-rack svg{position:absolute;top:2px;left:50%;transform:translateX(-50%);transition:opacity .12s}
+.dart-zone.aiming .dart-rack svg,.dart-rack.throwing svg{opacity:0}
+.held-dart{position:fixed;left:0;top:0;z-index:12}
+.dart-flying,.dart-stuck{display:block;width:72px;height:24px}
 .dart-flying,.dart-stuck{pointer-events:none;filter:drop-shadow(0 2px 3px rgba(66,36,9,.34))}
 .dart-flying{position:fixed;left:0;top:0;z-index:8}
 .dart-wall{position:absolute;inset:0;z-index:3;pointer-events:none}
@@ -374,10 +379,11 @@ body.won .dish{height:clamp(110px,25svh,290px)!important}
     <div class="band"><span>Adventslos</span><span class="badge3" aria-label="Türchen 22">22</span><span>Nr. 22 / 24</span></div>
     <div class="head">
       <span class="num">22</span>
-      <p class="sub" id="sub">Wirf den Pfeil! <span class="dart-hint">Tippe direkt auf einen Ballon.</span></p>
+      <p class="sub" id="sub">Wirf den Pfeil! <span class="dart-hint">Zieh zum Zielen. Wisch zum Werfen schnell nach oben und lass los.</span></p>
     </div>
 
     <div class="game" id="game">
+      <div class="dart-zone" id="dart-zone">
       <div class="field" id="field">
         <div class="symbols" id="symbols"></div>
         <div class="balloon-motion" id="balloon-motion" aria-label="Ballons">
@@ -388,7 +394,30 @@ body.won .dish{height:clamp(110px,25svh,290px)!important}
         <div class="sheen" id="sheen" aria-hidden="true"><span></span><span></span><span></span></div>
         <div class="dart-wall" id="dart-wall" aria-hidden="true"></div>
       </div>
-      <div class="dart-rack" id="dart-rack" aria-hidden="true"><svg viewBox="0 0 72 24"><path d="M12 12h53M69 12l-12-6v12z" fill="#f7dd92" stroke="#976218" stroke-width="2" stroke-linejoin="round"/><path d="M18 12 8 4H3l5 8-5 8h5z" fill="#c82450" stroke="#851436" stroke-width="1.4" stroke-linejoin="round"/><path d="M29 9v6m5-6v6" stroke="#c82450" stroke-width="1.5"/></svg></div>
+      <div class="dart-rack" id="dart-rack" aria-hidden="true"><svg viewBox="0 0 160 114" aria-hidden="true">
+          <defs>
+            <linearGradient id="grip-skin" x1="0" x2="1" y2="1">
+              <stop stop-color="#f3ba88"/><stop offset=".58" stop-color="#d98a59"/><stop offset="1" stop-color="#a9563d"/>
+            </linearGradient>
+            <linearGradient id="grip-shadow" x1="0" x2="1" y2="1">
+              <stop stop-color="#b56548"/><stop offset="1" stop-color="#e8a677"/>
+            </linearGradient>
+            <symbol id="held-dart-art" viewBox="0 0 160 114">
+              <path d="M124 111c-6-19-17-25-34-32-15-6-20-18-15-25 4-7 14-7 22-1l24 19 25 16 14 26Z" fill="url(#grip-shadow)" stroke="#8f4a39" stroke-width="1.8"/>
+              <path d="M112 96c-10-8-20-15-27-26-3-5-12-11-19-18-5-5-5-11-1-15 4-3 10-3 15 0l20 16c10-6 21-4 30 4 8 8 11 20 17 27l13 12v18h-35Z" fill="url(#grip-skin)" stroke="#8f4a39" stroke-width="2"/>
+              <path d="M74 58 49 15l-2-9 7 7 30 43Z" fill="#f5dfa0" stroke="#855a26" stroke-width="1.7"/>
+              <path d="M86 73 69 54l5-5 18 19Z" fill="#d3a24a" stroke="#775024" stroke-width="1.6"/>
+              <path d="m73 54 8-6 4 5-8 6Z" fill="#f9e4a2" stroke="#8c5a25" stroke-width="1.1"/>
+              <path d="M85 65 67 61l6 13 13 7 17-4-6-7-2-11Z" fill="#bf2548" stroke="#7e1634" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="m86 66 17 11-17 4-4-6Zm-1 0 10-7 2 11Z" fill="#ee6681"/>
+              <path d="M117 80c-9-8-16-14-22-20-6-5-13-7-18-5-6 2-8 7-5 12 3 5 11 9 17 14l9 11c4 7 11 12 19 16" fill="url(#grip-skin)" stroke="#995039" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M75 60c3-4 9-5 13-2l5 5c-3 3-7 6-11 4l-5-3Z" fill="#f8c3a0" stroke="#cc875e" stroke-width="1.1"/>
+              <path d="M100 77c5 2 8 5 10 8m13-24 5 5" fill="none" stroke="#ac5e43" stroke-width="1.2" stroke-linecap="round" opacity=".62"/>
+            </symbol>
+          </defs>
+          <use href="#held-dart-art" x="0" y="0" width="160" height="114"></use>
+        </svg></div>
+      </div>
       <p class="dart-status" id="dart-status" role="status"></p>
       <p class="last" id="last" hidden>Letzte Chance</p>
       <p class="msg" id="msg"></p>
@@ -432,6 +461,7 @@ body.won .dish{height:clamp(110px,25svh,290px)!important}
 <div class="dennis-focus" id="dennis-focus" aria-hidden="true"></div>
 <canvas class="dennis-cutout" id="dennis-cutout" width="352" height="480" role="img" aria-label="Dennis gratuliert Dorsa zum Geburtstag" hidden></canvas>
 <div class="reveal" id="reveal" hidden aria-hidden="true"><div class="rv-flash"></div><img class="rv-gift" src="geschenk-gold.png" alt=""></div>
+<svg class="held-dart" id="held-dart" viewBox="0 0 160 114" aria-hidden="true" hidden><use href="#held-dart-art" x="0" y="0" width="160" height="114"></use></svg>
 <svg class="dart-flying" id="dart-flying" viewBox="0 0 72 24" aria-hidden="true" style="display:none"><path d="M12 12h53M69 12l-12-6v12z" fill="#f7dd92" stroke="#976218" stroke-width="2" stroke-linejoin="round"/><path d="M18 12 8 4H3l5 8-5 8h5z" fill="#c82450" stroke="#851436" stroke-width="1.4" stroke-linejoin="round"/><path d="M29 9v6m5-6v6" stroke="#c82450" stroke-width="1.5"/></svg>
 <canvas id="confetti" aria-hidden="true"></canvas>
 <div class="kclip" aria-hidden="true">
@@ -446,12 +476,13 @@ const $=id=>document.getElementById(id);
 const field=$('field'),symbols=$('symbols'),msg=$('msg'),again=$('again'),lastEl=$('last'),game=$('game'),prize=$('prize'),top=$('top'),sub=$('sub');
 const balloonTiles=[...$('balloon-motion').children], sheen=$('sheen'), sheenTiles=[...sheen.children];
 const dartRack=$('dart-rack'), dart=$('dart-flying'), dartStatus=$('dart-status'), dartWall=$('dart-wall');
-const KEY='advent-22-v9', WIN_KEY='advent-22-v12';
+const dartZone=$('dart-zone'), heldDart=$('held-dart');
+const KEY='advent-22-v9', WIN_KEY='advent-22-v13';
 
 const gift='<div class="sym"><div class="cake" role="img" aria-label="Geburtstagstorte">🎂</div></div>';
 window.TEARS=[[40.7,35.9],[53,36.3],[40.7,35.9],[53,36.3]];
 const DART_FLIGHT=reduce?0:260;
-let done=false,hits=0,throws=0,throwPending=false,hitTimer=0,dodgeTimer=0,dartAnimation=null,wTimer=null;
+let done=false,hits=0,throws=0,throwPending=false,hitTimer=0,dodgeTimer=0,dartAnimation=null,wTimer=null,grip=null;
 const wSet=(img,cls)=>{const w=$('pola'),i=$('wimg');if(!w||!i)return;clearTimeout(wTimer);i.src='ch-'+img+'.webp';w.classList.remove('in','happy','sad','weep','party','kissy');void w.offsetWidth;if(cls)w.classList.add(cls)};
 
 const paintBalloons=()=>{
@@ -489,7 +520,7 @@ const clearDart=()=>{
 };
 const setBalloonRound=()=>{
   step=1;done=false;hits=0;throws=0;clearDart();
-  dartWall.replaceChildren();
+  stopAiming();dartWall.replaceChildren();
   dartRack.hidden=false;dartStatus.textContent='';
   symbols.innerHTML=balloonTiles.map(()=>'<div class="cell covered" aria-hidden="true">'+gift+'</div>').join('');
   balloonTiles.forEach((tile,index)=>{
@@ -511,19 +542,17 @@ const reveal=()=>{
   setTimeout(()=>{const pr=$('pola').getBoundingClientRect();if(pr.bottom>innerHeight)scrollBy({top:pr.bottom-innerHeight+16,behavior:'smooth'})},250);
   setPhase('win');winSfx();if(!reduce){burst();rain()}
 };
-const dartAngleTo=aim=>{
-  const from=dartRack.getBoundingClientRect();
-  return Math.atan2(aim.y-(from.top+from.height/2),aim.x-(from.left+from.width/2));
-};
 const dartTipOffset=angle=>({x:31*Math.cos(angle),y:31*Math.sin(angle)});
-const animateDartTo=(aim,angle)=>{
+const animateDartTo=(from,aim,angle)=>{
   if(!DART_FLIGHT||!dart.animate)return;
-  const from=dartRack.getBoundingClientRect(), tip=dartTipOffset(angle);
-  const place=(x,y)=>`translate(${x-36}px,${y-12}px) rotate(${angle}rad)`;
+  const tip=dartTipOffset(angle),projectedRise=Math.max(10,(from.y-aim.y)*.18);
+  const place=(x,y,spin,scale)=>`translate(${x-36}px,${y-12}px) rotate(${spin}rad) scale(${scale})`;
   dart.style.display='block';
-  dartAnimation=dart.animate([{transform:place(from.left+from.width/2,from.top+from.height/2)},
-    {transform:place(aim.x-tip.x,aim.y-tip.y)}],
-    {duration:DART_FLIGHT,fill:'both',easing:'cubic-bezier(.44,.06,.7,1)'});
+  dartAnimation=dart.animate([
+    {transform:place(from.x,from.y,angle+.23,.94)},
+    {transform:place((from.x+aim.x)/2,(from.y+aim.y)/2-projectedRise,angle-.08,.83),offset:.56},
+    {transform:place(aim.x-tip.x,aim.y-tip.y,angle,1)}
+  ],{duration:DART_FLIGHT,fill:'both',easing:'cubic-bezier(.34,.08,.63,1)'});
   whoosh(true);
 };
 const stickDart=(aim,angle)=>{
@@ -543,16 +572,24 @@ const dodgeBalloon=(tile,aim)=>{
   tile.style.setProperty('--dodge-x',`${side*card.width*.29}px`);
   tile.style.setProperty('--dodge-y',`${height*card.height}px`);
 };
-const throwAt=(tile,index,event)=>{
-  if(done||throwPending||tile.classList.contains('popped'))return;
-  const keyboard=event.detail===0;
-  const target=tile.querySelector('.balloon-hitbox').getBoundingClientRect();
-  const center={x:target.left+target.width/2,y:target.top+target.height/2};
+const targetsAtRelease=()=>balloonTiles.flatMap((tile,index)=>{
+  if(tile.classList.contains('popped'))return [];
+  const bounds=tile.querySelector('.balloon-hitbox').getBoundingClientRect();
+  return [{tile,index,x:bounds.left+bounds.width/2,y:bounds.top+bounds.height/2,rx:bounds.width/2+6,ry:bounds.height/2+6}];
+});
+const targetDistance=(target,aim)=>((aim.x-target.x)/target.rx)**2+((aim.y-target.y)/target.ry)**2;
+const launchDart=(from,requestedAim,keyboardTarget=null)=>{
+  if(done||throwPending)return;
+  const targets=targetsAtRelease();
   const first=throws===0;
-  const aim=keyboard||first?center:{x:event.clientX,y:event.clientY};
-  const dx=(aim.x-center.x)/(target.width/2+5),dy=(aim.y-center.y)/(target.height/2+5);
-  const hit=!first&&(keyboard||dx*dx+dy*dy<=1);
-  const angle=dartAngleTo(aim);
+  let aim=requestedAim;
+  const target=keyboardTarget?targets.find(t=>t.tile===keyboardTarget):
+    targets.reduce((nearest,t)=>!nearest||targetDistance(t,aim)<targetDistance(nearest,aim)?t:nearest,null);
+  if(!target)return;
+  if(keyboardTarget||(first&&targetDistance(target,aim)>1))aim={x:target.x,y:target.y};
+  const hit=!first&&(keyboardTarget!==null||targetDistance(target,aim)<=1);
+  const {tile,index}=target;
+  const angle=Math.atan2(aim.y-from.y,aim.x-from.x);
   throws++;throwPending=true;msg.textContent='';
   dartRack.classList.add('throwing');
   if(hit||first)tile.classList.add('aimed');
@@ -561,9 +598,9 @@ const throwAt=(tile,index,event)=>{
     else dodgeBalloon(tile,aim);
   }
   const last=hit&&hits===balloonTiles.length-1;
-  // The final hit starts the silent lead in the tap handler for iPhone audio.
+  // Call play during the final release or keyboard activation for iPhone audio.
   if(last)startDennis();
-  animateDartTo(aim,angle);
+  animateDartTo(from,aim,angle);
   const impact=()=>{
     stickDart(aim,angle);clearDart();
     if(!hit){
@@ -581,11 +618,59 @@ const throwAt=(tile,index,event)=>{
     if(last){reveal();return}
     wSet('happy','happy');playSample('dhappy',.12);
     wTimer=setTimeout(()=>wSet('watch',''),1800);
-    if(keyboard)balloonTiles.find(target=>!target.classList.contains('popped'))?.focus({preventScroll:true});
+    if(keyboardTarget)balloonTiles.find(target=>!target.classList.contains('popped'))?.focus({preventScroll:true});
   };
   if(DART_FLIGHT)hitTimer=setTimeout(impact,DART_FLIGHT);else impact();
 };
-balloonTiles.forEach((tile,index)=>tile.addEventListener('click',event=>throwAt(tile,index,event)));
+const stopAiming=()=>{
+  grip=null;
+  heldDart.hidden=true;
+  dartZone.classList.remove('aiming');
+};
+const aimHand=(point,tilt=0)=>{
+  heldDart.style.transform=`translate(${point.x-67}px,${point.y-51}px) rotate(${tilt}deg)`;
+};
+const recordGrip=event=>{
+  const point={x:event.clientX,y:event.clientY,time:event.timeStamp};
+  grip.points=grip.points.filter(sample=>point.time-sample.time<=135);
+  grip.points.push(point);
+  return point;
+};
+dartZone.addEventListener('pointerdown',event=>{
+  if(done||throwPending||grip||event.button!==0)return;
+  grip={pointerId:event.pointerId,points:[]};
+  if(event.cancelable)event.preventDefault();
+  dartZone.setPointerCapture(event.pointerId);
+  dartZone.classList.add('aiming');
+  aimHand(recordGrip(event));heldDart.hidden=false;
+});
+dartZone.addEventListener('pointermove',event=>{
+  if(!grip||grip.pointerId!==event.pointerId)return;
+  const previous=grip.points[grip.points.length-1],point=recordGrip(event);
+  aimHand(point,Math.max(-16,Math.min(16,(point.x-previous.x)*.8)));
+});
+dartZone.addEventListener('pointerup',event=>{
+  if(!grip||grip.pointerId!==event.pointerId)return;
+  const end=recordGrip(event),start=grip.points[0];
+  const upward=start.y-end.y,elapsed=Math.max(12,end.time-start.time),speed=upward/elapsed;
+  stopAiming();
+  if(upward<24||speed<.30)return;
+  const wall=field.getBoundingClientRect();
+  const limit=(value,low,high)=>Math.max(low,Math.min(high,value));
+  const aimY=wall.top+wall.height*(.46-limit((speed-.52)*.15,-.13,.13));
+  const from={x:end.x,y:Math.max(end.y,aimY+29)};
+  const slope=limit((end.x-start.x)/upward,-1.4,1.4);
+  const aim={x:limit(end.x+slope*Math.max(36,end.y-aimY),wall.left+4,wall.right-4),y:aimY};
+  launchDart(from,aim);
+});
+for(const name of ['pointercancel','lostpointercapture']){
+  dartZone.addEventListener(name,event=>{if(grip?.pointerId===event.pointerId)stopAiming()});
+}
+balloonTiles.forEach(tile=>tile.addEventListener('click',event=>{
+  if(event.detail!==0)return;
+  const rack=dartRack.getBoundingClientRect();
+  launchDart({x:rack.left+rack.width/2,y:rack.top+28},null,tile);
+}));
 const focusPola=()=>{if(reduce)return;const p=$('pola'),d=$('dim');if(p.hidden)return;p.classList.remove('pop');d.classList.remove('on');void p.offsetWidth;p.classList.add('pop');d.classList.add('on');playSample('shim',.35);setTimeout(()=>{d.classList.remove('on')},1050)};
 const showPrizeBase=()=>{document.body.classList.add('won');if(typeof rain==='function')setTimeout(rain,0);$('pola').hidden=true;top.hidden=true;sub.hidden=true;game.hidden=true;prize.hidden=false;};
 let prizeTimers=[];
