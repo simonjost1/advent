@@ -294,6 +294,12 @@ body.won .dish{height:clamp(110px,25svh,290px)!important}
 .collage{cursor:zoom-in;object-fit:cover;object-position:50% 0%;animation:pan 26s ease-in-out infinite alternate}
 @keyframes pan{0%{object-position:50% 0%}100%{object-position:50% 100%}}
 .zoomhint{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.45);color:#fff;font-size:11px;font-weight:600;padding:5px 9px;border-radius:99px;pointer-events:none}
+.boy{position:fixed;inset:0;z-index:70;background:#000;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .45s ease}
+.boy.on{opacity:1}
+.boy[hidden]{display:none}
+.boy video{width:100%;height:100%;object-fit:cover}
+.boy .skip{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.4);color:#fff;font-size:22px;line-height:40px}
+.teabtn{display:block;margin:4px auto 0;border:0;background:#fff4d6;color:#8a5a00;font-weight:700;font-size:13px;padding:8px 14px;border-radius:99px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
 .colfull{position:fixed;inset:0;z-index:60;background:rgba(10,12,10,.94);display:flex;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top)) 14px}
 .colfull[hidden]{display:none}
 .colfull img{max-width:100%;max-height:100%;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
@@ -340,7 +346,7 @@ body.won .dish.show,body.won .dish.collage{height:clamp(300px,54svh,540px)!impor
     <div class="prize" id="prize" hidden>
       <div class="dishwrap"><img class="dish collage" id="col" src="collage.webp" alt="Collage unserer Urlaubsmomente"><span class="zoomhint">Antippen für ganze Collage</span></div>
       <h2 style="font-size:clamp(22px,6.6vw,28px);white-space:nowrap">Urlaubsmomente ✈️</h2>
-      <p class="sub4">Ich freu mich so sehr darauf, nächstes Jahr wieder mit dir in den Urlaub zu fliegen ❤️</p>
+      <p class="sub4">Ich freu mich so sehr darauf, nächstes Jahr wieder mit dir in den Urlaub zu fliegen ❤️</p><button type="button" class="teabtn" id="teabtn">🍋 Eistee nochmal</button>
       <div class="pick" style="display:none">
         <p class="q">Urlaubsmomente</p>
         <p class="ask" id="ask">Datum auswählen</p>
@@ -365,6 +371,7 @@ body.won .dish.show,body.won .dish.collage{height:clamp(300px,54svh,540px)!impor
 </main>
 <button type="button" class="back" id="back" aria-label="Zurück" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <canvas id="confetti" aria-hidden="true"></canvas>
+<div class="boy" id="boy" hidden><video id="boyv" src="eistee.mp4" playsinline preload="auto"></video><button type="button" class="skip" id="boyx" aria-label="Schließen">×</button></div>
 <div class="colfull" id="colfull" hidden><img src="collage.jpg" alt="Collage unserer Urlaubsmomente"><button type="button" id="colx" aria-label="Schließen">×</button></div>
 <div class="kclip" aria-hidden="true">
 <div class="kisser" id="kisser" aria-hidden="true" hidden><img src="simon-kuss.webp" alt=""></div>
@@ -377,7 +384,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
 const field=$('field'),foil=$('foil'),symbols=$('symbols'),msg=$('msg'),again=$('again'),claim=$('claim'),lastEl=$('last'),game=$('game'),prize=$('prize'),top=$('top'),sub=$('sub');
 const fx=foil.getContext('2d');
-const KEY='advent-21-v2';
+const KEY='advent-21-v3';
 const SF='-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Inter,system-ui,sans-serif';
 
 const gift='<div class="sym"><div class="giftwrap"><img class="gift" src="geschenk-gold.png" alt="Geschenk"><span class="shine"></span></div></div>';
@@ -456,9 +463,9 @@ const startBarks=()=>{clearInterval(barkTimer);const c=$('charlie');if(!c)return
 const focusPola=()=>{if(reduce)return;const p=$('pola'),d=$('dim');if(p.hidden)return;p.classList.remove('pop');d.classList.remove('on');void p.offsetWidth;p.classList.add('pop');d.classList.add('on');playSample('shim',.35);setTimeout(()=>{d.classList.remove('on')},1050)};
 const showPrizeBase=()=>{clearInterval(barkTimer);document.body.classList.add('won');if(typeof rain==='function')setTimeout(rain,0);$('pola').hidden=true;top.hidden=true;sub.hidden=true;game.hidden=true;prize.hidden=false;};
 let revealing=false;
-claim.addEventListener('click',()=>{if(revealing)return;revealing=true;
+claim.addEventListener('click',()=>{if(revealing)return;revealing=true;window.boyPrime&&window.boyPrime();
   const rv=$('reveal');clearInterval(barkTimer);
-  if(reduce){showPrize();scrollTo({top:0});revealing=false;return}
+  if(reduce){showPrize();scrollTo({top:0});revealing=false;window.boyPlay&&window.boyPlay();return}
   rv.hidden=false;rv.classList.remove('boom','out');
   if(music&&ac)music.bus.gain.setTargetAtTime(.25,ac.currentTime,.2);
   playSample('drum',.4);
@@ -466,7 +473,7 @@ claim.addEventListener('click',()=>{if(revealing)return;revealing=true;
     showPrize();scrollTo({top:0});prize.classList.remove('enter');void prize.offsetWidth;prize.classList.add('enter');burstAt(innerWidth/2,innerHeight/2);
     if(music&&ac)music.bus.gain.setTargetAtTime(STYLES.win.lvl,ac.currentTime,.6);
     setTimeout(()=>{rv.classList.add('out')},280);
-    setTimeout(()=>{rv.hidden=true;rv.classList.remove('boom','out');revealing=false},760)},1600);
+    setTimeout(()=>{rv.hidden=true;rv.classList.remove('boom','out');revealing=false;window.boyPlay&&window.boyPlay()},760)},1600);
 });
 
 /* date pick: own calendar, park season June to September 2027 */
@@ -507,6 +514,7 @@ sendA.addEventListener('click',e=>{
 let ac=null,master=null,soundOn=false,phase='scratch',music=null;
 const SAMPLES={};
 const loadSamples=()=>{['kiss','scratch','whimper','growl','hop','pick','drum','sparkle','shim','dhappy','dsad'].forEach(n=>{fetch('sfx-'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>new Promise((res,rej)=>ac.decodeAudioData(b,res,rej))).then(buf=>{SAMPLES[n]=buf}).catch(()=>{})})};
+window.__duck=on=>{try{if(music&&ac)music.bus.gain.setTargetAtTime(on?.02:STYLES.win.lvl,ac.currentTime,.3)}catch(e){}};
 const playSample=(n,vol=1,rate=1)=>{if(!ac||!soundOn||!SAMPLES[n])return false;const b=ac.createBufferSource();b.buffer=SAMPLES[n];b.playbackRate.value=rate;const g=ac.createGain();g.gain.value=vol;b.connect(g);g.connect(master);b.start();return {src:b,gain:g}};
 let whimperNode=null;
 const stopWhimper=()=>{if(whimperNode&&ac){try{whimperNode.gain.gain.setTargetAtTime(0,ac.currentTime,.05);whimperNode.src.stop(ac.currentTime+.3)}catch(e){}}whimperNode=null};
@@ -728,6 +736,17 @@ ds[0].classList.add('on');const run=()=>{clearInterval(t);t=setInterval(()=>go(i
 const pz=document.getElementById('prize');if(pz)new MutationObserver(()=>{if(!pz.hidden){go(0);run()}}).observe(pz,{attributes:true,attributeFilter:['hidden']});sh.addEventListener('click',e=>{const r=sh.getBoundingClientRect();go(e.clientX<r.left+r.width/3?i-1:i+1);run()});}}
 
 {const c=document.getElementById('col'),f=document.getElementById('colfull');if(c&&f){c.addEventListener('click',()=>{f.hidden=false});f.addEventListener('click',()=>{f.hidden=true})}}
+
+{const b=document.getElementById('boy'),v=document.getElementById('boyv');if(b&&v){
+let duck=null;
+const close=()=>{b.classList.remove('on');try{v.pause()}catch(e){}setTimeout(()=>{b.hidden=true},450);if(duck)duck(false)};
+window.boyPrime=()=>{try{v.muted=false;const p=v.play();if(p&&p.then)p.then(()=>{v.pause();v.currentTime=0}).catch(()=>{})}catch(e){}};
+window.boyPlay=()=>{b.hidden=false;void b.offsetWidth;b.classList.add('on');v.currentTime=0;v.muted=false;if(duck)duck(true);const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;v.play().catch(()=>{})})};
+v.addEventListener('ended',()=>setTimeout(close,350));
+document.getElementById('boyx').addEventListener('click',e=>{e.stopPropagation();close()});
+const tb=document.getElementById('teabtn');if(tb)tb.addEventListener('click',()=>{window.boyPlay()});
+duck=on=>{window.__duck&&window.__duck(on)};
+}}
 </script>
 </body>
 </html>
