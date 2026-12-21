@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<script>const door22URL=new URL(location.href);if(door22URL.searchParams.get('v')!=='9'){door22URL.searchParams.set('v','9');history.replaceState(history.state,'',door22URL)}</script>
+<script>const door22URL=new URL(location.href);if(door22URL.searchParams.get('v')!=='10'){door22URL.searchParams.set('v','10');history.replaceState(history.state,'',door22URL)}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Türchen 22</title>
 <meta name="robots" content="noindex,nofollow">
@@ -48,10 +48,21 @@ h1{margin:0;font-size:32px;font-weight:700;letter-spacing:-.025em;line-height:1.
 .symbols{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .sheen{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;pointer-events:none;transition:opacity .4s}
 .sheen[hidden]{display:grid;opacity:0}
+.field:not(.foil-ready) .symbols{visibility:hidden}
+.balloon-motion{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;pointer-events:none}
+.balloon-motion[hidden]{display:none}
+.balloon-motion span[hidden]{display:block;visibility:hidden}
+.balloon-motion span{min-width:0;min-height:0;overflow:hidden;border-radius:14px;background:linear-gradient(#fff6f9,#ffe6ef)}
+.balloon-motion canvas{display:block;width:100%;height:100%;transform:scale(1.04);animation:balloonSway 6s ease-in-out infinite}
+.balloon-motion span:nth-child(2) canvas{animation-delay:1.8s}
+.balloon-motion span:nth-child(3) canvas{animation-delay:3.6s}
+@keyframes balloonSway{0%,28%,100%{transform:scale(1.04)}8%{transform:translateY(-1px) rotate(-1.6deg) scale(1.04)}18%{transform:translateY(1px) rotate(1.3deg) scale(1.04)}}
+.sheen span.rubbed{visibility:hidden}
+@media(prefers-reduced-motion:reduce){.balloon-motion{display:none}}
 .sheen span{position:relative;border-radius:14px;overflow:hidden;mix-blend-mode:overlay}
 .sheen span::before{content:"";position:absolute;top:-30%;bottom:-30%;left:-80%;width:55%;transform:skewX(-20deg);
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.15) 30%,rgba(255,255,255,.95) 50%,rgba(255,255,255,.15) 70%,transparent);animation:sweep 5s ease-in-out infinite}
-.sheen span:nth-child(2)::before{animation-delay:.7s}.sheen span:nth-child(3)::before{animation-delay:1.4s}
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.15) 30%,rgba(255,255,255,.95) 50%,rgba(255,255,255,.15) 70%,transparent);animation:sweep 7.2s ease-in-out infinite}
+.sheen span:nth-child(2)::before{animation-delay:2.4s}.sheen span:nth-child(3)::before{animation-delay:4.8s}
 .sheen span::after{content:"";position:absolute;width:7px;height:7px;top:22%;left:72%;background:radial-gradient(circle,#fff 0 30%,transparent 65%);border-radius:50%;animation:twinkle 5s ease-in-out infinite;animation-delay:1.1s}
 .sheen span:nth-child(2)::after{top:68%;left:24%;animation-delay:1.55s}.sheen span:nth-child(3)::after{top:30%;left:30%;animation-delay:2s}
 @keyframes sweep{0%{left:-80%}16%,100%{left:140%}}
@@ -196,7 +207,7 @@ body.won #send{height:clamp(46px,6svh,54px)}
 @keyframes dimio{0%{opacity:0}30%,65%{opacity:1}100%{opacity:0}}
 @keyframes polapop{0%{transform:rotate(-3deg) scale(1) translateZ(0)}30%,65%{transform:rotate(-1.5deg) scale(1.06) translateZ(0)}100%{transform:rotate(-3deg) scale(1) translateZ(0)}}
 @media(prefers-reduced-motion:reduce){.dim.on,.polaroid.pop{animation:none}}
-.reveal{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:rgba(3,18,13,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:rvIn .3s ease-out}
+.reveal{position:fixed;inset:0;z-index:85;display:grid;place-items:center;background:rgba(3,18,13,.54);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:rvIn .3s ease-out}
 .reveal[hidden]{display:none}
 .reveal.out{animation:rvOut .45s ease-in forwards}
 .rv-gift{width:min(52vw,230px);filter:drop-shadow(0 18px 30px rgba(0,0,0,.45)) drop-shadow(0 0 30px rgba(243,210,122,.35));animation:rvShake 1.6s cubic-bezier(.4,0,.6,1) forwards}
@@ -308,16 +319,22 @@ body.won .dish{height:clamp(110px,25svh,290px)!important}
 .watcher .wbox{filter:drop-shadow(0 0 12px rgba(255,255,255,.28)) drop-shadow(0 8px 10px rgba(0,0,0,.35))}
 .watcher.in .wbox{animation:wIn .55s cubic-bezier(.3,1.5,.5,1) both}
 .watcher.kissy .wbox{animation:kissPop .5s cubic-bezier(.3,1.6,.5,1)}
+.watcher #wimg{transform-origin:50% 96%;animation:simonIdle 3.4s ease-in-out infinite}
+@keyframes simonIdle{0%,100%{transform:translateY(0) rotate(-.65deg) scale(1)}48%{transform:translateY(-3px) rotate(.8deg) scale(1.018,1.026)}}
+@media(prefers-reduced-motion:reduce){.watcher #wimg{animation:none}}
 @keyframes kissPop{0%{transform:scale(.92)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
 .heart{position:fixed;z-index:80;pointer-events:none;font-size:26px;will-change:transform,opacity}
 /* The MP4 contains the picture and its grayscale matte side by side. */
 .dennis-source{position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none}
-.dennis-cutout{position:fixed;left:50%;top:0;z-index:65;width:min(82vw,39svh,360px);height:auto;pointer-events:none;transform:translateX(-50%);animation:dennisIn .18s ease-out both}
+.dennis-focus{position:fixed;inset:0;z-index:81;pointer-events:none;opacity:0;background:rgba(5,26,18,.13);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:opacity .25s ease}
+.dennis-focus.on{opacity:1}
+.dennis-cutout{position:fixed;left:50%;top:0;z-index:82;width:min(82vw,39svh,360px);height:auto;pointer-events:none;transform:translateX(-50%);animation:dennisIn .18s ease-out both;transition:filter .28s ease}
+.dennis-cutout.out{filter:blur(7px)}
 .dennis-cutout[hidden],.dennis-actions[hidden]{display:none}
 .dennis-actions{display:grid;gap:8px}
 .dennis-skip{justify-self:center;border:0;background:none;color:inherit;text-decoration:underline;padding:10px 16px;font:inherit;cursor:pointer}
 @keyframes dennisIn{from{opacity:0}to{opacity:1}}
-@media(prefers-reduced-motion:reduce){.dennis-cutout{animation:none}}
+@media(prefers-reduced-motion:reduce){.dennis-cutout{animation:none;transition:none}.dennis-focus{transition:none}}
 </style>
 </head>
 <body>
@@ -339,6 +356,7 @@ body.won .dish{height:clamp(110px,25svh,290px)!important}
       <div class="field" id="field">
         <div class="symbols" id="symbols" aria-live="polite"></div>
         <canvas id="foil" aria-label="Goldfolie, mit dem Finger freirubbeln"></canvas>
+        <div class="balloon-motion" id="balloon-motion" aria-hidden="true"><span><canvas></canvas></span><span><canvas></canvas></span><span><canvas></canvas></span></div>
         <div class="sheen" id="sheen" aria-hidden="true"><span></span><span></span><span></span></div>
       </div>
       <p class="last" id="last" hidden>Letzte Chance</p>
@@ -374,14 +392,15 @@ body.won .dish{height:clamp(110px,25svh,290px)!important}
   <div class="watcher" id="pola" hidden aria-hidden="true"><img class="pt pt-d" src="dorsa-jubel.webp" alt=""><img class="pt pt-s" src="simon-jubel.webp" alt=""><span class="wbox"><img id="wimg" src="ch-watch.webp" alt=""><span class="tears"><span class="drop" style="left:41.5%;top:27%"></span><span class="drop" style="left:66%;top:18.5%;animation-delay:.5s"></span><span class="drop" style="left:42.5%;top:27%;animation-delay:.95s"></span><span class="drop" style="left:67%;top:18.5%;animation-delay:1.35s"></span></span></span></div>
   <button type="button" class="sound" id="sound" aria-pressed="false" aria-label="Ton einschalten"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M3.5 9.6c0-.6.4-1 1-1h2.7l4.2-3.5c.6-.5 1.6-.1 1.6.8v12.2c0 .9-1 1.3-1.6.8l-4.2-3.5H4.5c-.6 0-1-.4-1-1z"/><path class="wav" d="M16.2 9.2a4 4 0 0 1 0 5.6"/><path class="wav wav2" d="M18.7 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="cut" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
   <div class="dim" id="dim" aria-hidden="true"></div>
-  <div class="reveal" id="reveal" hidden><div class="rv-flash"></div><img class="rv-gift" src="geschenk-gold.png" alt=""></div>
 </main>
 <button type="button" class="back" id="back" aria-label="Zurück" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <div class="gate" id="gate"><button type="button" id="gatebtn" aria-label="Ton einschalten und starten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3l5-4v13l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M18.6 6.4a7.6 7.6 0 0 1 0 11.2"/></svg></button><p>Ton an 🔊</p><small>Tippen zum Starten</small></div>
 <img src="ch-kiss.webp" alt="" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">
 <div class="hb" id="hb" hidden><span>Happy Birthday,<br>Dorsa! 🎂</span></div>
 <video class="dennis-source" id="dennis-video" src="dennis-v8.mp4" preload="auto" playsinline webkit-playsinline aria-hidden="true"></video>
+<div class="dennis-focus" id="dennis-focus" aria-hidden="true"></div>
 <canvas class="dennis-cutout" id="dennis-cutout" width="352" height="480" role="img" aria-label="Dennis gratuliert Dorsa zum Geburtstag" hidden></canvas>
+<div class="reveal" id="reveal" hidden aria-hidden="true"><div class="rv-flash"></div><img class="rv-gift" src="geschenk-gold.png" alt=""></div>
 <canvas id="confetti" aria-hidden="true"></canvas>
 <div class="kclip" aria-hidden="true">
 <div class="kisser" id="kisser" aria-hidden="true" hidden><img src="simon-kuss.webp" alt=""></div>
@@ -394,6 +413,8 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
 const field=$('field'),foil=$('foil'),symbols=$('symbols'),msg=$('msg'),again=$('again'),lastEl=$('last'),game=$('game'),prize=$('prize'),top=$('top'),sub=$('sub');
 const fx=foil.getContext('2d',{willReadFrequently:true});
+const balloonMotion=$('balloon-motion'), balloonTiles=[...balloonMotion.children];
+const sheen=$('sheen'), sheenTiles=[...sheen.children];
 const KEY='advent-22-v9';
 const SF='-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Inter,system-ui,sans-serif';
 
@@ -408,7 +429,7 @@ const ROUNDS=[ROUND3];
 const SCRATCH_GOAL=.48;
 let round=1,done=false,activeScratch=null,checks=0;
 let scratchCells=[],reacted=new Set(),completedCells=new Set(),wTimer=null;
-const wSet=(img,cls)=>{const w=$('pola'),i=$('wimg');if(!w||!i)return;clearTimeout(wTimer);i.src='ch-'+img+'.webp';w.classList.remove('in','happy','sad','weep','party');void w.offsetWidth;if(cls)w.classList.add(cls)};
+const wSet=(img,cls)=>{const w=$('pola'),i=$('wimg');if(!w||!i)return;clearTimeout(wTimer);i.src='ch-'+img+'.webp';w.classList.remove('in','happy','sad','weep','party','kissy');void w.offsetWidth;if(cls)w.classList.add(cls)};
 const checkScratchCell=idx=>{
   if(done||completedCells.has(idx))return;
   const cell=scratchCells[idx];
@@ -469,6 +490,15 @@ const paintFoil=()=>{
     }
     return {x,y,w,h,px,py,pw,ph,samples};
   });
+  scratchCells.forEach((cell,idx)=>{
+    const tile=balloonTiles[idx], image=tile.firstElementChild;
+    image.width=cell.pw;image.height=cell.ph;
+    if(cell.pw&&cell.ph)image.getContext('2d').drawImage(foil,cell.px,cell.py,cell.pw,cell.ph,0,0,cell.pw,cell.ph);
+    tile.hidden=false;
+    sheenTiles[idx].classList.remove('rubbed');
+  });
+  field.classList.add('foil-ready');
+  balloonMotion.hidden=false;
   activeScratch=null;
   reacted.clear();
   completedCells.clear();
@@ -497,7 +527,7 @@ const scratch=(cell,a,b)=>{
 };
 
 const reveal=()=>{
-  if(done)return;done=true;setTimeout(showBack,0);foil.classList.add('gone');$('sheen').hidden=true;
+  if(done)return;done=true;setTimeout(showBack,0);foil.classList.add('gone');sheen.hidden=true;balloonMotion.hidden=true;
   top.hidden=true;sub.hidden=true;
   scratchLevel(0);
   if(round<1){const wasSad=$('pola').classList.contains('sad');wSet('sad','sad');$('pola').classList.add('weep');if(!wasSad)playSample('dsad',.12);
@@ -515,7 +545,8 @@ foil.addEventListener('pointerdown',e=>{
   const p=pos(e);
   const idx=scratchCells.findIndex(c=>p.x>=c.x&&p.x<c.x+c.w&&p.y>=c.y&&p.y<c.y+c.h);
   if(idx<0)return;
-  $('sheen').hidden=true;
+  balloonTiles[idx].hidden=true;
+  sheenTiles[idx].classList.add('rubbed');
   scratchStart();
   activeScratch={idx,pointerId:e.pointerId,prev:p};
   foil.setPointerCapture(e.pointerId);
@@ -548,6 +579,13 @@ const playPrizeReveal=()=>{
   if(music&&ac)music.bus.gain.setTargetAtTime(.25,ac.currentTime,.12);
   playSample('drum',.4);
   rv.hidden=false;rv.classList.remove('boom','out');
+  if(!dennisCanvas.hidden){
+    dennisCanvas.classList.add('out');
+    prizeTimers.push(setTimeout(()=>{
+      dennisCanvas.hidden=true;
+      dennisCanvas.classList.remove('out');
+    },420));
+  }
   prizeTimers.push(setTimeout(()=>{
     playSample('sparkle',.45);winSfx();
     showPrize();window.songStart&&window.songStart();scrollTo({top:0});
@@ -787,12 +825,15 @@ const goStep=n=>{
 };
 $('back').addEventListener('click',()=>{sfx('tap');goStep(step===3?ROUNDS.length:step>1?(done?step:step-1):1)});
 const dennisVideo=$('dennis-video'), dennisCanvas=$('dennis-cutout'), dennisActions=$('dennis-actions');
+const dennisFocus=$('dennis-focus');
 const dennisCtx=dennisCanvas.getContext('2d');
 const dennisBuffer=document.createElement('canvas');
 dennisBuffer.width=dennisCanvas.width*2;
 dennisBuffer.height=dennisCanvas.height;
 const dennisFrames=dennisBuffer.getContext('2d',{willReadFrequently:true});
 const dennisLead=44/24;
+// The final syllable falls at about 2.9 s in the original clip.
+const dennisGiftCue=dennisLead+2.94;
 let dennisState='idle', dennisRun=0, dennisTimer=0, dennisKissEnds=0, dennisDucked=false;
 
 function duckDennisMusic(duck) {
@@ -808,19 +849,28 @@ function positionDennis() {
 addEventListener('resize',positionDennis);
 addEventListener('scroll',positionDennis,{passive:true});
 
-function resetDennis() {
+function resetDennis(keepFrame=false) {
   dennisRun++;
   dennisState='idle';
   clearTimeout(dennisTimer);
   dennisVideo.pause();
   if(dennisVideo.readyState)dennisVideo.currentTime=0;
-  dennisCanvas.hidden=true;
+  if(!keepFrame){
+    dennisCanvas.hidden=true;
+    dennisCanvas.classList.remove('out');
+  }
+  dennisFocus.classList.remove('on');
   dennisActions.hidden=true;
   duckDennisMusic(false);
 }
-function finishDennis() {
-  resetDennis();
+function finishDennis(keepFrame=false) {
+  resetDennis(keepFrame);
   playPrizeReveal();
+}
+function checkDennisCue() {
+  if(dennisVideo.currentTime<dennisGiftCue)return false;
+  finishDennis(!dennisCanvas.hidden&&!reduce);
+  return true;
 }
 function offerDennisRetry(run) {
   if(run!==dennisRun||dennisState!=='playing')return;
@@ -829,6 +879,7 @@ function offerDennisRetry(run) {
   clearTimeout(dennisTimer);
   dennisVideo.pause();
   dennisCanvas.hidden=true;
+  dennisFocus.classList.remove('on');
   duckDennisMusic(false);
   setTimeout(()=>{
     if(dennisState==='retry'&&dennisRun===run+1)dennisActions.hidden=false;
@@ -858,11 +909,11 @@ function playDennis(retry=false) {
   dennisVideo.muted=false;
   watchDennis(run);
   const render=()=>{
-    if(run!==dennisRun||dennisState!=='playing')return;
+    if(run!==dennisRun||dennisState!=='playing'||checkDennisCue())return;
     if(dennisVideo.readyState>=2&&performance.now()>=dennisKissEnds&&dennisVideo.currentTime>=dennisLead-.04){
       duckDennisMusic(true);
       try{paintDennis()}catch(e){offerDennisRetry(run);return}
-      if(dennisCanvas.hidden){dennisCanvas.hidden=false;positionDennis()}
+      if(dennisCanvas.hidden){dennisCanvas.hidden=false;positionDennis();dennisFocus.classList.add('on')}
     }
     if(dennisVideo.requestVideoFrameCallback)dennisVideo.requestVideoFrameCallback(render);
     else requestAnimationFrame(render);
@@ -882,12 +933,12 @@ function startDennis() {
   playDennis();
 }
 dennisVideo.addEventListener('timeupdate',()=>{
-  if(dennisState==='playing'&&!dennisVideo.paused){
+  if(dennisState==='playing'&&!dennisVideo.paused&&!checkDennisCue()){
     watchDennis(dennisRun);
     if(dennisVideo.currentTime>=dennisLead-.23&&!dennisDucked)duckDennisMusic(true);
   }
 });
-dennisVideo.addEventListener('ended',()=>{if(dennisState==='playing')finishDennis()});
+dennisVideo.addEventListener('ended',()=>{if(dennisState==='playing')finishDennis(!dennisCanvas.hidden&&!reduce)});
 dennisVideo.addEventListener('error',()=>{if(dennisState==='playing')offerDennisRetry(dennisRun)});
 $('dennis-play').addEventListener('click',()=>{
   if(dennisState!=='retry')return;
@@ -895,7 +946,7 @@ $('dennis-play').addEventListener('click',()=>{
   duckDennisMusic(true);
   playDennis(true);
 });
-$('dennis-skip').addEventListener('click',finishDennis);
+$('dennis-skip').addEventListener('click',()=>finishDennis());
 $('gatebtn').addEventListener('click',()=>{
   if(!won&&dennisVideo.networkState===HTMLMediaElement.NETWORK_IDLE&&dennisVideo.readyState<2)dennisVideo.load();
 });
