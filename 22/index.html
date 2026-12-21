@@ -307,6 +307,7 @@ body.won .dish{height:clamp(110px,25svh,290px)!important}
 @keyframes gpulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}100%{box-shadow:0 0 0 34px rgba(255,255,255,0)}}
 .watcher{height:clamp(130px,23svh,210px)}
 .watcher .wbox,.watcher.in .wbox{animation:none}
+.watcher .wbox{filter:drop-shadow(0 0 12px rgba(255,255,255,.28)) drop-shadow(0 8px 10px rgba(0,0,0,.35))}
 .watcher.in .wbox{animation:wIn .55s cubic-bezier(.3,1.5,.5,1) both}
 .watcher.kissy .wbox{animation:kissPop .5s cubic-bezier(.3,1.6,.5,1)}
 @keyframes kissPop{0%{transform:scale(.92)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
@@ -382,7 +383,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
 const field=$('field'),foil=$('foil'),symbols=$('symbols'),msg=$('msg'),again=$('again'),claim=$('claim'),lastEl=$('last'),game=$('game'),prize=$('prize'),top=$('top'),sub=$('sub');
 const fx=foil.getContext('2d');
-const KEY='advent-22-v4';
+const KEY='advent-22-v5';
 const SF='-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Inter,system-ui,sans-serif';
 
 const gift='<div class="sym"><div class="cake" role="img" aria-label="Geburtstagstorte">🎂</div></div>';
