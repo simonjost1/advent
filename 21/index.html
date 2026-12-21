@@ -300,6 +300,19 @@ body.won .dish{height:clamp(110px,25svh,290px)!important}
 .boy video{width:100%;height:100%;object-fit:cover}
 .boy .skip{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.4);color:#fff;font-size:22px;line-height:40px}
 .teabtn{display:block;margin:4px auto 0;border:0;background:#fff4d6;color:#8a5a00;font-weight:700;font-size:13px;padding:8px 14px;border-radius:99px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.loop{position:relative;overflow:hidden;background:#2a241f}
+.loop .track{position:absolute;left:0;top:0;width:100%;animation:loopy 70s linear infinite;will-change:transform}
+.loop .track img{display:block;width:100%;height:auto}
+@keyframes loopy{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-50%,0)}}
+.loop.big{width:min(92vw,calc(92svh*9/16));aspect-ratio:9/16;border-radius:14px}
+.loop.big .track{animation-duration:70s}
+.teabtn{width:52px;height:52px;padding:0;font-size:28px;line-height:52px;border-radius:50%;background:#fff4d6;box-shadow:0 4px 14px rgba(0,0,0,.12);animation:teaw 2.6s ease-in-out infinite}
+@keyframes teaw{0%,100%{transform:rotate(0)}8%{transform:rotate(-12deg)}16%{transform:rotate(10deg)}24%{transform:rotate(0)}}
+.boyc{position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:75;pointer-events:none;opacity:0;transition:opacity .35s ease}
+.boyc.on{opacity:1}
+.boyc.big{height:min(62svh,640px)}
+.boyc.small{height:min(40svh,400px)}
+#boyv{position:fixed;width:2px;height:2px;opacity:.01;left:0;top:0;pointer-events:none}
 .colfull{position:fixed;inset:0;z-index:60;background:rgba(10,12,10,.94);display:flex;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top)) 14px}
 .colfull[hidden]{display:none}
 .colfull img{max-width:100%;max-height:100%;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
@@ -344,9 +357,9 @@ body.won .dish.show,body.won .dish.collage{height:clamp(300px,54svh,540px)!impor
     </div>
 
     <div class="prize" id="prize" hidden>
-      <div class="dishwrap"><img class="dish collage" id="col" src="collage.webp" alt="Collage unserer Urlaubsmomente"><span class="zoomhint">Antippen für ganze Collage</span></div>
-      <h2 style="font-size:clamp(22px,6.6vw,28px);white-space:nowrap">Urlaubsmomente ✈️</h2>
-      <p class="sub4">Ich freu mich so sehr darauf, nächstes Jahr wieder mit dir in den Urlaub zu fliegen ❤️</p><button type="button" class="teabtn" id="teabtn">🍋 Eistee nochmal</button>
+      <div class="dishwrap"><div class="dish collage loop" id="col" role="img" aria-label="Collage unserer Urlaubsmomente"><div class="track"><img src="strip.jpg" alt=""><img src="strip.jpg" alt=""></div></div></div>
+      <h2 style="font-size:clamp(19px,5.5vw,25px);white-space:nowrap">Ich vermisse dich, mein Schatz</h2>
+      <p class="sub4">Ich freue mich so sehr darauf, nächstes Jahr wieder mit dir in den Urlaub zu fliegen ❤️</p><button type="button" class="teabtn" id="teabtn" aria-label="Eistee">🥤</button>
       <div class="pick" style="display:none">
         <p class="q">Urlaubsmomente</p>
         <p class="ask" id="ask">Datum auswählen</p>
@@ -360,7 +373,7 @@ body.won .dish.show,body.won .dish.collage{height:clamp(300px,54svh,540px)!impor
     </div>
 
     <div class="stub">
-      <p>Nächster Abflug mit Simon<br>2027 ✈️</p>
+      <p>&nbsp;<br>&nbsp;</p>
       <span class="bars" aria-hidden="true"></span>
     </div>
   </section>
@@ -371,8 +384,8 @@ body.won .dish.show,body.won .dish.collage{height:clamp(300px,54svh,540px)!impor
 </main>
 <button type="button" class="back" id="back" aria-label="Zurück" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <canvas id="confetti" aria-hidden="true"></canvas>
-<div class="boy" id="boy" hidden><video id="boyv" src="eistee.mp4" playsinline preload="auto"></video><button type="button" class="skip" id="boyx" aria-label="Schließen">×</button></div>
-<div class="colfull" id="colfull" hidden><img src="collage.jpg" alt="Collage unserer Urlaubsmomente"><button type="button" id="colx" aria-label="Schließen">×</button></div>
+<canvas class="boyc" id="boyc" hidden></canvas><video id="boyv" src="boy-alpha.mp4" playsinline preload="auto"></video>
+<div class="colfull" id="colfull" hidden><div class="loop big"><div class="track"><img src="strip.jpg" alt=""><img src="strip.jpg" alt=""></div></div><button type="button" id="colx" aria-label="Schließen">×</button></div>
 <div class="kclip" aria-hidden="true">
 <div class="kisser" id="kisser" aria-hidden="true" hidden><img src="simon-kuss.webp" alt=""></div>
 <div class="kisser kd" id="kisserD" aria-hidden="true" hidden><img src="dorsa-kuss.webp" alt=""></div>
@@ -384,7 +397,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
 const field=$('field'),foil=$('foil'),symbols=$('symbols'),msg=$('msg'),again=$('again'),claim=$('claim'),lastEl=$('last'),game=$('game'),prize=$('prize'),top=$('top'),sub=$('sub');
 const fx=foil.getContext('2d');
-const KEY='advent-21-v3';
+const KEY='advent-21-v4';
 const SF='-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Inter,system-ui,sans-serif';
 
 const gift='<div class="sym"><div class="giftwrap"><img class="gift" src="geschenk-gold.png" alt="Geschenk"><span class="shine"></span></div></div>';
@@ -445,12 +458,12 @@ const reveal=()=>{
     const pr=$('pola').getBoundingClientRect();if(pr.bottom>innerHeight)scrollBy({top:pr.bottom-innerHeight+16,behavior:'smooth'});
     msg.textContent=round===1?'Leider verloren!':'Oh nein, schon wieder eine Niete!';again.hidden=false;setPhase('lose');gameOver();
     kissTimers.push(setTimeout(()=>charlieKiss('dorsa'),1800));}
-  else{lastEl.hidden=true;msg.textContent='Yay, du hast gewonnen!';claim.hidden=false;wSet('happy','party');startFlips();if(!playSample('dhappy',.12))playSample('hop',.03);setTimeout(()=>{const pr=$('pola').getBoundingClientRect();if(pr.bottom>innerHeight)scrollBy({top:pr.bottom-innerHeight+16,behavior:'smooth'})},250);startBarks();setPhase('win');winSfx();setTimeout(winTune,350);
+  else{lastEl.hidden=true;msg.textContent='Yay, du hast gewonnen!';claim.hidden=false;$('pola').hidden=true;window.boyShow&&window.boyShow('big');setTimeout(()=>{const pr=$('pola').getBoundingClientRect();if(pr.bottom>innerHeight)scrollBy({top:pr.bottom-innerHeight+16,behavior:'smooth'})},250);setPhase('win');winSfx();setTimeout(winTune,350);
     try{localStorage.setItem(KEY,'won')}catch(e){}
     if(!reduce){burst();rain()}}
 };
 
-foil.addEventListener('pointerdown',e=>{if(done)return;$('sheen').hidden=true;scratchStart();drawing=true;foil.setPointerCapture(e.pointerId);prev=pos(e);scratch(prev,prev);});
+foil.addEventListener('pointerdown',e=>{window.boyPrime&&window.boyPrime();if(done)return;$('sheen').hidden=true;scratchStart();drawing=true;foil.setPointerCapture(e.pointerId);prev=pos(e);scratch(prev,prev);});
 foil.addEventListener('pointermove',e=>{if(!drawing||done)return;const p=pos(e);const sp=Math.hypot(p.x-prev.x,p.y-prev.y);coinGrains(sp);scratch(prev,p);prev=p;if(++checks%8===0){cellCheck();if(cleared()>.58)reveal();}});
 const stop=()=>{scratchLevel(0);if(!drawing)return;drawing=false;if(cleared()>.56)reveal();};
 foil.addEventListener('pointerup',stop);foil.addEventListener('pointercancel',stop);
@@ -463,9 +476,9 @@ const startBarks=()=>{clearInterval(barkTimer);const c=$('charlie');if(!c)return
 const focusPola=()=>{if(reduce)return;const p=$('pola'),d=$('dim');if(p.hidden)return;p.classList.remove('pop');d.classList.remove('on');void p.offsetWidth;p.classList.add('pop');d.classList.add('on');playSample('shim',.35);setTimeout(()=>{d.classList.remove('on')},1050)};
 const showPrizeBase=()=>{clearInterval(barkTimer);document.body.classList.add('won');if(typeof rain==='function')setTimeout(rain,0);$('pola').hidden=true;top.hidden=true;sub.hidden=true;game.hidden=true;prize.hidden=false;};
 let revealing=false;
-claim.addEventListener('click',()=>{if(revealing)return;revealing=true;window.boyPrime&&window.boyPrime();
+claim.addEventListener('click',()=>{if(revealing)return;revealing=true;
   const rv=$('reveal');clearInterval(barkTimer);
-  if(reduce){showPrize();scrollTo({top:0});revealing=false;window.boyPlay&&window.boyPlay();return}
+  if(reduce){showPrize();scrollTo({top:0});revealing=false;return}
   rv.hidden=false;rv.classList.remove('boom','out');
   if(music&&ac)music.bus.gain.setTargetAtTime(.25,ac.currentTime,.2);
   playSample('drum',.4);
@@ -473,7 +486,7 @@ claim.addEventListener('click',()=>{if(revealing)return;revealing=true;window.bo
     showPrize();scrollTo({top:0});prize.classList.remove('enter');void prize.offsetWidth;prize.classList.add('enter');burstAt(innerWidth/2,innerHeight/2);
     if(music&&ac)music.bus.gain.setTargetAtTime(STYLES.win.lvl,ac.currentTime,.6);
     setTimeout(()=>{rv.classList.add('out')},280);
-    setTimeout(()=>{rv.hidden=true;rv.classList.remove('boom','out');revealing=false;window.boyPlay&&window.boyPlay()},760)},1600);
+    setTimeout(()=>{rv.hidden=true;rv.classList.remove('boom','out');revealing=false},760)},1600);
 });
 
 /* date pick: own calendar, park season June to September 2027 */
@@ -737,15 +750,22 @@ const pz=document.getElementById('prize');if(pz)new MutationObserver(()=>{if(!pz
 
 {const c=document.getElementById('col'),f=document.getElementById('colfull');if(c&&f){c.addEventListener('click',()=>{f.hidden=false});f.addEventListener('click',()=>{f.hidden=true})}}
 
-{const b=document.getElementById('boy'),v=document.getElementById('boyv');if(b&&v){
-let duck=null;
-const close=()=>{b.classList.remove('on');try{v.pause()}catch(e){}setTimeout(()=>{b.hidden=true},450);if(duck)duck(false)};
-window.boyPrime=()=>{try{v.muted=false;const p=v.play();if(p&&p.then)p.then(()=>{v.pause();v.currentTime=0}).catch(()=>{})}catch(e){}};
-window.boyPlay=()=>{b.hidden=false;void b.offsetWidth;b.classList.add('on');v.currentTime=0;v.muted=false;if(duck)duck(true);const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;v.play().catch(()=>{})})};
-v.addEventListener('ended',()=>setTimeout(close,350));
-document.getElementById('boyx').addEventListener('click',e=>{e.stopPropagation();close()});
-const tb=document.getElementById('teabtn');if(tb)tb.addEventListener('click',()=>{window.boyPlay()});
-duck=on=>{window.__duck&&window.__duck(on)};
+
+{const v=document.getElementById('boyv'),cv=document.getElementById('boyc');if(v&&cv){
+const ctx=cv.getContext('2d',{willReadFrequently:true});const tmp=document.createElement('canvas'),tx=tmp.getContext('2d',{willReadFrequently:true});
+let raf=0,primed=false,hideT=0;
+const draw=()=>{const w=v.videoWidth,h=v.videoHeight/2;if(!w){raf=requestAnimationFrame(draw);return}
+ if(cv.width!==w){cv.width=w;cv.height=h;tmp.width=w;tmp.height=h*2}
+ tx.drawImage(v,0,0);const c=tx.getImageData(0,0,w,h),m=tx.getImageData(0,h,w,h),cd=c.data,md=m.data;
+ for(let i=3;i<cd.length;i+=4)cd[i]=md[i-3];ctx.putImageData(c,0,0);
+ if(!v.paused&&!v.ended)raf=requestAnimationFrame(draw)};
+window.boyPrime=()=>{if(primed)return;primed=true;try{v.muted=false;const p=v.play();if(p&&p.then)p.then(()=>{v.pause();v.currentTime=0}).catch(()=>{primed=false})}catch(e){}};
+window.boyShow=size=>{clearTimeout(hideT);cancelAnimationFrame(raf);cv.className='boyc '+size;cv.hidden=false;void cv.offsetWidth;cv.classList.add('on');
+ v.currentTime=0;v.muted=false;window.__duck&&window.__duck(true);
+ const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;v.play().catch(()=>{})});raf=requestAnimationFrame(draw)};
+v.addEventListener('ended',()=>{draw();window.__duck&&window.__duck(false);hideT=setTimeout(()=>{cv.classList.remove('on');setTimeout(()=>{cv.hidden=true},400)},1300)});
+const tb=document.getElementById('teabtn');if(tb)tb.addEventListener('click',()=>window.boyShow('small'));
+const cl=document.getElementById('claim');if(cl)cl.addEventListener('click',()=>{if(cv.classList.contains('big')){clearTimeout(hideT);cv.classList.remove('on');setTimeout(()=>{cv.hidden=true},400)}});
 }}
 </script>
 </body>
