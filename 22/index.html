@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<script>const door22URL=new URL(location.href);if(door22URL.searchParams.get('v')!=='10'){door22URL.searchParams.set('v','10');history.replaceState(history.state,'',door22URL)}</script>
+<script>const door22URL=new URL(location.href);if(door22URL.searchParams.get('v')!=='11'){door22URL.searchParams.set('v','11');history.replaceState(history.state,'',door22URL)}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Türchen 22</title>
 <meta name="robots" content="noindex,nofollow">
@@ -48,17 +48,27 @@ h1{margin:0;font-size:32px;font-weight:700;letter-spacing:-.025em;line-height:1.
 .symbols{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .sheen{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;pointer-events:none;transition:opacity .4s}
 .sheen[hidden]{display:grid;opacity:0}
-.field:not(.foil-ready) .symbols{visibility:hidden}
-.balloon-motion{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;pointer-events:none}
-.balloon-motion[hidden]{display:none}
-.balloon-motion span[hidden]{display:block;visibility:hidden}
-.balloon-motion span{min-width:0;min-height:0;overflow:hidden;border-radius:14px;background:linear-gradient(#fff6f9,#ffe6ef)}
+.balloon-motion{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.balloon-target{display:block;position:relative;min-width:0;min-height:0;overflow:hidden;border:0;border-radius:14px;padding:0;background:linear-gradient(#fff6f9,#ffe6ef);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.balloon-target:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.balloon-target.popped{background:transparent;pointer-events:none}
 .balloon-motion canvas{display:block;width:100%;height:100%;transform:scale(1.04);animation:balloonSway 6s ease-in-out infinite}
-.balloon-motion span:nth-child(2) canvas{animation-delay:1.8s}
-.balloon-motion span:nth-child(3) canvas{animation-delay:3.6s}
+.balloon-target:nth-child(2) canvas{animation-delay:1.8s}
+.balloon-target:nth-child(3) canvas{animation-delay:3.6s}
+.balloon-target.popped canvas{animation:balloonPop .19s ease-out both}
 @keyframes balloonSway{0%,28%,100%{transform:scale(1.04)}8%{transform:translateY(-1px) rotate(-1.6deg) scale(1.04)}18%{transform:translateY(1px) rotate(1.3deg) scale(1.04)}}
-.sheen span.rubbed{visibility:hidden}
-@media(prefers-reduced-motion:reduce){.balloon-motion{display:none}}
+@keyframes balloonPop{0%{opacity:1;transform:scale(1.04)}32%{opacity:1;transform:scale(1.14);filter:brightness(1.24)}100%{opacity:0;transform:scale(1.38)}}
+.sheen span.popped{visibility:hidden}
+.cell.covered .cake{visibility:hidden;animation:none}
+.dart-rack{height:32px;display:grid;place-items:center;color:#d6a23f}
+.dart-rack[hidden],.dart-flying[hidden]{display:none}
+.dart-rack svg,.dart-flying{display:block;width:72px;height:24px}
+.dart-rack svg{transform:rotate(-90deg);transition:opacity .12s}
+.dart-rack.throwing svg{opacity:0}
+.dart-flying{position:fixed;left:0;top:0;z-index:8;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(66,36,9,.34))}
+.dart-hint{display:block;margin-top:5px;font-size:14px;font-weight:500}
+.dart-status{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.balloon-motion canvas,.balloon-target.popped canvas{animation:none}.balloon-target.popped canvas{visibility:hidden}}
 .sheen span{position:relative;border-radius:14px;overflow:hidden;mix-blend-mode:overlay}
 .sheen span::before{content:"";position:absolute;top:-30%;bottom:-30%;left:-80%;width:55%;transform:skewX(-20deg);
   background:linear-gradient(90deg,transparent,rgba(255,255,255,.15) 30%,rgba(255,255,255,.95) 50%,rgba(255,255,255,.15) 70%,transparent);animation:sweep 7.2s ease-in-out infinite}
@@ -120,8 +130,6 @@ h1{margin:0;font-size:32px;font-weight:700;letter-spacing:-.025em;line-height:1.
 .grid button.sel{background:var(--red);color:#fff;font-weight:700}
 @media(prefers-reduced-motion:reduce){.giftwrap,.shine,.cry img,.drop{animation:none}}
 .sym .sad{position:relative}
-canvas#foil{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .5s ease}
-canvas#foil.gone{opacity:0;pointer-events:none}
 .msg{margin:0;text-align:center;font-size:24px;font-weight:700;letter-spacing:-.02em}
 .msg:empty{display:none}
 .btn{display:block;width:100%;height:54px;border:0;border-radius:15px;background:var(--red);color:#fff;font:600 17px/1 var(--sf);cursor:pointer}
@@ -177,7 +185,7 @@ canvas#foil.gone{opacity:0;pointer-events:none}
 .heart{opacity:0}
 @keyframes heart{0%{opacity:0;transform:translate(-50%,0) scale(.4)}20%{opacity:1;transform:translate(-50%,-60%) scale(1)}100%{opacity:0;transform:translate(calc(-50% + 8px),-700%) scale(.8)}}
 #confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
-@media(prefers-reduced-motion:reduce){#snow,#confetti{display:none}canvas#foil{transition:none}}
+@media(prefers-reduced-motion:reduce){#snow,#confetti{display:none}}
 
 /* prize screen: calm, airy, one screen, no scrolling */
 body.won main{height:100svh;min-height:0;justify-content:center;gap:0;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}
@@ -345,20 +353,25 @@ body.won .dish{height:clamp(110px,25svh,290px)!important}
     <h1>Happy Birthday,<br>mein Schatz 🎂</h1>
   </header>
 
-  <section class="ticket" aria-label="Rubbellos Türchen 22">
+  <section class="ticket" aria-label="Ballonspiel Türchen 22">
     <div class="band"><span>Adventslos</span><span class="badge3" aria-label="Türchen 22">22</span><span>Nr. 22 / 24</span></div>
     <div class="head">
       <span class="num">22</span>
-      <p class="sub" id="sub">Bitte rubbeln</p>
+      <p class="sub" id="sub">Wirf den Pfeil! <span class="dart-hint">Tippe auf einen Ballon.</span></p>
     </div>
 
     <div class="game" id="game">
       <div class="field" id="field">
-        <div class="symbols" id="symbols" aria-live="polite"></div>
-        <canvas id="foil" aria-label="Goldfolie, mit dem Finger freirubbeln"></canvas>
-        <div class="balloon-motion" id="balloon-motion" aria-hidden="true"><span><canvas></canvas></span><span><canvas></canvas></span><span><canvas></canvas></span></div>
+        <div class="symbols" id="symbols"></div>
+        <div class="balloon-motion" id="balloon-motion" aria-label="Ballons">
+          <button type="button" class="balloon-target" aria-label="Rosa Ballon treffen"><canvas aria-hidden="true"></canvas></button>
+          <button type="button" class="balloon-target" aria-label="Lila Ballon treffen"><canvas aria-hidden="true"></canvas></button>
+          <button type="button" class="balloon-target" aria-label="Goldenen Ballon treffen"><canvas aria-hidden="true"></canvas></button>
+        </div>
         <div class="sheen" id="sheen" aria-hidden="true"><span></span><span></span><span></span></div>
       </div>
+      <div class="dart-rack" id="dart-rack" aria-hidden="true"><svg viewBox="0 0 72 24"><path d="M12 12h53M69 12l-12-6v12z" fill="#f7dd92" stroke="#976218" stroke-width="2" stroke-linejoin="round"/><path d="M18 12 8 4H3l5 8-5 8h5z" fill="#c82450" stroke="#851436" stroke-width="1.4" stroke-linejoin="round"/><path d="M29 9v6m5-6v6" stroke="#c82450" stroke-width="1.5"/></svg></div>
+      <p class="dart-status" id="dart-status" role="status"></p>
       <p class="last" id="last" hidden>Letzte Chance</p>
       <p class="msg" id="msg"></p>
       <button type="button" class="btn" id="again" hidden>Noch 1x Versuch</button>
@@ -401,6 +414,7 @@ body.won .dish{height:clamp(110px,25svh,290px)!important}
 <div class="dennis-focus" id="dennis-focus" aria-hidden="true"></div>
 <canvas class="dennis-cutout" id="dennis-cutout" width="352" height="480" role="img" aria-label="Dennis gratuliert Dorsa zum Geburtstag" hidden></canvas>
 <div class="reveal" id="reveal" hidden aria-hidden="true"><div class="rv-flash"></div><img class="rv-gift" src="geschenk-gold.png" alt=""></div>
+<svg class="dart-flying" id="dart-flying" viewBox="0 0 72 24" aria-hidden="true" style="display:none"><path d="M12 12h53M69 12l-12-6v12z" fill="#f7dd92" stroke="#976218" stroke-width="2" stroke-linejoin="round"/><path d="M18 12 8 4H3l5 8-5 8h5z" fill="#c82450" stroke="#851436" stroke-width="1.4" stroke-linejoin="round"/><path d="M29 9v6m5-6v6" stroke="#c82450" stroke-width="1.5"/></svg>
 <canvas id="confetti" aria-hidden="true"></canvas>
 <div class="kclip" aria-hidden="true">
 <div class="kisser" id="kisser" aria-hidden="true" hidden><img src="simon-kuss.webp" alt=""></div>
@@ -411,54 +425,28 @@ body.won .dish{height:clamp(110px,25svh,290px)!important}
 {
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
-const field=$('field'),foil=$('foil'),symbols=$('symbols'),msg=$('msg'),again=$('again'),lastEl=$('last'),game=$('game'),prize=$('prize'),top=$('top'),sub=$('sub');
-const fx=foil.getContext('2d',{willReadFrequently:true});
-const balloonMotion=$('balloon-motion'), balloonTiles=[...balloonMotion.children];
-const sheen=$('sheen'), sheenTiles=[...sheen.children];
-const KEY='advent-22-v9';
-const SF='-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Inter,system-ui,sans-serif';
+const field=$('field'),symbols=$('symbols'),msg=$('msg'),again=$('again'),lastEl=$('last'),game=$('game'),prize=$('prize'),top=$('top'),sub=$('sub');
+const balloonTiles=[...$('balloon-motion').children], sheen=$('sheen'), sheenTiles=[...sheen.children];
+const dartRack=$('dart-rack'), dart=$('dart-flying'), dartStatus=$('dart-status');
+const KEY='advent-22-v9', WIN_KEY='advent-22-v11';
 
 const gift='<div class="sym"><div class="cake" role="img" aria-label="Geburtstagstorte">🎂</div></div>';
 window.TEARS=[[40.7,35.9],[53,36.3],[40.7,35.9],[53,36.3]];
-const MISS='<div class="sym"><svg class="bigx" viewBox="0 0 80 80" aria-hidden="true"><path d="M14 14 L66 66 M66 14 L14 66" stroke="#e0243f" stroke-width="11" stroke-linecap="round"/></svg></div>';
-const ROUND1=[gift,gift,MISS];
-const ROUND2=[gift,MISS,gift];
-const ROUND3=[gift,gift,gift];
-const ROUNDS=[ROUND3];
-
-const SCRATCH_GOAL=.48;
-let round=1,done=false,activeScratch=null,checks=0;
-let scratchCells=[],reacted=new Set(),completedCells=new Set(),wTimer=null;
+const DART_FLIGHT=reduce?0:260;
+let done=false,hits=0,throwPending=false,hitTimer=0,dartAnimation=null,wTimer=null;
 const wSet=(img,cls)=>{const w=$('pola'),i=$('wimg');if(!w||!i)return;clearTimeout(wTimer);i.src='ch-'+img+'.webp';w.classList.remove('in','happy','sad','weep','party','kissy');void w.offsetWidth;if(cls)w.classList.add(cls)};
-const checkScratchCell=idx=>{
-  if(done||completedCells.has(idx))return;
-  const cell=scratchCells[idx];
-  if(!cell.samples.length)return;
-  const data=fx.getImageData(cell.px,cell.py,cell.pw,cell.ph).data;
-  let cleared=0;
-  for(const k of cell.samples)if(data[k]<40)cleared++;
-  const ratio=cleared/cell.samples.length;
-  if(ratio>=SCRATCH_GOAL)completedCells.add(idx);
-  if(ratio<=.30||reacted.has(idx))return;
-  reacted.add(idx);
-  const symbol=symbols.children[idx];
-  window.popAt&&window.popAt(symbol);
-  if(symbol.querySelector('.bigx')){wSet('sad','sad');playSample('dsad',.12)}
-  else if(!$('pola').classList.contains('sad')){
-    wSet('happy','happy');
-    if(!playSample('dhappy',.12))playSample('hop',.025,1.1);
-    wTimer=setTimeout(()=>{if(!$('pola').classList.contains('sad'))wSet('watch','')},2200);
-  }
-};
 
-const paintFoil=()=>{
-  const r=field.getBoundingClientRect(),d=devicePixelRatio||1;
-  foil.width=Math.round(r.width*d);foil.height=Math.round(r.height*d);
-  fx.setTransform(d,0,0,d,0,0);fx.globalCompositeOperation='source-over';fx.clearRect(0,0,r.width,r.height);
-  let s=7+round;const rnd=()=>(s=s*16807%2147483647)/2147483647;
-  for(const el of symbols.children){
-    const c=el.getBoundingClientRect(),x=c.left-r.left,y=c.top-r.top,w=c.width,h=c.height;
-    const k=[...symbols.children].indexOf(el),C=[['#ffd1e0','#ff6f9f','#c8285e'],['#efe0ff','#b48cff','#6b3fd6'],['#fff2cf','#f4c45a','#c58a17']][k%3];
+const paintBalloons=()=>{
+  const d=devicePixelRatio||1;
+  balloonTiles.forEach((tile,k)=>{
+    const bounds=tile.getBoundingClientRect(),w=bounds.width,h=bounds.height;
+    if(!w||!h)return;
+    const image=tile.firstElementChild;
+    image.width=Math.round(w*d);image.height=Math.round(h*d);
+    const fx=image.getContext('2d'),x=0,y=0;
+    fx.setTransform(d,0,0,d,0,0);
+    let seed=8+k;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+    const C=[['#ffd1e0','#ff6f9f','#c8285e'],['#efe0ff','#b48cff','#6b3fd6'],['#fff2cf','#f4c45a','#c58a17']][k];
     const bg=fx.createLinearGradient(x,y,x,y+h);bg.addColorStop(0,'#fff6f9');bg.addColorStop(1,'#ffe6ef');
     fx.fillStyle=bg;fx.beginPath();if(fx.roundRect){fx.roundRect(x,y,w,h,14)}else{fx.rect(x,y,w,h)}fx.fill();
     for(let q=0;q<60;q++){fx.fillStyle=['#ff8fb3','#c9a8ff','#ffd56b','#8fd3ff'][q%4];fx.globalAlpha=.55;fx.fillRect(x+rnd()*w,y+rnd()*h,2.2,2.2)}fx.globalAlpha=1;
@@ -468,109 +456,76 @@ const paintFoil=()=>{
     const bgG=fx.createRadialGradient(cx-rx*.35,cy-ry*.4,rx*.1,cx,cy,ry*1.1);bgG.addColorStop(0,C[0]);bgG.addColorStop(.45,C[1]);bgG.addColorStop(1,C[2]);
     fx.fillStyle=bgG;fx.beginPath();fx.ellipse(cx,cy,rx,ry,0,0,Math.PI*2);fx.fill();
     fx.fillStyle='rgba(255,255,255,.55)';fx.beginPath();fx.ellipse(cx-rx*.38,cy-ry*.42,rx*.16,ry*.24,-.5,0,Math.PI*2);fx.fill();
-    fx.fillStyle='rgba(255,255,255,.92)';fx.font='800 28px '+SF;fx.textAlign='center';fx.textBaseline='middle';
-    fx.fillText('?',cx,cy+1);
-  }
-  scratchCells=[...symbols.children].map(el=>{
-    const c=el.getBoundingClientRect();
-    const x=c.left-r.left,y=c.top-r.top,w=c.width,h=c.height;
-    const px=Math.max(0,Math.ceil(x*d)),py=Math.max(0,Math.ceil(y*d));
-    const pw=Math.max(0,Math.min(foil.width,Math.floor((x+w)*d))-px);
-    const ph=Math.max(0,Math.min(foil.height,Math.floor((y+h)*d))-py);
-    const samples=[];
-    if(pw&&ph){
-      const data=fx.getImageData(px,py,pw,ph).data;
-      const stride=Math.max(2,Math.round(d*3));
-      for(let row=1;row<ph;row+=stride){
-        for(let col=1;col<pw;col+=stride){
-          const k=(row*pw+col)*4+3;
-          if(data[k]>200)samples.push(k);
-        }
-      }
-    }
-    return {x,y,w,h,px,py,pw,ph,samples};
   });
-  scratchCells.forEach((cell,idx)=>{
-    const tile=balloonTiles[idx], image=tile.firstElementChild;
-    image.width=cell.pw;image.height=cell.ph;
-    if(cell.pw&&cell.ph)image.getContext('2d').drawImage(foil,cell.px,cell.py,cell.pw,cell.ph,0,0,cell.pw,cell.ph);
-    tile.hidden=false;
-    sheenTiles[idx].classList.remove('rubbed');
-  });
-  field.classList.add('foil-ready');
-  balloonMotion.hidden=false;
-  activeScratch=null;
-  reacted.clear();
-  completedCells.clear();
-  foil.classList.remove('gone');
 };
 let step=1;
 const showBack=()=>{const b=$('back');if(b)b.hidden=!(step>1||done)};
-const setRound=n=>{step=n;
-  round=n;done=false;checks=0;foil.style.transition='none';symbols.style.visibility='hidden';
-  symbols.innerHTML=ROUNDS[n-1].map(x=>'<div class="cell">'+x+'</div>').join('');
-  paintFoil();symbols.style.visibility='';if(!document.body.classList.contains('won')){$('pola').hidden=false;wSet('watch','in')}$('sheen').hidden=false;if(typeof setPhase==='function')setPhase('scratch');requestAnimationFrame(()=>{foil.style.transition=''});showBack();
+const clearDart=()=>{
+  clearTimeout(hitTimer);
+  if(dartAnimation){dartAnimation.cancel();dartAnimation=null}
+  dart.style.display='none';
+  dartRack.classList.remove('throwing');
+  throwPending=false;
 };
-
-const pos=e=>{const r=foil.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
-const scratch=(cell,a,b)=>{
-  fx.save();
-  fx.beginPath();
-  fx.rect(cell.x,cell.y,cell.w,cell.h);
-  fx.clip();
-  fx.globalCompositeOperation='destination-out';
-  fx.lineCap='round';fx.lineWidth=23;
-  fx.beginPath();
-  if(a.x===b.x&&a.y===b.y){fx.arc(a.x,a.y,fx.lineWidth/2,0,Math.PI*2);fx.fill()}
-  else{fx.moveTo(a.x,a.y);fx.lineTo(b.x,b.y);fx.stroke()}
-  fx.restore();
+const setBalloonRound=()=>{
+  step=1;done=false;hits=0;clearDart();
+  dartRack.hidden=false;dartStatus.textContent='';
+  symbols.innerHTML=balloonTiles.map(()=>'<div class="cell covered" aria-hidden="true">'+gift+'</div>').join('');
+  balloonTiles.forEach((tile,index)=>{
+    tile.classList.remove('popped');tile.removeAttribute('aria-disabled');tile.tabIndex=0;
+    sheenTiles[index].classList.remove('popped');
+  });
+  paintBalloons();
+  $('pola').hidden=false;wSet('watch','in');sheen.hidden=false;
+  setPhase('scratch');showBack();
 };
-
 const reveal=()=>{
-  if(done)return;done=true;setTimeout(showBack,0);foil.classList.add('gone');sheen.hidden=true;balloonMotion.hidden=true;
-  top.hidden=true;sub.hidden=true;
-  scratchLevel(0);
-  if(round<1){const wasSad=$('pola').classList.contains('sad');wSet('sad','sad');$('pola').classList.add('weep');if(!wasSad)playSample('dsad',.12);
-    const bx=symbols.querySelector('.bigx');if(bx)bx.parentNode.classList.add('revealed');
-    const pr=$('pola').getBoundingClientRect();if(pr.bottom>innerHeight)scrollBy({top:pr.bottom-innerHeight+16,behavior:'smooth'});
-    msg.textContent=round===1?'Leider verloren!':'Oh nein, schon wieder eine Niete!';again.hidden=false;setPhase('lose');gameOver();
-    kissTimers.push(setTimeout(()=>charlieKiss('dorsa'),1800));}
-  else{lastEl.hidden=true;msg.textContent='Yay, du hast gewonnen!';wSet('happy','happy');window.hbShow&&window.hbShow();kissTimers.push(setTimeout(()=>{wSet('kiss','kissy');playSample('kiss',.5);window.heartsFrom&&window.heartsFrom($('wimg'))},1300));setTimeout(()=>{const pr=$('pola').getBoundingClientRect();if(pr.bottom>innerHeight)scrollBy({top:pr.bottom-innerHeight+16,behavior:'smooth'})},250);setPhase('win');winSfx();
-    startDennis();
-    if(!reduce){burst();rain()}}
+  if(done)return;
+  done=true;showBack();sheen.hidden=true;dartRack.hidden=true;
+  top.hidden=true;sub.hidden=true;lastEl.hidden=true;
+  msg.textContent='Yay, du hast gewonnen!';
+  wSet('happy','happy');window.hbShow&&window.hbShow();
+  kissTimers.push(setTimeout(()=>{wSet('kiss','kissy');playSample('kiss',.5);window.heartsFrom&&window.heartsFrom($('wimg'))},1300-DART_FLIGHT));
+  setTimeout(()=>{const pr=$('pola').getBoundingClientRect();if(pr.bottom>innerHeight)scrollBy({top:pr.bottom-innerHeight+16,behavior:'smooth'})},250);
+  setPhase('win');winSfx();if(!reduce){burst();rain()}
 };
-
-foil.addEventListener('pointerdown',e=>{
-  if(done||activeScratch)return;
-  const p=pos(e);
-  const idx=scratchCells.findIndex(c=>p.x>=c.x&&p.x<c.x+c.w&&p.y>=c.y&&p.y<c.y+c.h);
-  if(idx<0)return;
-  balloonTiles[idx].hidden=true;
-  sheenTiles[idx].classList.add('rubbed');
-  scratchStart();
-  activeScratch={idx,pointerId:e.pointerId,prev:p};
-  foil.setPointerCapture(e.pointerId);
-  scratch(scratchCells[idx],p,p);
-});
-foil.addEventListener('pointermove',e=>{
-  if(!activeScratch||activeScratch.pointerId!==e.pointerId||done)return;
-  const {idx,prev}=activeScratch,p=pos(e);
-  coinGrains(Math.hypot(p.x-prev.x,p.y-prev.y));
-  scratch(scratchCells[idx],prev,p);
-  activeScratch.prev=p;
-  if(++checks%8===0)checkScratchCell(idx);
-});
-const stop=e=>{
-  if(!activeScratch||activeScratch.pointerId!==e.pointerId)return;
-  const {idx}=activeScratch;
-  activeScratch=null;
-  scratchLevel(0);
-  checkScratchCell(idx);
-  if(e.type==='pointerup'&&completedCells.size===scratchCells.length)reveal();
+const animateDartTo=tile=>{
+  if(!DART_FLIGHT||!dart.animate)return;
+  const from=dartRack.getBoundingClientRect(),target=tile.getBoundingClientRect();
+  const x0=from.left+from.width/2,y0=from.top+from.height/2;
+  const x1=target.left+target.width/2,y1=target.top+target.height*.42;
+  const angle=Math.atan2(y1-y0,x1-x0);
+  const place=(x,y)=>`translate(${x-36}px,${y-12}px) rotate(${angle}rad)`;
+  dart.style.display='block';
+  dartAnimation=dart.animate([{transform:place(x0,y0)},{transform:place(x1-31*Math.cos(angle),y1-31*Math.sin(angle))}],
+    {duration:DART_FLIGHT,fill:'both',easing:'cubic-bezier(.44,.06,.7,1)'});
+  whoosh(true);
 };
-foil.addEventListener('pointerup',stop);foil.addEventListener('pointercancel',stop);
-
-again.addEventListener('click',()=>{clearKiss();sfx('tap');setPhase('scratch');setTimeout(()=>{const p=$('pola').getBoundingClientRect();if(p.bottom>innerHeight)scrollBy({top:p.bottom-innerHeight+16,behavior:'smooth'})},120);again.hidden=true;msg.textContent='';lastEl.hidden=round+1!==2;setRound(round+1);});
+const throwAt=(tile,index,keyboard)=>{
+  if(done||throwPending||tile.classList.contains('popped'))return;
+  throwPending=true;
+  dartRack.classList.add('throwing');
+  const last=hits===balloonTiles.length-1;
+  // Start the silent lead in the tap handler to retain iPhone playback permission.
+  if(last)startDennis();
+  animateDartTo(tile);
+  const impact=()=>{
+    clearDart();
+    hits++;
+    tile.classList.add('popped');tile.setAttribute('aria-disabled','true');tile.tabIndex=-1;
+    sheenTiles[index].classList.add('popped');
+    const cake=symbols.children[index];
+    cake.classList.remove('covered');cake.removeAttribute('aria-hidden');
+    dartStatus.textContent=`${hits} von ${balloonTiles.length} Ballons getroffen.`;
+    if(window.popAt)window.popAt(cake);
+    if(last){reveal();return}
+    wSet('happy','happy');playSample('dhappy',.12);
+    wTimer=setTimeout(()=>wSet('watch',''),1800);
+    if(keyboard)balloonTiles.find(target=>!target.classList.contains('popped'))?.focus({preventScroll:true});
+  };
+  if(DART_FLIGHT)hitTimer=setTimeout(impact,DART_FLIGHT);else impact();
+};
+balloonTiles.forEach((tile,index)=>tile.addEventListener('click',event=>throwAt(tile,index,event.detail===0)));
 const focusPola=()=>{if(reduce)return;const p=$('pola'),d=$('dim');if(p.hidden)return;p.classList.remove('pop');d.classList.remove('on');void p.offsetWidth;p.classList.add('pop');d.classList.add('on');playSample('shim',.35);setTimeout(()=>{d.classList.remove('on')},1050)};
 const showPrizeBase=()=>{document.body.classList.add('won');if(typeof rain==='function')setTimeout(rain,0);$('pola').hidden=true;top.hidden=true;sub.hidden=true;game.hidden=true;prize.hidden=false;};
 let prizeTimers=[];
@@ -589,7 +544,7 @@ const playPrizeReveal=()=>{
   prizeTimers.push(setTimeout(()=>{
     playSample('sparkle',.45);winSfx();
     showPrize();window.songStart&&window.songStart();scrollTo({top:0});
-    try{localStorage.setItem(KEY,'won')}catch(e){}
+    try{localStorage.setItem(WIN_KEY,'won')}catch(e){}
     if(reduce){rv.hidden=true;prizeTimers=[];return}
     rv.classList.add('boom');
     prize.classList.remove('enter');void prize.offsetWidth;prize.classList.add('enter');
@@ -636,7 +591,7 @@ sendA.addEventListener('click',e=>{
 /* sound: off by default; chill loop only while scratching, retro jingles for lose and win */
 let ac=null,master=null,soundOn=false,phase='scratch',music=null;
 const SAMPLES={};
-const loadSamples=()=>{['kiss','scratch','whimper','growl','hop','pick','drum','sparkle','shim','dhappy','dsad'].forEach(n=>{fetch('sfx-'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>new Promise((res,rej)=>ac.decodeAudioData(b,res,rej))).then(buf=>{SAMPLES[n]=buf}).catch(()=>{})})};
+const loadSamples=()=>{['kiss','whimper','growl','hop','pick','drum','sparkle','shim','dhappy','dsad'].forEach(n=>{fetch('sfx-'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>new Promise((res,rej)=>ac.decodeAudioData(b,res,rej))).then(buf=>{SAMPLES[n]=buf}).catch(()=>{})})};
 window.popAt=el=>{try{const r=el.getBoundingClientRect();if(typeof burstAt==='function')burstAt(r.left+r.width/2,r.top+r.height/2);
  if(ac&&soundOn){const t=ac.currentTime+.005,len=Math.floor(ac.sampleRate*.12),b=ac.createBuffer(1,len,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,6);
  const n=ac.createBufferSource();n.buffer=b;const f=ac.createBiquadFilter();f.type='highpass';f.frequency.value=900;const g=ac.createGain();g.gain.value=.9;n.connect(f);f.connect(g);g.connect(master);n.start(t);
@@ -718,20 +673,12 @@ const winSfx=()=>{if(!ac||!soundOn)return;const t=ac.currentTime+.03;
 const winTune=()=>{if(!ac||!soundOn)return;const t=ac.currentTime+.03;[[79,0],[84,.14],[88,.28]].forEach(([n,o])=>pluck(hz(n),t+o,.03,.7))};
 const sfx=k=>{if(!ac||!soundOn)return;const t=ac.currentTime+.02;
   if(k==='tick')osc(1400,t,.08,.035,'sine',master);if(k==='tap')osc(880,t,.12,.035,'sine',master)};
-let scrSrc=null,scrGain=null,scrIdle=null;
-const scratchStart=()=>{};
-const coinGrains=speed=>{if(!ac||!soundOn||!SAMPLES.scratch)return;
-  if(!scrSrc){scrSrc=ac.createBufferSource();scrSrc.buffer=SAMPLES.scratch;scrSrc.loop=true;scrGain=ac.createGain();scrGain.gain.value=0;scrSrc.connect(scrGain);scrGain.connect(master);scrSrc.start(0,Math.random()*2)}
-  const v=Math.min(1,speed/14)*(.55+Math.random()*.45);           // uneven, rough
-  scrGain.gain.setTargetAtTime(v*.28,ac.currentTime,.02);scrSrc.playbackRate.setTargetAtTime(.85+Math.random()*.35,ac.currentTime,.05);
-  clearTimeout(scrIdle);scrIdle=setTimeout(()=>{if(scrGain)scrGain.gain.setTargetAtTime(0,ac.currentTime,.04)},70)};
-const scratchLevel=v=>{if(scrGain&&ac&&!v)scrGain.gain.setTargetAtTime(0,ac.currentTime,.03)};
 let musicDelay=null;
 const setPhase=p=>{phase=p;clearTimeout(musicDelay);if(!music)startMusic(p)};
 const sbtn=$('sound');
 sbtn.addEventListener('click',e=>{e.stopPropagation();ensureAudio();if(ac&&ac.state==='suspended')ac.resume();
   soundOn=!soundOn;sbtn.classList.toggle('on',soundOn);sbtn.setAttribute('aria-pressed',String(soundOn));sbtn.setAttribute('aria-label',soundOn?'Ton ausschalten':'Ton einschalten');
-  if(soundOn){master.gain.setTargetAtTime(.55,ac.currentTime,.05);startMusic(phase);window.songPrefetch&&window.songPrefetch()}else{stopMusic(.1);songStop();scratchLevel(0)}});
+  if(soundOn){master.gain.setTargetAtTime(.55,ac.currentTime,.05);startMusic(phase);window.songPrefetch&&window.songPrefetch()}else{stopMusic(.1);songStop()}});
 
 
 /* Simon slides in from the right and kisses Dorsa's cheek */
@@ -807,23 +754,21 @@ const charlieClick=()=>{if(again.hidden||$('pola').hidden)return;const wb=docume
   T({t:3850,fn:()=>{d.classList.add('fade')}});
   T({t:4200,fn:()=>{d.classList.remove('hold','fade');again.classList.remove('lift');pola.classList.remove('solo');(window._cAns||[]).forEach(a=>a.cancel());window._cAns=[];again.click()}});
 };
-let won=false;try{won=localStorage.getItem(KEY)==='won'}catch(e){}
+let won=false;try{won=localStorage.getItem(WIN_KEY)==='won'}catch(e){}
 const showPrize=()=>{showPrizeBase();step=3;showBack()};
-/* back: one step back, and that step starts fresh */
-const goStep=n=>{
+/* Restart the balloon round from the win or prize screen. */
+const restartBalloons=()=>{
   clearKiss();resetDennis();prizeTimers.forEach(clearTimeout);prizeTimers=[];won=false;songOn=false;songStop();
   const rv=$('reveal');rv.hidden=true;rv.classList.remove('boom','out');
   raining=false;ps=[];
-  try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'-date')}catch(e){}
+  try{localStorage.removeItem(WIN_KEY);localStorage.removeItem(KEY+'-date')}catch(e){}
   chosen=null;view=new Date(2027,5,1);renderCal();showDay();if(typeof syncSend==='function')syncSend();
   document.body.classList.remove('won');prize.hidden=true;prize.classList.remove('enter');game.hidden=false;
-  msg.textContent='';again.hidden=true;foil.classList.remove('gone');
-  const p=$('pola');p.classList.remove('pop');
-  if(n===1){top.hidden=false;sub.hidden=false;lastEl.hidden=true;p.hidden=true}
-  else{top.hidden=true;sub.hidden=true;lastEl.hidden=n!==2;p.hidden=false}
-  setRound(n);scrollTo({top:0});
+  msg.textContent='';again.hidden=true;top.hidden=false;sub.hidden=false;lastEl.hidden=true;
+  $('pola').classList.remove('pop');
+  setBalloonRound();scrollTo({top:0});
 };
-$('back').addEventListener('click',()=>{sfx('tap');goStep(step===3?ROUNDS.length:step>1?(done?step:step-1):1)});
+$('back').addEventListener('click',()=>{sfx('tap');restartBalloons()});
 const dennisVideo=$('dennis-video'), dennisCanvas=$('dennis-cutout'), dennisActions=$('dennis-actions');
 const dennisFocus=$('dennis-focus');
 const dennisCtx=dennisCanvas.getContext('2d');
@@ -950,9 +895,9 @@ $('dennis-skip').addEventListener('click',()=>finishDennis());
 $('gatebtn').addEventListener('click',()=>{
   if(!won&&dennisVideo.networkState===HTMLMediaElement.NETWORK_IDLE&&dennisVideo.readyState<2)dennisVideo.load();
 });
-const start=()=>{if(won){phase='win';showPrize();window.songStart&&window.songStart();}else setRound(1);};
+const start=()=>{if(won){phase='win';showPrize();window.songStart&&window.songStart();}else setBalloonRound();};
 if(document.readyState==='complete')start();else addEventListener('load',start);
-new ResizeObserver(()=>{if(!done&&!won&&!game.hidden&&symbols.children.length)paintFoil()}).observe(field);
+new ResizeObserver(()=>{if(!done&&!won&&!game.hidden&&symbols.children.length)paintBalloons()}).observe(field);
 
 /* snow */
 const sn=$('snow'),sx=sn.getContext('2d');let flakes=[];
