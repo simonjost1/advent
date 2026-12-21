@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<script>const door22URL=new URL(location.href);if(door22URL.searchParams.get('v')!=='11'){door22URL.searchParams.set('v','11');history.replaceState(history.state,'',door22URL)}</script>
+<script>const door22URL=new URL(location.href);if(door22URL.searchParams.get('v')!=='12'){door22URL.searchParams.set('v','12');history.replaceState(history.state,'',door22URL)}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Türchen 22</title>
 <meta name="robots" content="noindex,nofollow">
@@ -52,23 +52,40 @@ h1{margin:0;font-size:32px;font-weight:700;letter-spacing:-.025em;line-height:1.
 .balloon-target{display:block;position:relative;min-width:0;min-height:0;overflow:hidden;border:0;border-radius:14px;padding:0;background:linear-gradient(#fff6f9,#ffe6ef);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .balloon-target:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .balloon-target.popped{background:transparent;pointer-events:none}
-.balloon-motion canvas{display:block;width:100%;height:100%;transform:scale(1.04);animation:balloonSway 6s ease-in-out infinite}
-.balloon-target:nth-child(2) canvas{animation-delay:1.8s}
-.balloon-target:nth-child(3) canvas{animation-delay:3.6s}
-.balloon-target.popped canvas{animation:balloonPop .19s ease-out both}
-@keyframes balloonSway{0%,28%,100%{transform:scale(1.04)}8%{transform:translateY(-1px) rotate(-1.6deg) scale(1.04)}18%{transform:translateY(1px) rotate(1.3deg) scale(1.04)}}
-@keyframes balloonPop{0%{opacity:1;transform:scale(1.04)}32%{opacity:1;transform:scale(1.14);filter:brightness(1.24)}100%{opacity:0;transform:scale(1.38)}}
+.balloon-paper,.balloon-art,.balloon-dodge,.balloon-drift{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.balloon-paper{transition:opacity .17s ease-out}
+.balloon-dodge{transform:translate(var(--dodge-x,0px),var(--dodge-y,0px));transition:transform .085s cubic-bezier(.06,.8,.2,1)}
+.balloon-drift{animation:balloonDrift 2.8s ease-in-out infinite}
+.balloon-target:nth-child(2) .balloon-drift{animation-duration:2.4s;animation-delay:-1.2s}
+.balloon-target:nth-child(3) .balloon-drift{animation-duration:3.1s;animation-delay:-2.3s}
+.balloon-target.aimed .balloon-drift,.balloon-target.popped .balloon-drift{animation-play-state:paused}
+.balloon-hitbox{position:absolute;left:20%;top:6%;width:60%;height:72%;pointer-events:none}
+.balloon-target.popped .balloon-paper{opacity:0}
+.balloon-target.popped .balloon-art{animation:balloonPop .19s ease-out both}
+@keyframes balloonDrift{
+  0%,100%{transform:translate(-11px,2px) rotate(-4deg)}
+  26%{transform:translate(1px,-10px) rotate(1deg)}
+  52%{transform:translate(12px,2px) rotate(5deg)}
+  76%{transform:translate(2px,9px) rotate(-2deg)}
+}
+@keyframes balloonPop{0%{opacity:1;transform:scale(1)}32%{opacity:1;transform:scale(1.12);filter:brightness(1.24)}100%{opacity:0;transform:scale(1.36)}}
 .sheen span.popped{visibility:hidden}
 .cell.covered .cake{visibility:hidden;animation:none}
 .dart-rack{height:32px;display:grid;place-items:center;color:#d6a23f}
-.dart-rack[hidden],.dart-flying[hidden]{display:none}
-.dart-rack svg,.dart-flying{display:block;width:72px;height:24px}
+.dart-rack[hidden]{display:none}
+.dart-rack svg,.dart-flying,.dart-stuck{display:block;width:72px;height:24px}
 .dart-rack svg{transform:rotate(-90deg);transition:opacity .12s}
 .dart-rack.throwing svg{opacity:0}
-.dart-flying{position:fixed;left:0;top:0;z-index:8;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(66,36,9,.34))}
+.dart-flying,.dart-stuck{pointer-events:none;filter:drop-shadow(0 2px 3px rgba(66,36,9,.34))}
+.dart-flying{position:fixed;left:0;top:0;z-index:8}
+.dart-wall{position:absolute;inset:0;z-index:3;pointer-events:none}
+.dart-stuck{position:absolute}
 .dart-hint{display:block;margin-top:5px;font-size:14px;font-weight:500}
 .dart-status{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media(prefers-reduced-motion:reduce){.balloon-motion canvas,.balloon-target.popped canvas{animation:none}.balloon-target.popped canvas{visibility:hidden}}
+@media(prefers-reduced-motion:reduce){
+  .balloon-drift{animation:none}.balloon-dodge,.balloon-paper{transition:none}
+  .balloon-target.popped .balloon-art{animation:none;visibility:hidden}
+}
 .sheen span{position:relative;border-radius:14px;overflow:hidden;mix-blend-mode:overlay}
 .sheen span::before{content:"";position:absolute;top:-30%;bottom:-30%;left:-80%;width:55%;transform:skewX(-20deg);
   background:linear-gradient(90deg,transparent,rgba(255,255,255,.15) 30%,rgba(255,255,255,.95) 50%,rgba(255,255,255,.15) 70%,transparent);animation:sweep 7.2s ease-in-out infinite}
@@ -357,18 +374,19 @@ body.won .dish{height:clamp(110px,25svh,290px)!important}
     <div class="band"><span>Adventslos</span><span class="badge3" aria-label="Türchen 22">22</span><span>Nr. 22 / 24</span></div>
     <div class="head">
       <span class="num">22</span>
-      <p class="sub" id="sub">Wirf den Pfeil! <span class="dart-hint">Tippe auf einen Ballon.</span></p>
+      <p class="sub" id="sub">Wirf den Pfeil! <span class="dart-hint">Tippe direkt auf einen Ballon.</span></p>
     </div>
 
     <div class="game" id="game">
       <div class="field" id="field">
         <div class="symbols" id="symbols"></div>
         <div class="balloon-motion" id="balloon-motion" aria-label="Ballons">
-          <button type="button" class="balloon-target" aria-label="Rosa Ballon treffen"><canvas aria-hidden="true"></canvas></button>
-          <button type="button" class="balloon-target" aria-label="Lila Ballon treffen"><canvas aria-hidden="true"></canvas></button>
-          <button type="button" class="balloon-target" aria-label="Goldenen Ballon treffen"><canvas aria-hidden="true"></canvas></button>
+          <button type="button" class="balloon-target" aria-label="Rosa Ballon treffen"><canvas class="balloon-paper" aria-hidden="true"></canvas><span class="balloon-dodge" aria-hidden="true"><span class="balloon-drift"><canvas class="balloon-art"></canvas><span class="balloon-hitbox"></span></span></span></button>
+          <button type="button" class="balloon-target" aria-label="Lila Ballon treffen"><canvas class="balloon-paper" aria-hidden="true"></canvas><span class="balloon-dodge" aria-hidden="true"><span class="balloon-drift"><canvas class="balloon-art"></canvas><span class="balloon-hitbox"></span></span></span></button>
+          <button type="button" class="balloon-target" aria-label="Goldenen Ballon treffen"><canvas class="balloon-paper" aria-hidden="true"></canvas><span class="balloon-dodge" aria-hidden="true"><span class="balloon-drift"><canvas class="balloon-art"></canvas><span class="balloon-hitbox"></span></span></span></button>
         </div>
         <div class="sheen" id="sheen" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="dart-wall" id="dart-wall" aria-hidden="true"></div>
       </div>
       <div class="dart-rack" id="dart-rack" aria-hidden="true"><svg viewBox="0 0 72 24"><path d="M12 12h53M69 12l-12-6v12z" fill="#f7dd92" stroke="#976218" stroke-width="2" stroke-linejoin="round"/><path d="M18 12 8 4H3l5 8-5 8h5z" fill="#c82450" stroke="#851436" stroke-width="1.4" stroke-linejoin="round"/><path d="M29 9v6m5-6v6" stroke="#c82450" stroke-width="1.5"/></svg></div>
       <p class="dart-status" id="dart-status" role="status"></p>
@@ -427,13 +445,13 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
 const field=$('field'),symbols=$('symbols'),msg=$('msg'),again=$('again'),lastEl=$('last'),game=$('game'),prize=$('prize'),top=$('top'),sub=$('sub');
 const balloonTiles=[...$('balloon-motion').children], sheen=$('sheen'), sheenTiles=[...sheen.children];
-const dartRack=$('dart-rack'), dart=$('dart-flying'), dartStatus=$('dart-status');
-const KEY='advent-22-v9', WIN_KEY='advent-22-v11';
+const dartRack=$('dart-rack'), dart=$('dart-flying'), dartStatus=$('dart-status'), dartWall=$('dart-wall');
+const KEY='advent-22-v9', WIN_KEY='advent-22-v12';
 
 const gift='<div class="sym"><div class="cake" role="img" aria-label="Geburtstagstorte">🎂</div></div>';
 window.TEARS=[[40.7,35.9],[53,36.3],[40.7,35.9],[53,36.3]];
 const DART_FLIGHT=reduce?0:260;
-let done=false,hits=0,throwPending=false,hitTimer=0,dartAnimation=null,wTimer=null;
+let done=false,hits=0,throws=0,throwPending=false,hitTimer=0,dodgeTimer=0,dartAnimation=null,wTimer=null;
 const wSet=(img,cls)=>{const w=$('pola'),i=$('wimg');if(!w||!i)return;clearTimeout(wTimer);i.src='ch-'+img+'.webp';w.classList.remove('in','happy','sad','weep','party','kissy');void w.offsetWidth;if(cls)w.classList.add(cls)};
 
 const paintBalloons=()=>{
@@ -441,15 +459,17 @@ const paintBalloons=()=>{
   balloonTiles.forEach((tile,k)=>{
     const bounds=tile.getBoundingClientRect(),w=bounds.width,h=bounds.height;
     if(!w||!h)return;
-    const image=tile.firstElementChild;
-    image.width=Math.round(w*d);image.height=Math.round(h*d);
-    const fx=image.getContext('2d'),x=0,y=0;
-    fx.setTransform(d,0,0,d,0,0);
+    const [paper,art]=tile.querySelectorAll('canvas');
+    for(const canvas of [paper,art]){
+      canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);
+      canvas.getContext('2d').setTransform(d,0,0,d,0,0);
+    }
+    const bgCtx=paper.getContext('2d'),fx=art.getContext('2d'),x=0,y=0;
     let seed=8+k;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
     const C=[['#ffd1e0','#ff6f9f','#c8285e'],['#efe0ff','#b48cff','#6b3fd6'],['#fff2cf','#f4c45a','#c58a17']][k];
-    const bg=fx.createLinearGradient(x,y,x,y+h);bg.addColorStop(0,'#fff6f9');bg.addColorStop(1,'#ffe6ef');
-    fx.fillStyle=bg;fx.beginPath();if(fx.roundRect){fx.roundRect(x,y,w,h,14)}else{fx.rect(x,y,w,h)}fx.fill();
-    for(let q=0;q<60;q++){fx.fillStyle=['#ff8fb3','#c9a8ff','#ffd56b','#8fd3ff'][q%4];fx.globalAlpha=.55;fx.fillRect(x+rnd()*w,y+rnd()*h,2.2,2.2)}fx.globalAlpha=1;
+    const bg=bgCtx.createLinearGradient(x,y,x,y+h);bg.addColorStop(0,'#fff6f9');bg.addColorStop(1,'#ffe6ef');
+    bgCtx.fillStyle=bg;bgCtx.beginPath();if(bgCtx.roundRect){bgCtx.roundRect(x,y,w,h,14)}else{bgCtx.rect(x,y,w,h)}bgCtx.fill();
+    for(let q=0;q<60;q++){bgCtx.fillStyle=['#ff8fb3','#c9a8ff','#ffd56b','#8fd3ff'][q%4];bgCtx.globalAlpha=.55;bgCtx.fillRect(x+rnd()*w,y+rnd()*h,2.2,2.2)}bgCtx.globalAlpha=1;
     const cx=x+w/2,cy=y+h*.42,rx=w*.30,ry=h*.36;
     fx.strokeStyle='rgba(120,90,110,.55)';fx.lineWidth=1.4;fx.beginPath();fx.moveTo(cx,cy+ry+4);fx.bezierCurveTo(cx-8,cy+ry+14,cx+8,cy+ry+22,cx-2,y+h-6);fx.stroke();
     fx.fillStyle=C[2];fx.beginPath();fx.moveTo(cx-5,cy+ry+6);fx.lineTo(cx+5,cy+ry+6);fx.lineTo(cx,cy+ry-2);fx.closePath();fx.fill();
@@ -461,18 +481,20 @@ const paintBalloons=()=>{
 let step=1;
 const showBack=()=>{const b=$('back');if(b)b.hidden=!(step>1||done)};
 const clearDart=()=>{
-  clearTimeout(hitTimer);
+  clearTimeout(hitTimer);clearTimeout(dodgeTimer);
   if(dartAnimation){dartAnimation.cancel();dartAnimation=null}
   dart.style.display='none';
   dartRack.classList.remove('throwing');
   throwPending=false;
 };
 const setBalloonRound=()=>{
-  step=1;done=false;hits=0;clearDart();
+  step=1;done=false;hits=0;throws=0;clearDart();
+  dartWall.replaceChildren();
   dartRack.hidden=false;dartStatus.textContent='';
   symbols.innerHTML=balloonTiles.map(()=>'<div class="cell covered" aria-hidden="true">'+gift+'</div>').join('');
   balloonTiles.forEach((tile,index)=>{
-    tile.classList.remove('popped');tile.removeAttribute('aria-disabled');tile.tabIndex=0;
+    tile.classList.remove('popped','aimed');tile.removeAttribute('aria-disabled');tile.tabIndex=0;
+    tile.style.removeProperty('--dodge-x');tile.style.removeProperty('--dodge-y');
     sheenTiles[index].classList.remove('popped');
   });
   paintBalloons();
@@ -489,28 +511,66 @@ const reveal=()=>{
   setTimeout(()=>{const pr=$('pola').getBoundingClientRect();if(pr.bottom>innerHeight)scrollBy({top:pr.bottom-innerHeight+16,behavior:'smooth'})},250);
   setPhase('win');winSfx();if(!reduce){burst();rain()}
 };
-const animateDartTo=tile=>{
+const dartAngleTo=aim=>{
+  const from=dartRack.getBoundingClientRect();
+  return Math.atan2(aim.y-(from.top+from.height/2),aim.x-(from.left+from.width/2));
+};
+const dartTipOffset=angle=>({x:31*Math.cos(angle),y:31*Math.sin(angle)});
+const animateDartTo=(aim,angle)=>{
   if(!DART_FLIGHT||!dart.animate)return;
-  const from=dartRack.getBoundingClientRect(),target=tile.getBoundingClientRect();
-  const x0=from.left+from.width/2,y0=from.top+from.height/2;
-  const x1=target.left+target.width/2,y1=target.top+target.height*.42;
-  const angle=Math.atan2(y1-y0,x1-x0);
+  const from=dartRack.getBoundingClientRect(), tip=dartTipOffset(angle);
   const place=(x,y)=>`translate(${x-36}px,${y-12}px) rotate(${angle}rad)`;
   dart.style.display='block';
-  dartAnimation=dart.animate([{transform:place(x0,y0)},{transform:place(x1-31*Math.cos(angle),y1-31*Math.sin(angle))}],
+  dartAnimation=dart.animate([{transform:place(from.left+from.width/2,from.top+from.height/2)},
+    {transform:place(aim.x-tip.x,aim.y-tip.y)}],
     {duration:DART_FLIGHT,fill:'both',easing:'cubic-bezier(.44,.06,.7,1)'});
   whoosh(true);
 };
-const throwAt=(tile,index,keyboard)=>{
+const stickDart=(aim,angle)=>{
+  const wall=dartWall.getBoundingClientRect(),tip=dartTipOffset(angle);
+  if(!wall.width||!wall.height)return;
+  const arrow=dart.cloneNode(true);
+  arrow.removeAttribute('id');arrow.removeAttribute('style');arrow.setAttribute('class','dart-stuck');
+  arrow.style.left=`${100*(aim.x-wall.left)/wall.width}%`;
+  arrow.style.top=`${100*(aim.y-wall.top)/wall.height}%`;
+  arrow.style.transform=`translate(${-36-tip.x}px,${-12-tip.y}px) rotate(${angle}rad)`;
+  dartWall.appendChild(arrow);
+};
+const dodgeBalloon=(tile,aim)=>{
+  const card=tile.getBoundingClientRect();
+  const side=aim.x<card.left+card.width/2?1:-1;
+  const height=aim.y<card.top+card.height*.42 ? .20 : -.16;
+  tile.style.setProperty('--dodge-x',`${side*card.width*.29}px`);
+  tile.style.setProperty('--dodge-y',`${height*card.height}px`);
+};
+const throwAt=(tile,index,event)=>{
   if(done||throwPending||tile.classList.contains('popped'))return;
-  throwPending=true;
+  const keyboard=event.detail===0;
+  const target=tile.querySelector('.balloon-hitbox').getBoundingClientRect();
+  const center={x:target.left+target.width/2,y:target.top+target.height/2};
+  const first=throws===0;
+  const aim=keyboard||first?center:{x:event.clientX,y:event.clientY};
+  const dx=(aim.x-center.x)/(target.width/2+5),dy=(aim.y-center.y)/(target.height/2+5);
+  const hit=!first&&(keyboard||dx*dx+dy*dy<=1);
+  const angle=dartAngleTo(aim);
+  throws++;throwPending=true;msg.textContent='';
   dartRack.classList.add('throwing');
-  const last=hits===balloonTiles.length-1;
-  // Start the silent lead in the tap handler to retain iPhone playback permission.
+  if(hit||first)tile.classList.add('aimed');
+  if(first){
+    if(DART_FLIGHT)dodgeTimer=setTimeout(()=>dodgeBalloon(tile,aim),DART_FLIGHT-95);
+    else dodgeBalloon(tile,aim);
+  }
+  const last=hit&&hits===balloonTiles.length-1;
+  // The final hit starts the silent lead in the tap handler for iPhone audio.
   if(last)startDennis();
-  animateDartTo(tile);
+  animateDartTo(aim,angle);
   const impact=()=>{
-    clearDart();
+    stickDart(aim,angle);clearDart();
+    if(!hit){
+      tile.classList.remove('aimed');
+      const miss=first?'Ausgewichen! Versuch’s nochmal.':'Knapp daneben. Versuch’s nochmal.';
+      msg.textContent=miss;dartStatus.textContent=miss;sfx('tap');return;
+    }
     hits++;
     tile.classList.add('popped');tile.setAttribute('aria-disabled','true');tile.tabIndex=-1;
     sheenTiles[index].classList.add('popped');
@@ -525,7 +585,7 @@ const throwAt=(tile,index,keyboard)=>{
   };
   if(DART_FLIGHT)hitTimer=setTimeout(impact,DART_FLIGHT);else impact();
 };
-balloonTiles.forEach((tile,index)=>tile.addEventListener('click',event=>throwAt(tile,index,event.detail===0)));
+balloonTiles.forEach((tile,index)=>tile.addEventListener('click',event=>throwAt(tile,index,event)));
 const focusPola=()=>{if(reduce)return;const p=$('pola'),d=$('dim');if(p.hidden)return;p.classList.remove('pop');d.classList.remove('on');void p.offsetWidth;p.classList.add('pop');d.classList.add('on');playSample('shim',.35);setTimeout(()=>{d.classList.remove('on')},1050)};
 const showPrizeBase=()=>{document.body.classList.add('won');if(typeof rain==='function')setTimeout(rain,0);$('pola').hidden=true;top.hidden=true;sub.hidden=true;game.hidden=true;prize.hidden=false;};
 let prizeTimers=[];
