@@ -308,11 +308,15 @@ body.won .dish{height:clamp(110px,25svh,290px)!important}
 .loop.big .track{animation-duration:70s}
 .teabtn{width:52px;height:52px;padding:0;font-size:28px;line-height:52px;border-radius:50%;background:#fff4d6;box-shadow:0 4px 14px rgba(0,0,0,.12);animation:teaw 2.6s ease-in-out infinite}
 @keyframes teaw{0%,100%{transform:rotate(0)}8%{transform:rotate(-12deg)}16%{transform:rotate(10deg)}24%{transform:rotate(0)}}
-.boyc{position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:75;pointer-events:none;opacity:0;transition:opacity .35s ease}
-.boyc.on{opacity:1}
-.boyc.big{height:min(62svh,640px)}
-.boyc.small{height:min(40svh,400px)}
 #boyv{position:fixed;width:2px;height:2px;opacity:.01;left:0;top:0;pointer-events:none}
+#pola{display:none!important}
+.tablewrap{position:relative;width:min(80vw,330px);aspect-ratio:432/622;margin:-40px auto 0;pointer-events:none}
+.tablewrap .tbl{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
+.tablewrap.play .tbl{visibility:hidden}
+.boyc{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
+body.won .tablewrap{display:none}
+body.won .tablewrap.float{display:block;position:fixed;left:50%;bottom:-10px;margin:0;transform:translateX(-50%);z-index:75;width:min(56vw,240px);animation:tUp .3s ease-out}
+@keyframes tUp{from{transform:translate(-50%,40%);opacity:0}to{transform:translate(-50%,0);opacity:1}}
 .colfull{position:fixed;inset:0;z-index:60;background:rgba(10,12,10,.94);display:flex;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top)) 14px}
 .colfull[hidden]{display:none}
 .colfull img{max-width:100%;max-height:100%;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
@@ -353,11 +357,11 @@ body.won .dish.show,body.won .dish.collage{height:clamp(300px,54svh,540px)!impor
       <p class="last" id="last" hidden>Letzte Chance</p>
       <p class="msg" id="msg"></p>
       <button type="button" class="btn" id="again" hidden>Noch 1x Versuch</button>
-      <button type="button" class="btn claim" id="claim" hidden>Zum Gewinn<span class="charlie" id="charlie" aria-hidden="true"><span class="cshadow"></span><span class="cbody"><img class="cstand" src="charlie-stand.webp" alt=""><img class="cjump" src="charlie-jump.webp" alt=""></span></span></button>
+      <button type="button" class="btn claim" id="claim" hidden>Zum Gewinn</button>
     </div>
 
     <div class="prize" id="prize" hidden>
-      <div class="dishwrap"><div class="dish collage loop" id="col" role="img" aria-label="Collage unserer Urlaubsmomente"><div class="track"><img src="strip.jpg" alt=""><img src="strip.jpg" alt=""></div></div></div>
+      <div class="dishwrap"><div class="dish collage loop" id="col" role="img" aria-label="Collage unserer Urlaubsmomente"><div class="track"><img src="strip2.jpg" alt=""><img src="strip2.jpg" alt=""></div></div></div>
       <h2 style="font-size:clamp(19px,5.5vw,25px);white-space:nowrap">Ich vermisse dich, mein Schatz</h2>
       <p class="sub4">Ich freue mich so sehr darauf, nächstes Jahr wieder mit dir in den Urlaub zu fliegen ❤️</p><button type="button" class="teabtn" id="teabtn" aria-label="Eistee">🥤</button>
       <div class="pick" style="display:none">
@@ -377,6 +381,7 @@ body.won .dish.show,body.won .dish.collage{height:clamp(300px,54svh,540px)!impor
       <span class="bars" aria-hidden="true"></span>
     </div>
   </section>
+  <div class="tablewrap" id="tablewrap"><img class="tbl" src="tisch0.webp" alt=""><canvas class="boyc" id="boyc"></canvas></div>
   <div class="watcher" id="pola" hidden aria-hidden="true"><img class="pt pt-d" src="dorsa-jubel.webp" alt=""><img class="pt pt-s" src="simon-jubel.webp" alt=""><span class="wbox"><img id="wimg" src="ch-watch.webp" alt=""><span class="tears"><span class="drop" style="left:41.5%;top:27%"></span><span class="drop" style="left:66%;top:18.5%;animation-delay:.5s"></span><span class="drop" style="left:42.5%;top:27%;animation-delay:.95s"></span><span class="drop" style="left:67%;top:18.5%;animation-delay:1.35s"></span></span></span></div>
   <button type="button" class="sound" id="sound" aria-pressed="false" aria-label="Ton einschalten"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M3.5 9.6c0-.6.4-1 1-1h2.7l4.2-3.5c.6-.5 1.6-.1 1.6.8v12.2c0 .9-1 1.3-1.6.8l-4.2-3.5H4.5c-.6 0-1-.4-1-1z"/><path class="wav" d="M16.2 9.2a4 4 0 0 1 0 5.6"/><path class="wav wav2" d="M18.7 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="cut" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
   <div class="dim" id="dim" aria-hidden="true"></div>
@@ -384,8 +389,8 @@ body.won .dish.show,body.won .dish.collage{height:clamp(300px,54svh,540px)!impor
 </main>
 <button type="button" class="back" id="back" aria-label="Zurück" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <canvas id="confetti" aria-hidden="true"></canvas>
-<canvas class="boyc" id="boyc" hidden></canvas><video id="boyv" src="boy-alpha.mp4" playsinline preload="auto"></video>
-<div class="colfull" id="colfull" hidden><div class="loop big"><div class="track"><img src="strip.jpg" alt=""><img src="strip.jpg" alt=""></div></div><button type="button" id="colx" aria-label="Schließen">×</button></div>
+<video id="boyv" src="boy-table.mp4" playsinline preload="auto"></video>
+<div class="colfull" id="colfull" hidden><div class="loop big"><div class="track"><img src="strip2.jpg" alt=""><img src="strip2.jpg" alt=""></div></div><button type="button" id="colx" aria-label="Schließen">×</button></div>
 <div class="kclip" aria-hidden="true">
 <div class="kisser" id="kisser" aria-hidden="true" hidden><img src="simon-kuss.webp" alt=""></div>
 <div class="kisser kd" id="kisserD" aria-hidden="true" hidden><img src="dorsa-kuss.webp" alt=""></div>
@@ -397,7 +402,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
 const field=$('field'),foil=$('foil'),symbols=$('symbols'),msg=$('msg'),again=$('again'),claim=$('claim'),lastEl=$('last'),game=$('game'),prize=$('prize'),top=$('top'),sub=$('sub');
 const fx=foil.getContext('2d');
-const KEY='advent-21-v4';
+const KEY='advent-21-v6';
 const SF='-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Inter,system-ui,sans-serif';
 
 const gift='<div class="sym"><div class="giftwrap"><img class="gift" src="geschenk-gold.png" alt="Geschenk"><span class="shine"></span></div></div>';
@@ -458,7 +463,7 @@ const reveal=()=>{
     const pr=$('pola').getBoundingClientRect();if(pr.bottom>innerHeight)scrollBy({top:pr.bottom-innerHeight+16,behavior:'smooth'});
     msg.textContent=round===1?'Leider verloren!':'Oh nein, schon wieder eine Niete!';again.hidden=false;setPhase('lose');gameOver();
     kissTimers.push(setTimeout(()=>charlieKiss('dorsa'),1800));}
-  else{lastEl.hidden=true;msg.textContent='Yay, du hast gewonnen!';claim.hidden=false;$('pola').hidden=true;window.boyShow&&window.boyShow('big');setTimeout(()=>{const pr=$('pola').getBoundingClientRect();if(pr.bottom>innerHeight)scrollBy({top:pr.bottom-innerHeight+16,behavior:'smooth'})},250);setPhase('win');winSfx();setTimeout(winTune,350);
+  else{lastEl.hidden=true;msg.textContent='Yay, du hast gewonnen!';claim.hidden=false;$('pola').hidden=true;window.boyShow&&window.boyShow('big');setTimeout(()=>{const pr=$('tablewrap').getBoundingClientRect();if(pr.bottom>innerHeight)scrollBy({top:pr.bottom-innerHeight+16,behavior:'smooth'})},250);setPhase('win');winSfx();setTimeout(winTune,350);
     try{localStorage.setItem(KEY,'won')}catch(e){}
     if(!reduce){burst();rain()}}
 };
@@ -528,7 +533,7 @@ let ac=null,master=null,soundOn=false,phase='scratch',music=null;
 const SAMPLES={};
 const loadSamples=()=>{['kiss','scratch','whimper','growl','hop','pick','drum','sparkle','shim','dhappy','dsad'].forEach(n=>{fetch('sfx-'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>new Promise((res,rej)=>ac.decodeAudioData(b,res,rej))).then(buf=>{SAMPLES[n]=buf}).catch(()=>{})})};
 window.__duck=on=>{try{if(music&&ac)music.bus.gain.setTargetAtTime(on?.02:STYLES.win.lvl,ac.currentTime,.3)}catch(e){}};
-const playSample=(n,vol=1,rate=1)=>{if(!ac||!soundOn||!SAMPLES[n])return false;const b=ac.createBufferSource();b.buffer=SAMPLES[n];b.playbackRate.value=rate;const g=ac.createGain();g.gain.value=vol;b.connect(g);g.connect(master);b.start();return {src:b,gain:g}};
+const playSample=(n,vol=1,rate=1)=>{if(n==='hop'||n==='growl'||n==='whimper')return false;if(!ac||!soundOn||!SAMPLES[n])return false;const b=ac.createBufferSource();b.buffer=SAMPLES[n];b.playbackRate.value=rate;const g=ac.createGain();g.gain.value=vol;b.connect(g);g.connect(master);b.start();return {src:b,gain:g}};
 let whimperNode=null;
 const stopWhimper=()=>{if(whimperNode&&ac){try{whimperNode.gain.gain.setTargetAtTime(0,ac.currentTime,.05);whimperNode.src.stop(ac.currentTime+.3)}catch(e){}}whimperNode=null};
 const ensureAudio=()=>{if(ac)return;try{ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.55;master.connect(ac.destination);loadSamples()}catch(e){ac=null}};
@@ -760,12 +765,12 @@ const draw=()=>{const w=v.videoWidth,h=v.videoHeight/2;if(!w){raf=requestAnimati
  for(let i=3;i<cd.length;i+=4)cd[i]=md[i-3];ctx.putImageData(c,0,0);
  if(!v.paused&&!v.ended)raf=requestAnimationFrame(draw)};
 window.boyPrime=()=>{if(primed)return;primed=true;try{v.muted=false;const p=v.play();if(p&&p.then)p.then(()=>{v.pause();v.currentTime=0}).catch(()=>{primed=false})}catch(e){}};
-window.boyShow=size=>{clearTimeout(hideT);cancelAnimationFrame(raf);cv.className='boyc '+size;cv.hidden=false;void cv.offsetWidth;cv.classList.add('on');
+const tw=document.getElementById('tablewrap');
+window.boyShow=size=>{clearTimeout(hideT);cancelAnimationFrame(raf);if(size==='small')tw.classList.add('float');tw.classList.add('play');
  v.currentTime=0;v.muted=false;window.__duck&&window.__duck(true);
  const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;v.play().catch(()=>{})});raf=requestAnimationFrame(draw)};
-v.addEventListener('ended',()=>{draw();window.__duck&&window.__duck(false);hideT=setTimeout(()=>{cv.classList.remove('on');setTimeout(()=>{cv.hidden=true},400)},1300)});
+v.addEventListener('ended',()=>{draw();window.__duck&&window.__duck(false);if(tw.classList.contains('float'))hideT=setTimeout(()=>{tw.classList.remove('float','play');ctx.clearRect(0,0,cv.width,cv.height)},1500)});
 const tb=document.getElementById('teabtn');if(tb)tb.addEventListener('click',()=>window.boyShow('small'));
-const cl=document.getElementById('claim');if(cl)cl.addEventListener('click',()=>{if(cv.classList.contains('big')){clearTimeout(hideT);cv.classList.remove('on');setTimeout(()=>{cv.hidden=true},400)}});
 }}
 </script>
 </body>
