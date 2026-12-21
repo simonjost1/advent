@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<script>const door22URL=new URL(location.href);if(door22URL.searchParams.get('v')!=='14'){door22URL.searchParams.set('v','14');history.replaceState(history.state,'',door22URL)}</script>
+<script>const door22URL=new URL(location.href);if(door22URL.searchParams.get('v')!=='15'){door22URL.searchParams.set('v','15');history.replaceState(history.state,'',door22URL)}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Türchen 22</title>
 <link rel="preload" as="image" href="dart-hand.webp">
@@ -334,10 +334,13 @@ body.won .dish{height:clamp(110px,25svh,290px)!important}
 .cake{font-size:clamp(44px,13vw,60px);line-height:1;animation:cakeIn .5s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes cakeIn{from{transform:scale(.4)}to{transform:scale(1)}}
 #send2{margin-top:10px}
-.hb{position:fixed;inset:0;z-index:60;display:grid;place-items:center;pointer-events:none}
+.hb{position:fixed;top:0;left:50%;z-index:83;display:grid;justify-items:center;gap:2px;max-width:calc(100vw - 24px);width:max-content;pointer-events:none;transform:translateX(-50%);text-align:center}
 .hb[hidden]{display:none}
-.hb span{font-weight:900;font-size:clamp(34px,11vw,56px);line-height:1.05;text-align:center;color:#fff;text-shadow:0 4px 24px rgba(255,80,140,.8),0 2px 0 #c8285e;animation:hbIn 2.8s ease forwards}
-@keyframes hbIn{0%{transform:scale(.3) rotate(-8deg);opacity:0}15%{transform:scale(1.08) rotate(2deg);opacity:1}25%{transform:scale(1) rotate(0)}80%{opacity:1}100%{opacity:0;transform:scale(1.05)}}
+.hb span{visibility:hidden;font-weight:900;font-size:clamp(24px,8vw,43px);line-height:1.04;white-space:nowrap;color:#fff;text-shadow:0 3px 16px #7e193b,0 2px 0 #b32650}
+.hb span:last-child{color:#ffdde8}
+.hb span.cued{visibility:visible;animation:hbWord .2s cubic-bezier(.24,.8,.32,1) both}
+@keyframes hbWord{from{opacity:0;transform:translateY(6px) scale(.96)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.hb span.cued{animation:none}}
 .gate{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(3,18,13,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:opacity .4s ease}
 .gate.out{opacity:0;pointer-events:none}
 .gate button{width:124px;height:124px;border-radius:50%;border:0;background:#fff;color:#c21d48;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(255,255,255,.5);animation:gpulse 1.6s ease-out infinite;cursor:pointer}
@@ -380,7 +383,7 @@ body.won .dish{height:clamp(110px,25svh,290px)!important}
     <div class="band"><span>Adventslos</span><span class="badge3" aria-label="Türchen 22">22</span><span>Nr. 22 / 24</span></div>
     <div class="head">
       <span class="num">22</span>
-      <p class="sub" id="sub">Wirf den Pfeil! <span class="dart-hint">Zieh zum Zielen. Wisch zum Werfen schnell nach oben und lass los.</span></p>
+      <p class="sub" id="sub">Wirf den Pfeil! <span class="dart-hint">Zieh zum Zielen. Zum Werfen kurz nach oben streichen und loslassen.</span></p>
     </div>
 
     <div class="game" id="game">
@@ -435,7 +438,7 @@ body.won .dish{height:clamp(110px,25svh,290px)!important}
 <button type="button" class="back" id="back" aria-label="Zurück" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <div class="gate" id="gate"><button type="button" id="gatebtn" aria-label="Ton einschalten und starten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3l5-4v13l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M18.6 6.4a7.6 7.6 0 0 1 0 11.2"/></svg></button><p>Ton an 🔊</p><small>Tippen zum Starten</small></div>
 <img src="ch-kiss.webp" alt="" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">
-<div class="hb" id="hb" hidden><span>Happy Birthday,<br>Dorsa! 🎂</span></div>
+<div class="hb" id="hb" hidden aria-hidden="true"><span>Happy Birthday,</span><span>Dorsa!</span></div>
 <video class="dennis-source" id="dennis-video" src="dennis-v8.mp4" preload="auto" playsinline webkit-playsinline aria-hidden="true"></video>
 <div class="dennis-focus" id="dennis-focus" aria-hidden="true"></div>
 <canvas class="dennis-cutout" id="dennis-cutout" width="352" height="480" role="img" aria-label="Dennis gratuliert Dorsa zum Geburtstag" hidden></canvas>
@@ -456,7 +459,7 @@ const field=$('field'),symbols=$('symbols'),msg=$('msg'),again=$('again'),lastEl
 const balloonTiles=[...$('balloon-motion').children], sheen=$('sheen'), sheenTiles=[...sheen.children];
 const dartRack=$('dart-rack'), dart=$('dart-flying'), dartStatus=$('dart-status'), dartWall=$('dart-wall');
 const dartZone=$('dart-zone'), heldDart=$('held-dart');
-const KEY='advent-22-v9', WIN_KEY='advent-22-v14';
+const KEY='advent-22-v9', WIN_KEY='advent-22-v15';
 
 const gift='<div class="sym"><div class="cake" role="img" aria-label="Geburtstagstorte">🎂</div></div>';
 window.TEARS=[[40.7,35.9],[53,36.3],[40.7,35.9],[53,36.3]];
@@ -516,7 +519,7 @@ const reveal=()=>{
   done=true;showBack();sheen.hidden=true;dartRack.hidden=true;
   top.hidden=true;sub.hidden=true;lastEl.hidden=true;
   msg.textContent='Yay, du hast gewonnen!';
-  wSet('happy','happy');window.hbShow&&window.hbShow();
+  wSet('happy','happy');
   kissTimers.push(setTimeout(()=>{wSet('kiss','kissy');playSample('kiss',.5);window.heartsFrom&&window.heartsFrom($('wimg'))},1300-DART_FLIGHT));
   setTimeout(()=>{const pr=$('pola').getBoundingClientRect();if(pr.bottom>innerHeight)scrollBy({top:pr.bottom-innerHeight+16,behavior:'smooth'})},250);
   setPhase('win');winSfx();if(!reduce){burst();rain()}
@@ -612,7 +615,10 @@ const aimHand=(point,tilt=0)=>{
 };
 const recordGrip=event=>{
   const point={x:event.clientX,y:event.clientY,time:event.timeStamp};
-  grip.points=grip.points.filter(sample=>point.time-sample.time<=135);
+  // Retain the last stationary sample if a held dart is flicked in one move.
+  const latest=grip.points.at(-1);
+  grip.points=grip.points.filter(sample=>point.time-sample.time<=175);
+  if(!grip.points.length&&latest)grip.points.push({...latest,time:point.time-115});
   grip.points.push(point);
   return point;
 };
@@ -631,16 +637,19 @@ dartZone.addEventListener('pointermove',event=>{
 });
 dartZone.addEventListener('pointerup',event=>{
   if(!grip||grip.pointerId!==event.pointerId)return;
-  const end=recordGrip(event),start=grip.points[0];
-  const upward=start.y-end.y,elapsed=Math.max(12,end.time-start.time),speed=upward/elapsed;
+  const end=recordGrip(event);
+  const qualifying=grip.points.filter(point=>point.y-end.y>=8&&end.time-point.time<=175);
+  const start=qualifying[0];
   stopAiming();
-  if(upward<24||speed<.30)return;
+  if(!start)return;
+  const upward=start.y-end.y,elapsed=Math.max(24,end.time-start.time),speed=upward/elapsed;
+  if(speed<.055)return;
   const wall=field.getBoundingClientRect();
   const limit=(value,low,high)=>Math.max(low,Math.min(high,value));
   const aimY=wall.top+wall.height*(.46-limit((speed-.52)*.15,-.13,.13));
   const from={x:end.x,y:Math.max(end.y,aimY+29)};
-  const slope=limit((end.x-start.x)/upward,-1.4,1.4);
-  const aim={x:limit(end.x+slope*Math.max(36,end.y-aimY),wall.left+4,wall.right-4),y:aimY};
+  const heading=limit((end.x-start.x)/Math.max(upward,18),-1.4,1.4);
+  const aim={x:limit(end.x+heading*Math.max(24,end.y-aimY),wall.left+4,wall.right-4),y:aimY};
   launchDart(from,aim);
 });
 for(const name of ['pointercancel','lostpointercapture']){
@@ -721,7 +730,6 @@ window.popAt=el=>{try{const r=el.getBoundingClientRect();if(typeof burstAt==='fu
  if(ac&&soundOn){const t=ac.currentTime+.005,len=Math.floor(ac.sampleRate*.12),b=ac.createBuffer(1,len,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,6);
  const n=ac.createBufferSource();n.buffer=b;const f=ac.createBiquadFilter();f.type='highpass';f.frequency.value=900;const g=ac.createGain();g.gain.value=.9;n.connect(f);f.connect(g);g.connect(master);n.start(t);
  const o=ac.createOscillator(),og=ac.createGain();o.frequency.setValueAtTime(180,t);o.frequency.exponentialRampToValueAtTime(50,t+.12);og.gain.setValueAtTime(.5,t);og.gain.exponentialRampToValueAtTime(.001,t+.14);o.connect(og);og.connect(master);o.start(t);o.stop(t+.16)}}catch(e){}};
-window.hbShow=()=>{const h=document.getElementById('hb');if(!h)return;h.hidden=false;const sp=h.querySelector('span');sp.style.animation='none';void sp.offsetWidth;sp.style.animation='';setTimeout(()=>{h.hidden=true},2900);if(typeof burstAt==='function'){burstAt(innerWidth*.25,innerHeight*.35);setTimeout(()=>burstAt(innerWidth*.75,innerHeight*.4),300)}};
 const playSample=(n,vol=1,rate=1)=>{if(n==='hop'||n==='growl'||n==='whimper')return false;if(!ac||!soundOn||!SAMPLES[n])return false;const b=ac.createBufferSource();b.buffer=SAMPLES[n];b.playbackRate.value=rate;const g=ac.createGain();g.gain.value=vol;b.connect(g);g.connect(master);b.start();return {src:b,gain:g}};
 let whimperNode=null;
 const stopWhimper=()=>{if(whimperNode&&ac){try{whimperNode.gain.gain.setTargetAtTime(0,ac.currentTime,.05);whimperNode.src.stop(ac.currentTime+.3)}catch(e){}}whimperNode=null};
@@ -740,8 +748,45 @@ const STYLES={
 };
 let BGB=null;const BGML=.55;const loadBG=()=>{if(BGB||!ac)return Promise.resolve(BGB);return fetch('bgm.wav').then(r=>r.arrayBuffer()).then(a=>new Promise((res,rej)=>ac.decodeAudioData(a,res,rej))).then(b=>BGB=b)};
 let SONGB=null,song=null,songOn=false;const loadSong=()=>{if(SONGB||!ac)return Promise.resolve(SONGB);return fetch('song.m4a').then(r=>r.arrayBuffer()).then(x=>new Promise((res,rej)=>ac.decodeAudioData(x,res,rej))).then(b=>SONGB=b)};
-window.songPrefetch=()=>{loadSong().catch(()=>{})};
-const songPlay=()=>{if(!ac||!soundOn||song)return;loadSong().then(b=>{if(!b||song||!soundOn)return;const g=ac.createGain();g.gain.value=0;g.connect(master);const sr=ac.createBufferSource();sr.buffer=b;sr.loop=true;sr.connect(g);sr.start();g.gain.setTargetAtTime(.85,ac.currentTime+.2,.45);song={sr,g}}).catch(()=>{})};
+let cheerBuffer=null,cheer=null,cheerGeneration=0;
+const loadDennisCheer=()=>{
+  if(!ac)return Promise.resolve(null);
+  if(!cheerBuffer)cheerBuffer=fetch('dennis-jubel-v15.m4a').then(r=>{
+    if(!r.ok)throw Error('Cheer unavailable');
+    return r.arrayBuffer();
+  }).then(bytes=>new Promise((resolve,reject)=>ac.decodeAudioData(bytes,resolve,reject)))
+    .catch(()=>{cheerBuffer=null;return null});
+  return cheerBuffer;
+};
+const stopDennisCheer=()=>{
+  cheerGeneration++;
+  if(!cheer)return;
+  cheer.source.stop();
+  cheer=null;
+};
+const fadeDennisCheer=()=>{
+  if(!cheer)return;
+  cheer.gain.gain.setTargetAtTime(0,ac.currentTime+.25,1.12);
+};
+const playDennisCheer=()=>{
+  if(!ac||!soundOn)return;
+  stopDennisCheer();
+  const generation=cheerGeneration,start=ac.currentTime;
+  loadDennisCheer().then(buffer=>{
+    if(!buffer||!soundOn||generation!==cheerGeneration)return;
+    const offset=ac.currentTime-start;
+    if(offset>=buffer.duration)return;
+    const source=ac.createBufferSource(),gain=ac.createGain();
+    gain.gain.value=.9;
+    source.buffer=buffer;source.connect(gain);gain.connect(master);
+    cheer={source,gain};
+    source.onended=()=>{if(cheer?.source===source)cheer=null};
+    source.start(0,offset);
+    if(songOn)fadeDennisCheer();
+  });
+};
+window.songPrefetch=()=>{loadSong().catch(()=>{});loadDennisCheer()};
+const songPlay=()=>{if(!ac||!soundOn||song)return;loadSong().then(b=>{if(!b||song||!soundOn||!songOn)return;const g=ac.createGain();g.gain.value=0;g.connect(master);const sr=ac.createBufferSource();sr.buffer=b;sr.loop=true;sr.connect(g);sr.start();g.gain.setTargetAtTime(.85,ac.currentTime+.2,.45);song={sr,g};fadeDennisCheer()}).catch(()=>{})};
 const songStop=()=>{if(!song)return;const x=song;song=null;try{x.g.gain.setTargetAtTime(0,ac.currentTime,.1);setTimeout(()=>{try{x.sr.stop()}catch(e){}},500)}catch(e){}};
 window.songStart=()=>{songOn=true;stopMusic(.9);songPlay()};
 const startMusic=(style=phase)=>{if(!ac||!soundOn||music)return;if(songOn){songPlay();return}const bus=ac.createGain();bus.gain.value=0;bus.connect(master);const m={bus,timer:null,src:null};music=m;
@@ -803,7 +848,7 @@ const setPhase=p=>{phase=p;clearTimeout(musicDelay);if(!music)startMusic(p)};
 const sbtn=$('sound');
 sbtn.addEventListener('click',e=>{e.stopPropagation();ensureAudio();if(ac&&ac.state==='suspended')ac.resume();
   soundOn=!soundOn;sbtn.classList.toggle('on',soundOn);sbtn.setAttribute('aria-pressed',String(soundOn));sbtn.setAttribute('aria-label',soundOn?'Ton ausschalten':'Ton einschalten');
-  if(soundOn){master.gain.setTargetAtTime(.55,ac.currentTime,.05);startMusic(phase);window.songPrefetch&&window.songPrefetch()}else{stopMusic(.1);songStop()}});
+  if(soundOn){master.gain.setTargetAtTime(.55,ac.currentTime,.05);startMusic(phase);window.songPrefetch&&window.songPrefetch()}else{stopMusic(.1);songStop();stopDennisCheer()}});
 
 
 /* Simon slides in from the right and kisses Dorsa's cheek */
@@ -883,7 +928,7 @@ let won=false;try{won=localStorage.getItem(WIN_KEY)==='won'}catch(e){}
 const showPrize=()=>{showPrizeBase();step=3;showBack()};
 /* Restart the balloon round from the win or prize screen. */
 const restartBalloons=()=>{
-  clearKiss();resetDennis();prizeTimers.forEach(clearTimeout);prizeTimers=[];won=false;songOn=false;songStop();
+  clearKiss();resetDennis();stopDennisCheer();prizeTimers.forEach(clearTimeout);prizeTimers=[];won=false;songOn=false;songStop();
   const rv=$('reveal');rv.hidden=true;rv.classList.remove('boom','out');
   raining=false;ps=[];
   try{localStorage.removeItem(WIN_KEY);localStorage.removeItem(KEY+'-date')}catch(e){}
@@ -895,15 +940,16 @@ const restartBalloons=()=>{
 };
 $('back').addEventListener('click',()=>{sfx('tap');restartBalloons()});
 const dennisVideo=$('dennis-video'), dennisCanvas=$('dennis-cutout'), dennisActions=$('dennis-actions');
-const dennisFocus=$('dennis-focus');
+const dennisFocus=$('dennis-focus'),dennisTitle=$('hb');
+const [birthdayWords,dorsaWord]=dennisTitle.children;
 const dennisCtx=dennisCanvas.getContext('2d');
 const dennisBuffer=document.createElement('canvas');
 dennisBuffer.width=dennisCanvas.width*2;
 dennisBuffer.height=dennisCanvas.height;
 const dennisFrames=dennisBuffer.getContext('2d',{willReadFrequently:true});
 const dennisLead=44/24;
-// The final syllable falls at about 2.9 s in the original clip.
-const dennisGiftCue=dennisLead+2.94;
+// Timings are measured from the spoken phrases in the original clip.
+const dennisBirthdayCue=dennisLead+.53,dennisDorsaCue=dennisLead+2.15,dennisGiftCue=dennisLead+2.94;
 let dennisState='idle', dennisRun=0, dennisTimer=0, dennisKissEnds=0, dennisDucked=false;
 
 function duckDennisMusic(duck) {
@@ -912,13 +958,26 @@ function duckDennisMusic(duck) {
 }
 function positionDennis() {
   if(dennisCanvas.hidden)return;
-  const bounds=field.getBoundingClientRect();
-  dennisCanvas.style.left=bounds.left+bounds.width/2+'px';
-  dennisCanvas.style.top=Math.max(8,bounds.bottom+42-dennisCanvas.offsetHeight)+'px';
+  const bounds=field.getBoundingClientRect(),center=bounds.left+bounds.width/2;
+  const top=Math.max(92,bounds.bottom+42-dennisCanvas.offsetHeight);
+  dennisCanvas.style.left=center+'px';dennisCanvas.style.top=top+'px';
+  dennisTitle.style.left=center+'px';
+  dennisTitle.style.top=Math.max(8,top-dennisTitle.offsetHeight-4)+'px';
 }
 addEventListener('resize',positionDennis);
 addEventListener('scroll',positionDennis,{passive:true});
 
+function clearDennisTitle() {
+  dennisTitle.hidden=true;
+  birthdayWords.classList.remove('cued');dorsaWord.classList.remove('cued');
+}
+function showDennisWords(time) {
+  if(time<dennisBirthdayCue||dennisCanvas.hidden)return;
+  if(dennisTitle.hidden){
+    dennisTitle.hidden=false;birthdayWords.classList.add('cued');positionDennis();
+  }
+  if(time>=dennisDorsaCue)dorsaWord.classList.add('cued');
+}
 function resetDennis(keepFrame=false) {
   dennisRun++;
   dennisState='idle';
@@ -929,17 +988,18 @@ function resetDennis(keepFrame=false) {
     dennisCanvas.hidden=true;
     dennisCanvas.classList.remove('out');
   }
-  dennisFocus.classList.remove('on');
+  dennisFocus.classList.remove('on');clearDennisTitle();
   dennisActions.hidden=true;
   duckDennisMusic(false);
 }
-function finishDennis(keepFrame=false) {
+function finishDennis(keepFrame=false,withCheer=false) {
   resetDennis(keepFrame);
+  if(withCheer)playDennisCheer();
   playPrizeReveal();
 }
 function checkDennisCue() {
   if(dennisVideo.currentTime<dennisGiftCue)return false;
-  finishDennis(!dennisCanvas.hidden&&!reduce);
+  finishDennis(!dennisCanvas.hidden&&!reduce,true);
   return true;
 }
 function offerDennisRetry(run) {
@@ -948,7 +1008,7 @@ function offerDennisRetry(run) {
   dennisState='retry';
   clearTimeout(dennisTimer);
   dennisVideo.pause();
-  dennisCanvas.hidden=true;
+  dennisCanvas.hidden=true;clearDennisTitle();
   dennisFocus.classList.remove('on');
   duckDennisMusic(false);
   setTimeout(()=>{
@@ -978,17 +1038,18 @@ function playDennis(retry=false) {
   if(retry&&dennisVideo.readyState)dennisVideo.currentTime=dennisLead;
   dennisVideo.muted=false;
   watchDennis(run);
-  const render=()=>{
+  const render=(_now,frame)=>{
     if(run!==dennisRun||dennisState!=='playing'||checkDennisCue())return;
     if(dennisVideo.readyState>=2&&performance.now()>=dennisKissEnds&&dennisVideo.currentTime>=dennisLead-.04){
       duckDennisMusic(true);
       try{paintDennis()}catch(e){offerDennisRetry(run);return}
       if(dennisCanvas.hidden){dennisCanvas.hidden=false;positionDennis();dennisFocus.classList.add('on')}
+      showDennisWords(frame?.mediaTime??dennisVideo.currentTime);
     }
     if(dennisVideo.requestVideoFrameCallback)dennisVideo.requestVideoFrameCallback(render);
     else requestAnimationFrame(render);
   };
-  // Call play synchronously from scratch release or the explicit retry button.
+  // Call play synchronously from dart release or the explicit retry button.
   try {
     const playback=dennisVideo.play();
     if(playback)playback.catch(()=>offerDennisRetry(run));
@@ -1008,7 +1069,7 @@ dennisVideo.addEventListener('timeupdate',()=>{
     if(dennisVideo.currentTime>=dennisLead-.23&&!dennisDucked)duckDennisMusic(true);
   }
 });
-dennisVideo.addEventListener('ended',()=>{if(dennisState==='playing')finishDennis(!dennisCanvas.hidden&&!reduce)});
+dennisVideo.addEventListener('ended',()=>{if(dennisState==='playing')finishDennis(!dennisCanvas.hidden&&!reduce,true)});
 dennisVideo.addEventListener('error',()=>{if(dennisState==='playing')offerDennisRetry(dennisRun)});
 $('dennis-play').addEventListener('click',()=>{
   if(dennisState!=='retry')return;
