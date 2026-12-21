@@ -291,6 +291,13 @@ body.won .dish{height:clamp(110px,25svh,290px)!important}
 .watcher.party{z-index:8}
 .watcher .fshadow{display:none}
 .watcher.party .fshadow{display:block;position:absolute;left:50%;bottom:-2px;width:34%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),rgba(0,0,0,0));transform:translateX(-50%);opacity:.55;z-index:1;pointer-events:none}
+.collage{cursor:zoom-in;object-fit:cover;object-position:50% 0%;animation:pan 26s ease-in-out infinite alternate}
+@keyframes pan{0%{object-position:50% 0%}100%{object-position:50% 100%}}
+.zoomhint{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.45);color:#fff;font-size:11px;font-weight:600;padding:5px 9px;border-radius:99px;pointer-events:none}
+.colfull{position:fixed;inset:0;z-index:60;background:rgba(10,12,10,.94);display:flex;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top)) 14px}
+.colfull[hidden]{display:none}
+.colfull img{max-width:100%;max-height:100%;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.colfull button{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:22px;line-height:40px}
 .show{position:relative;overflow:hidden;background:#1d1a17;cursor:pointer}
 .show .sl{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .9s ease}
 .show .sl.on{opacity:1}
@@ -300,7 +307,7 @@ body.won .dish{height:clamp(110px,25svh,290px)!important}
 .show .dots{position:absolute;right:12px;bottom:15px;display:flex;gap:4px}
 .show .dots i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.45)}
 .show .dots i.on{background:#fff}
-body.won .dish.show{height:clamp(230px,46svh,460px)!important}
+body.won .dish.show,body.won .dish.collage{height:clamp(300px,54svh,540px)!important}
 </style>
 </head>
 <body>
@@ -331,11 +338,11 @@ body.won .dish.show{height:clamp(230px,46svh,460px)!important}
     </div>
 
     <div class="prize" id="prize" hidden>
-      <div class="dishwrap"><div class="dish show" id="show" role="img" aria-label="Unsere Momente 2026"><figure class="sl on"><img src="m01.webp" alt="" ><figcaption>Kitzbühel</figcaption></figure><figure class="sl"><img src="m02.webp" alt="" ><figcaption>Kopenhagen</figcaption></figure><figure class="sl"><img src="m03.webp" alt="" loading="lazy" ><figcaption>Ubud, Bali</figcaption></figure><figure class="sl"><img src="m04.webp" alt="" loading="lazy" ><figcaption>Tubing, Bali</figcaption></figure><figure class="sl"><img src="m05.webp" alt="" loading="lazy" ><figcaption>Bali</figcaption></figure><figure class="sl"><img src="m06.webp" alt="" loading="lazy" ><figcaption>Bali</figcaption></figure><figure class="sl"><img src="m07.webp" alt="" loading="lazy" ><figcaption>Gili</figcaption></figure><figure class="sl"><img src="m08.webp" alt="" loading="lazy" ><figcaption>Bali</figcaption></figure><figure class="sl"><img src="m09.webp" alt="" loading="lazy" ><figcaption>Padar, Komodo</figcaption></figure><figure class="sl"><img src="m10.webp" alt="" loading="lazy" ><figcaption>Kanawa, Komodo</figcaption></figure><figure class="sl"><img src="m11.webp" alt="" loading="lazy" ><figcaption>Komodo</figcaption></figure><figure class="sl"><img src="m12.webp" alt="" loading="lazy" ><figcaption>Albanien</figcaption></figure><figure class="sl"><img src="m13.webp" alt="" loading="lazy" ><figcaption>Albanien</figcaption></figure><figure class="sl"><img src="m14.webp" alt="" loading="lazy" ><figcaption>Albanien</figcaption></figure><figure class="sl"><img src="m15.webp" alt="" loading="lazy" ><figcaption>Albanien</figcaption></figure><figure class="sl"><img src="m16.webp" alt="" loading="lazy" ><figcaption>Albanien</figcaption></figure><figure class="sl"><img src="m17.webp" alt="" loading="lazy" ><figcaption>Köln</figcaption></figure><div class="dots" id="dots"></div></div></div>
-      <h2 style="font-size:clamp(22px,6.6vw,28px);white-space:nowrap">Unsere Momente</h2>
-      <p class="sub4">Danke für dieses wunderschöne Jahr mit dir ❤️</p>
+      <div class="dishwrap"><img class="dish collage" id="col" src="collage.webp" alt="Collage unserer Urlaubsmomente"><span class="zoomhint">Antippen für ganze Collage</span></div>
+      <h2 style="font-size:clamp(22px,6.6vw,28px);white-space:nowrap">Urlaubsmomente ✈️</h2>
+      <p class="sub4">Ich freu mich so sehr darauf, nächstes Jahr wieder mit dir in den Urlaub zu fliegen ❤️</p>
       <div class="pick" style="display:none">
-        <p class="q">Unsere Momente</p>
+        <p class="q">Urlaubsmomente</p>
         <p class="ask" id="ask">Datum auswählen</p>
         <div class="cal" id="cal"><div class="hint" id="hint" role="alert">Such dir zuerst einen Tag aus 😊</div>
           <div class="calhead"><button type="button" id="prevm" aria-label="Vorheriger Monat">‹</button><strong id="mlabel"></strong><button type="button" id="nextm" aria-label="Nächster Monat">›</button></div>
@@ -347,7 +354,7 @@ body.won .dish.show{height:clamp(230px,46svh,460px)!important}
     </div>
 
     <div class="stub">
-      <p>Für immer bei Simon<br>Kitzbühel bis Köln, 2026</p>
+      <p>Nächster Abflug mit Simon<br>2027 ✈️</p>
       <span class="bars" aria-hidden="true"></span>
     </div>
   </section>
@@ -358,6 +365,7 @@ body.won .dish.show{height:clamp(230px,46svh,460px)!important}
 </main>
 <button type="button" class="back" id="back" aria-label="Zurück" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <canvas id="confetti" aria-hidden="true"></canvas>
+<div class="colfull" id="colfull" hidden><img src="collage.jpg" alt="Collage unserer Urlaubsmomente"><button type="button" id="colx" aria-label="Schließen">×</button></div>
 <div class="kclip" aria-hidden="true">
 <div class="kisser" id="kisser" aria-hidden="true" hidden><img src="simon-kuss.webp" alt=""></div>
 <div class="kisser kd" id="kisserD" aria-hidden="true" hidden><img src="dorsa-kuss.webp" alt=""></div>
@@ -369,7 +377,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
 const field=$('field'),foil=$('foil'),symbols=$('symbols'),msg=$('msg'),again=$('again'),claim=$('claim'),lastEl=$('last'),game=$('game'),prize=$('prize'),top=$('top'),sub=$('sub');
 const fx=foil.getContext('2d');
-const KEY='advent-21-v1';
+const KEY='advent-21-v2';
 const SF='-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Inter,system-ui,sans-serif';
 
 const gift='<div class="sym"><div class="giftwrap"><img class="gift" src="geschenk-gold.png" alt="Geschenk"><span class="shine"></span></div></div>';
@@ -487,7 +495,7 @@ $('nextm').addEventListener('click',()=>{view=new Date(view.getFullYear(),view.g
 renderCal();showDay();setTimeout(()=>{if(typeof syncSend==='function')syncSend()},0);
 const waLink=()=>{
   const nice=chosen.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  const text='Danke für unsere Momente ❤️';
+  const text='Ich freu mich auf unseren nächsten Urlaub ❤️';
   return 'https://wa.me/4915164500266?text='+encodeURIComponent(text)};
 const sendA=$('send');const syncSend=()=>{if(chosen)sendA.setAttribute('href',waLink());else sendA.removeAttribute('href')};
 sendA.addEventListener('click',e=>{
@@ -718,6 +726,8 @@ function rain(){if(reduce)return;raining=true;run()}
 const go=n=>{sl[i].classList.remove('on');ds[i].classList.remove('on');i=(n+sl.length)%sl.length;sl[i].classList.add('on');ds[i].classList.add('on');const nx=sl[(i+1)%sl.length].querySelector('img');nx.loading='eager'};
 ds[0].classList.add('on');const run=()=>{clearInterval(t);t=setInterval(()=>go(i+1),3200)};run();
 const pz=document.getElementById('prize');if(pz)new MutationObserver(()=>{if(!pz.hidden){go(0);run()}}).observe(pz,{attributes:true,attributeFilter:['hidden']});sh.addEventListener('click',e=>{const r=sh.getBoundingClientRect();go(e.clientX<r.left+r.width/3?i-1:i+1);run()});}}
+
+{const c=document.getElementById('col'),f=document.getElementById('colfull');if(c&&f){c.addEventListener('click',()=>{f.hidden=false});f.addEventListener('click',()=>{f.hidden=true})}}
 </script>
 </body>
 </html>
