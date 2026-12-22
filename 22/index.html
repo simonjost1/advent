@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<script>const door22URL=new URL(location.href);if(door22URL.searchParams.get('v')!=='16'){door22URL.searchParams.set('v','16');history.replaceState(history.state,'',door22URL)}</script>
+<script>const door22URL=new URL(location.href);if(door22URL.searchParams.get('v')!=='17'){door22URL.searchParams.set('v','17');history.replaceState(history.state,'',door22URL)}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Türchen 22</title>
 <link rel="preload" as="image" href="dart-hand.webp">
@@ -76,22 +76,27 @@ h1{margin:0;font-size:32px;font-weight:700;letter-spacing:-.025em;line-height:1.
 .dart-zone{position:relative;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
 .dart-zone.aiming{cursor:grabbing}
 .dart-zone .balloon-target{touch-action:none;cursor:inherit}
-.dart-rack{position:relative;height:115px;display:grid;place-items:center;overflow:visible}
+.dart-rack{--hand-drop:clamp(72px,21vw,94px);position:relative;height:115px;display:grid;place-items:center;overflow:visible}
+.dart-rack::after{content:"";position:absolute;top:var(--hand-drop);left:calc(50% - 28px);width:108px;height:123px}
 .dart-rack[hidden],.held-dart[hidden]{display:none}
 .dart-rack img,.held-dart,.dart-intro img{display:block;width:105px;height:131px;pointer-events:none;filter:drop-shadow(0 5px 5px rgba(65,36,25,.22));-webkit-mask-image:linear-gradient(#000 84%,transparent 100%);mask-image:linear-gradient(#000 84%,transparent 100%)}
-.dart-rack img{position:absolute;top:5px;left:calc(50% + 17px);transform:translateX(-50%);transition:opacity .12s}
+.dart-rack img{position:absolute;top:var(--hand-drop);left:50%;transform:translateX(-27%);transition:opacity .12s}
 .dart-zone.aiming .dart-rack img,.dart-rack.throwing img,.dart-rack.intro-playing img{opacity:0}
 .dart-intro{position:fixed;inset:0;z-index:87;pointer-events:none}
 .dart-intro[hidden]{display:none}
-.dart-intro::before{content:"";position:absolute;inset:0;background:rgba(12,35,26,.17);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:dartIntroFocus .84s ease both}
-.dart-intro img{position:absolute;transform-origin:34% 30%;animation:dartIntroHand .84s cubic-bezier(.36,.03,.35,1) both}
-@keyframes dartIntroFocus{0%,100%{opacity:0}40%{opacity:.52}65%{opacity:.92}}
+.dart-intro::before{content:"";position:absolute;inset:0;background:rgba(12,35,26,.21);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0}
+.dart-intro img{position:absolute;transform-origin:34% 30%}
+.dart-intro.playing::before{animation:dartIntroFocus .88s ease both}
+.dart-intro.playing img{animation:dartIntroHand .88s cubic-bezier(.36,.03,.35,1) both}
+@keyframes dartIntroFocus{0%,100%{opacity:0}34%{opacity:.57}66%{opacity:1}}
 @keyframes dartIntroHand{
   0%,100%{transform:none}
-  23%{transform:translate(-12px,-3px) rotate(-6deg) scale(1.05)}
-  45%{transform:translate(10px,-11px) rotate(5deg) scale(1.11)}
-  68%{transform:translate(0,-7px) scale(1.17);filter:brightness(1.16) drop-shadow(0 0 11px #ffd67a)}
+  23%{transform:translate(-17px,-5px) rotate(-7deg) scale(1.05)}
+  45%{transform:translate(13px,-13px) rotate(6deg) scale(1.14)}
+  68%{transform:translate(0,-9px) scale(1.22);filter:brightness(1.24) drop-shadow(0 0 15px #ffd67a)}
 }
+@keyframes dartIntroGlow{0%,100%{filter:none}60%{filter:brightness(1.21) drop-shadow(0 0 13px #ffd67a)}}
+@media(prefers-reduced-motion:reduce){.dart-intro.playing img{animation-name:dartIntroGlow}}
 .held-dart{position:fixed;left:0;top:0;z-index:12;transform-origin:27% 32%}
 .dart-flying,.dart-stuck{display:block;width:78px;height:78px;transform-origin:10.2% 90.7%;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(66,36,9,.34))}
 .dart-flying{position:fixed;left:0;top:0;z-index:8}
@@ -473,27 +478,27 @@ const balloonTiles=[...$('balloon-motion').children], sheen=$('sheen'), sheenTil
 const dartRack=$('dart-rack'), dart=$('dart-flying'), dartStatus=$('dart-status'), dartWall=$('dart-wall');
 const dartZone=$('dart-zone'), heldDart=$('held-dart');
 const dartIntro=$('dart-intro'), introHand=dartIntro.firstElementChild, rackHand=dartRack.firstElementChild;
-let dartIntroDelay=0,dartIntroTimer=0;
+let dartIntroTimer=0;
 const positionDartIntro=()=>{
   if(dartIntro.hidden)return;
   const rect=rackHand.getBoundingClientRect();
   introHand.style.left=rect.left+'px';introHand.style.top=rect.top+'px';
 };
 const stopDartIntro=()=>{
-  clearTimeout(dartIntroDelay);clearTimeout(dartIntroTimer);
-  dartIntro.hidden=true;dartRack.classList.remove('intro-playing');
+  clearTimeout(dartIntroTimer);
+  dartIntro.hidden=true;dartIntro.classList.remove('playing');dartRack.classList.remove('intro-playing');
 };
 const cueDartIntro=()=>{
-  if(reduce)return;
-  dartIntroDelay=setTimeout(()=>{
-    if(done||grip||throwPending||dartRack.hidden)return;
-    dartIntro.hidden=false;positionDartIntro();dartRack.classList.add('intro-playing');
-    dartIntroTimer=setTimeout(stopDartIntro,840);
-  },260);
+  if(done||grip||throwPending||dartRack.hidden)return;
+  dartIntro.hidden=false;positionDartIntro();
+  // Commit the initial layout before starting the CSS effect on iOS Safari.
+  void dartIntro.offsetWidth;
+  dartIntro.classList.add('playing');dartRack.classList.add('intro-playing');
+  dartIntroTimer=setTimeout(stopDartIntro,920);
 };
 addEventListener('scroll',positionDartIntro,{passive:true});
 addEventListener('resize',positionDartIntro);
-const KEY='advent-22-v9', WIN_KEY='advent-22-v16';
+const KEY='advent-22-v9', WIN_KEY='advent-22-v17';
 
 const gift='<div class="sym"><div class="cake" role="img" aria-label="Geburtstagstorte">🎂</div></div>';
 window.TEARS=[[40.7,35.9],[53,36.3],[40.7,35.9],[53,36.3]];
@@ -1146,14 +1151,17 @@ $('dennis-skip').addEventListener('click',()=>finishDennis());
 $('gatebtn').addEventListener('click',()=>{
   setSound(true);
   const gate=$('gate');
-  gate.classList.add('out');setTimeout(()=>gate.remove(),450);
-  if(won)return;
-  if(dennisVideo.networkState===HTMLMediaElement.NETWORK_IDLE&&dennisVideo.readyState<2)dennisVideo.load();
-  const viewportBottom=window.visualViewport?.height||innerHeight;
-  if(dartRack.getBoundingClientRect().bottom>viewportBottom-12){
-    field.scrollIntoView({block:'center',behavior:reduce?'instant':'smooth'});
-  }
-  cueDartIntro();
+  gate.classList.add('out');
+  setTimeout(()=>{
+    gate.remove();
+    if(won)return;
+    const viewport=window.visualViewport;
+    const viewportBottom=viewport?viewport.height+viewport.offsetTop:innerHeight;
+    const overflow=rackHand.getBoundingClientRect().bottom-(viewportBottom-16);
+    if(overflow>0)window.scrollBy({top:overflow,behavior:'instant'});
+    cueDartIntro();
+  },410);
+  if(!won&&dennisVideo.networkState===HTMLMediaElement.NETWORK_IDLE&&dennisVideo.readyState<2)dennisVideo.load();
 },{once:true});
 const start=()=>{if(won){phase='win';showPrize();window.songStart&&window.songStart();}else setBalloonRound();};
 new ResizeObserver(()=>{if(!done&&!won&&!game.hidden&&symbols.children.length)paintBalloons()}).observe(field);
