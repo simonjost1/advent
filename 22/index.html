@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<script>const door22URL=new URL(location.href);if(door22URL.searchParams.get('v')!=='17'){door22URL.searchParams.set('v','17');history.replaceState(history.state,'',door22URL)}</script>
+<script>const door22URL=new URL(location.href);if(door22URL.searchParams.get('v')!=='18'){door22URL.searchParams.set('v','18');history.replaceState(history.state,'',door22URL)}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Türchen 22</title>
 <link rel="preload" as="image" href="dart-hand.webp">
@@ -994,7 +994,12 @@ const charlieClick=()=>{if(again.hidden||$('pola').hidden)return;const wb=docume
   T({t:3850,fn:()=>{d.classList.add('fade')}});
   T({t:4200,fn:()=>{d.classList.remove('hold','fade');again.classList.remove('lift');pola.classList.remove('solo');(window._cAns||[]).forEach(a=>a.cancel());window._cAns=[];again.click()}});
 };
-let won=false;try{won=localStorage.getItem(WIN_KEY)==='won'}catch(e){}
+const freshStart=door22URL.searchParams.get('start')==='1';
+let won=false;
+try{
+  if(freshStart)localStorage.removeItem(WIN_KEY);
+  else won=localStorage.getItem(WIN_KEY)==='won';
+}catch(e){}
 const showPrize=()=>{showPrizeBase();step=3;showBack()};
 /* Restart the balloon round from the win or prize screen. */
 const restartBalloons=()=>{
