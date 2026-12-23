@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Adventslos #23</title>
-<link rel="preload" as="image" href="gurke-hand.webp"><link rel="preload" as="image" href="jar.webp"><link rel="preload" as="image" href="jar-full.webp"><link rel="preload" as="image" href="jar-full-2.webp"><link rel="preload" as="image" href="jar-full-3.webp"><link rel="preload" as="image" href="gurke.webp">
+<link rel="preload" as="image" href="gurke-hand.webp"><link rel="preload" as="image" href="jar.webp"><link rel="preload" as="image" href="gk1.webp"><link rel="preload" as="image" href="gk2.webp"><link rel="preload" as="image" href="gk3.webp"><link rel="preload" as="image" href="gurke.webp">
 <meta name="robots" content="noindex,nofollow">
 <meta property="og:title" content="Adventslos #6 🎄">
 <meta property="og:description" content="Rubbel dein Türchen frei">
@@ -342,7 +342,7 @@ body.won .dish{aspect-ratio:1/1;height:auto!important}
       <div class="field" id="field">
         <div class="symbols" id="symbols" aria-hidden="true"></div>
         <canvas id="foil" aria-hidden="true"></canvas>
-        <div class="jars" id="jars"><button type="button" class="jar" aria-label="Gurke ins erste Glas werfen"><img class="je" src="jar.webp" alt="" draggable="false"><img class="jf" src="jar-full.webp" alt="" draggable="false"></button><button type="button" class="jar" aria-label="Gurke ins zweite Glas werfen"><img class="je" src="jar.webp" alt="" draggable="false"><img class="jf" src="jar-full.webp" alt="" draggable="false"></button><button type="button" class="jar" aria-label="Gurke ins dritte Glas werfen"><img class="je" src="jar.webp" alt="" draggable="false"><img class="jf" src="jar-full.webp" alt="" draggable="false"></button></div>
+        <div class="jars" id="jars"><button type="button" class="jar" aria-label="Gurke ins erste Glas werfen"><img class="je" src="jar.webp" alt="" draggable="false"><img class="jf" src="gk1.webp" alt="" draggable="false"></button><button type="button" class="jar" aria-label="Gurke ins zweite Glas werfen"><img class="je" src="jar.webp" alt="" draggable="false"><img class="jf" src="gk1.webp" alt="" draggable="false"></button><button type="button" class="jar" aria-label="Gurke ins dritte Glas werfen"><img class="je" src="jar.webp" alt="" draggable="false"><img class="jf" src="gk1.webp" alt="" draggable="false"></button></div>
         <div class="sheen" id="sheen" aria-hidden="true"><span></span><span></span><span></span></div>
       </div>
       <div class="rack" id="rack" aria-hidden="true"><img src="gurke-hand.webp" alt="" draggable="false"></div>
@@ -393,7 +393,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
 const field=$('field'),foil=$('foil'),symbols=$('symbols'),msg=$('msg'),again=$('again'),claim=$('claim'),lastEl=$('last'),game=$('game'),prize=$('prize'),top=$('top'),sub=$('sub');
 const fx=foil.getContext('2d');
-const KEY='advent-23-v6';
+const KEY='advent-23-v7';
 const SF='-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Inter,system-ui,sans-serif';
 
 const gift='<div class="sym"><div class="giftwrap"><img class="gift" src="geschenk-gold.png" alt="Geschenk"><span class="shine"></span></div></div>';
@@ -714,7 +714,7 @@ $('back').addEventListener('click',()=>{sfx('tap');goStep(step===3?2:step>1?(don
 /* ===== Gurken-Wurfspiel ===== */
 const tossZone=$('tossZone'),rack=$('rack'),jarEls=[...document.querySelectorAll('.jar')],tossStatus=$('tossStatus');
 const heldG=document.createElement('img');heldG.className='held-gurke';heldG.src='gurke-hand.webp';heldG.alt='';heldG.hidden=true;heldG.setAttribute('aria-hidden','true');heldG.draggable=false;document.body.appendChild(heldG);
-const MOUTH=.08,FULLS=['jar-full.webp','jar-full-2.webp','jar-full-3.webp'];
+const MOUTH=.08,FULLS=['gk1.webp','gk2.webp','gk3.webp'];
 let jarsFull=[false,false,false],tossBusy=false,tgrip=null,tossN=0;
 function resetJars(){jarsFull=[false,false,false];tossBusy=false;tgrip=null;tossN=0;heldG.hidden=true;rack.hidden=false;rack.classList.remove('hide');jarEls.forEach(j=>{j.classList.remove('full','wob','rimhit');j.disabled=false});field.querySelectorAll('.lying').forEach(x=>x.remove());tossStatus.textContent=''}
 const jarGeom=j=>{const r=j.querySelector('.je').getBoundingClientRect();return{cx:r.left+r.width/2,my:r.top+r.height*MOUTH,w:r.width,h:r.height,top:r.top,bot:r.bottom}};
