@@ -314,10 +314,10 @@ body.won .dish{height:clamp(110px,25svh,290px)!important}
 @media(prefers-reduced-motion:reduce){.rack img{animation:none}}
 .held-gurke{position:fixed;left:0;top:0;z-index:12;width:150px;height:auto;pointer-events:none;transform-origin:20% 10%;filter:drop-shadow(0 5px 6px rgba(65,36,25,.25))}
 .held-gurke[hidden]{display:none}
-.fly-gurke{position:fixed;left:0;top:0;z-index:13;width:38px;height:auto;pointer-events:none;will-change:transform;filter:drop-shadow(0 3px 3px rgba(40,40,10,.3))}
+.fly-gurke{position:fixed;left:0;top:0;z-index:13;width:58px;height:auto;pointer-events:none;will-change:transform;filter:drop-shadow(0 3px 3px rgba(40,40,10,.3))}
 .drop{position:fixed;left:0;top:0;width:6px;height:6px;border-radius:50%;background:rgba(222,200,90,.9);z-index:14;pointer-events:none}
 .toss-hint{display:block;margin-top:5px;font-size:14px;font-weight:500}
-.lying{position:absolute;z-index:4;width:38px;height:auto;pointer-events:none;filter:drop-shadow(0 3px 2px rgba(40,30,10,.3))}
+.lying{position:absolute;z-index:4;width:58px;height:auto;pointer-events:none;filter:drop-shadow(0 3px 2px rgba(40,30,10,.3))}
 body.won .dish{aspect-ratio:1/1;height:auto!important}
 .toss-status{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 </style>
@@ -393,7 +393,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
 const field=$('field'),foil=$('foil'),symbols=$('symbols'),msg=$('msg'),again=$('again'),claim=$('claim'),lastEl=$('last'),game=$('game'),prize=$('prize'),top=$('top'),sub=$('sub');
 const fx=foil.getContext('2d');
-const KEY='advent-23-v5';
+const KEY='advent-23-v6';
 const SF='-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Inter,system-ui,sans-serif';
 
 const gift='<div class="sym"><div class="giftwrap"><img class="gift" src="geschenk-gold.png" alt="Geschenk"><span class="shine"></span></div></div>';
@@ -727,7 +727,7 @@ const clink=(vol=1)=>{if(!ac||!soundOn)return;const t=ac.currentTime+.01;[2650,3
 const thud=(vol=1)=>{if(!ac||!soundOn)return;const t=ac.currentTime+.01;const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(190,t);o.frequency.exponentialRampToValueAtTime(70,t+.09);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.45*vol,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+.14);o.connect(g);g.connect(master);o.start(t);o.stop(t+.16)};
 const splash=(x,y)=>{if(reduce)return;for(let i=0;i<10;i++){const d=document.createElement('span');d.className='drop';document.body.appendChild(d);const a=-Math.PI/2+(Math.random()-.5)*1.7,v=16+Math.random()*26;
   const an=d.animate([{transform:`translate(${x}px,${y}px) scale(1)`,opacity:1},{transform:`translate(${x+Math.cos(a)*v}px,${y+Math.sin(a)*v}px) scale(.9)`,opacity:.95,offset:.45},{transform:`translate(${x+Math.cos(a)*v*1.5}px,${y+14}px) scale(.6)`,opacity:0}],{duration:520,easing:'cubic-bezier(.2,.6,.4,1)'});an.onfinish=()=>d.remove()}};
-const T=(x,y,r,s=1)=>`translate(${x-19}px,${y-16}px) rotate(${r}deg) scale(${s})`;
+const T=(x,y,r,s=1)=>`translate(${x-29}px,${y-24}px) rotate(${r}deg) scale(${s})`;
 const sprite=()=>{const p=document.createElement('img');p.src='gurke.webp';p.alt='';p.className='fly-gurke';document.body.appendChild(p);return p};
 // mode: hit | miss | rim
 const flyGurke=(from,g,mode,side,cb)=>{
@@ -743,9 +743,9 @@ const flyGurke=(from,g,mode,side,cb)=>{
     fr=[{transform:T(from.x,from.y,-20,1.15)},{transform:T((from.x+sx)/2,apex,spin*.5,1),offset:.45},{transform:T(sx,sy,spin*.8,.95),offset:.68},{transform:T(sx+side*38,sy-26,spin*1.1,.95),offset:.78},{transform:T(sx+side*70,g.bot+120,spin*1.6,.95),opacity:0}];
     dur=950;ev=[[.68,()=>clink(1)]];
   }else{ // rim: lands on rim, bounces, falls in front of the jar and stays there
-    const rx=g.cx+side*g.w*.36,ry=g.my-2,lx=g.cx+side*g.w*.12,ly=g.bot+g.h*.03;
+    const rx=g.cx+side*g.w*.34,ry=g.my-4,lx=g.cx+side*g.w*.5,ly=g.bot-g.h*.1;
     fr=[{transform:T(from.x,from.y,-20,1.15)},{transform:T((from.x+rx)/2,apex,spin*.5,1),offset:.4},{transform:T(rx,ry-6,spin*.75,.95),offset:.6},
-        {transform:T(rx+side*14,ry-34,spin*.75+side*70,.97),offset:.7},{transform:T(lx+side*8,g.top+g.h*.55,40+side*180,1),offset:.83},
+        {transform:T(rx+side*14,ry-34,spin*.75+side*70,.97),offset:.7},{transform:T(rx+side*26,g.top+g.h*.5,40+side*160,1),offset:.83},
         {transform:T(lx,ly,40,1),offset:.91},{transform:T(lx+side*3,ly-8,46,1),offset:.95},{transform:T(lx+side*4,ly,40,1)}];
     dur=1300;ev=[[.6,()=>clink(.8)],[.91,()=>thud(1)],[.99,()=>thud(.35)]];
   }
@@ -756,19 +756,19 @@ const flyGurke=(from,g,mode,side,cb)=>{
 };
 const settleLying=(p)=>{if(!p)return;const fr=field.getBoundingClientRect(),r=p.getBoundingClientRect();const cx=r.left+r.width/2,cy=r.top+r.height/2;
   const k=document.createElement('img');k.src='gurke.webp';k.alt='';k.className='lying';field.appendChild(k);
-  k.style.left=(cx-fr.left-19)+'px';k.style.top=(cy-fr.top-16)+'px';k.style.transform='rotate(40deg)';p.remove()};
+  k.style.left=(cx-fr.left-29)+'px';k.style.top=(cy-fr.top-24)+'px';k.style.transform='rotate(40deg)';p.remove()};
 const nearestEmpty=x=>{let best=-1,bd=1e9;jarEls.forEach((j,k)=>{if(jarsFull[k])return;const d=Math.abs(jarGeom(j).cx-x);if(d<bd){bd=d;best=k}});return best};
 const throwGurke=(from,aimX)=>{
   if(done||tossBusy)return;
   const i=nearestEmpty(aimX);if(i<0)return;
   tossN++;tossBusy=true;msg.textContent='';rack.classList.add('hide');
-  const mode=tossN===1?'miss':tossN===3?'rim':'hit';
+  const mode=(tossN===1||tossN===3)?'rim':'hit';
   const j=jarEls[i],g=jarGeom(j);
   const side=(aimX<g.cx?-1:1)*(mode==='hit'?1:1);
   flyGurke(from,g,mode,side,(p)=>{
     tossBusy=false;rack.classList.remove('hide');
     if(mode==='miss'){const m='Knapp daneben! Versuch’s nochmal.';msg.textContent=m;tossStatus.textContent=m;return}
-    if(mode==='rim'){j.classList.remove('rimhit');void j.offsetWidth;j.classList.add('rimhit');settleLying(p);const m='Oh nein, vom Rand abgeprallt! Nochmal.';msg.textContent=m;tossStatus.textContent=m;
+    if(mode==='rim'){j.classList.remove('rimhit');void j.offsetWidth;j.classList.add('rimhit');settleLying(p);const m=tossN===1?'Knapp! Vom Rand abgeprallt.':'Oh nein, schon wieder der Rand! Nochmal.';msg.textContent=m;tossStatus.textContent=m;
       if(!$('pola').classList.contains('sad')){wSet('sad','sad');playSample('dsad',.12);wTimer=setTimeout(()=>{if(!done)wSet('watch','')},1700)}return}
     jarsFull[i]=true;const n=jarsFull.filter(Boolean).length;
     j.querySelector('.jf').src=FULLS[n-1];
