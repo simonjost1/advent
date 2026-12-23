@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Adventslos #23</title>
-<link rel="preload" as="image" href="gurke-hand.webp"><link rel="preload" as="image" href="jar.webp"><link rel="preload" as="image" href="jar-full.webp"><link rel="preload" as="image" href="gurke.webp">
+<link rel="preload" as="image" href="gurke-hand.webp"><link rel="preload" as="image" href="jar.webp"><link rel="preload" as="image" href="jar-full.webp"><link rel="preload" as="image" href="jar-full-2.webp"><link rel="preload" as="image" href="jar-full-3.webp"><link rel="preload" as="image" href="gurke.webp">
 <meta name="robots" content="noindex,nofollow">
 <meta property="og:title" content="Adventslos #6 🎄">
 <meta property="og:description" content="Rubbel dein Türchen frei">
@@ -294,26 +294,31 @@ body.won .dish{height:clamp(110px,25svh,290px)!important}
 .watcher.party .fshadow{display:block;position:absolute;left:50%;bottom:-2px;width:34%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),rgba(0,0,0,0));transform:translateX(-50%);opacity:.55;z-index:1;pointer-events:none}
 
 #foil,#symbols,#sheen{display:none!important}
-#field{aspect-ratio:3/1.42}
+#field{aspect-ratio:3/1.22}
 .toss-zone{position:relative;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
 .jars{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:3%;padding:0 1%}
+.jar::after{content:"";position:absolute;left:22%;right:22%;bottom:10.5%;height:5%;border-radius:50%;background:radial-gradient(rgba(60,40,10,.22),transparent 70%);pointer-events:none}
 .jar{position:relative;border:0;background:none;padding:0;margin:0;height:100%;touch-action:none;cursor:inherit;-webkit-tap-highlight-color:transparent;transform-origin:50% 100%}
-.jar img{position:absolute;bottom:0;left:50%;height:100%;width:auto;max-width:100%;object-fit:contain;transform:translateX(-50%);pointer-events:none;filter:drop-shadow(0 6px 6px rgba(60,40,10,.16));transition:opacity .28s}
+.jar img{position:absolute;bottom:13%;left:50%;height:72%;width:auto;max-width:100%;object-fit:contain;transform:translateX(-50%);pointer-events:none;filter:drop-shadow(0 6px 6px rgba(60,40,10,.16));transition:opacity .28s}
 .jar .jf{opacity:0}
 .jar.full .jf{opacity:1}.jar.full .je{opacity:0}
 .jar.wob{animation:jarWob .6s ease}
+.jar.rimhit{animation:jarTip .5s ease}
+@keyframes jarTip{0%,100%{transform:rotate(0)}30%{transform:rotate(3deg)}65%{transform:rotate(-1.5deg)}}
 @keyframes jarWob{0%{transform:rotate(0)}22%{transform:rotate(-6deg)}50%{transform:rotate(4deg)}76%{transform:rotate(-2deg)}100%{transform:rotate(0)}}
-.rack{position:relative;height:132px;display:flex;justify-content:center;overflow:visible}
+.rack{position:relative;height:205px;display:flex;justify-content:center;overflow:visible}
 .rack[hidden]{display:none}
-.rack img{width:92px;height:auto;margin-top:8px;transform-origin:20% 10%;filter:drop-shadow(0 5px 5px rgba(65,36,25,.22));-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent);animation:handBob 1.7s ease-in-out infinite;transition:opacity .12s}
+.rack img{width:150px;height:auto;margin-top:8px;transform-origin:20% 10%;filter:drop-shadow(0 5px 5px rgba(65,36,25,.22));-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent);animation:handBob 1.7s ease-in-out infinite;transition:opacity .12s}
 .rack.hide img{opacity:0}
 @keyframes handBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-7px) rotate(-4deg)}}
 @media(prefers-reduced-motion:reduce){.rack img{animation:none}}
-.held-gurke{position:fixed;left:0;top:0;z-index:12;width:92px;height:auto;pointer-events:none;transform-origin:20% 10%;filter:drop-shadow(0 5px 6px rgba(65,36,25,.25))}
+.held-gurke{position:fixed;left:0;top:0;z-index:12;width:150px;height:auto;pointer-events:none;transform-origin:20% 10%;filter:drop-shadow(0 5px 6px rgba(65,36,25,.25))}
 .held-gurke[hidden]{display:none}
-.fly-gurke{position:fixed;left:0;top:0;z-index:13;width:44px;height:auto;pointer-events:none;will-change:transform;filter:drop-shadow(0 3px 3px rgba(40,40,10,.3))}
+.fly-gurke{position:fixed;left:0;top:0;z-index:13;width:38px;height:auto;pointer-events:none;will-change:transform;filter:drop-shadow(0 3px 3px rgba(40,40,10,.3))}
 .drop{position:fixed;left:0;top:0;width:6px;height:6px;border-radius:50%;background:rgba(222,200,90,.9);z-index:14;pointer-events:none}
 .toss-hint{display:block;margin-top:5px;font-size:14px;font-weight:500}
+.lying{position:absolute;z-index:4;width:38px;height:auto;pointer-events:none;filter:drop-shadow(0 3px 2px rgba(40,30,10,.3))}
+body.won .dish{aspect-ratio:1/1;height:auto!important}
 .toss-status{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 </style>
 </head>
@@ -329,7 +334,7 @@ body.won .dish{height:clamp(110px,25svh,290px)!important}
     <div class="band"><span>Adventslos</span><span class="badge3" aria-label="Türchen 23">23</span><span>Nr. 23 / 24</span></div>
     <div class="head">
       <span class="num">23</span>
-      <p class="sub" id="sub">Wirf die Gurken in die Gläser! <span class="toss-hint">Gurke festhalten und schwungvoll nach oben ziehen.</span></p>
+      <p class="sub" id="sub">Wirf die Gurken in die Gläser!</p>
     </div>
 
     <div class="game" id="game">
@@ -388,7 +393,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
 const field=$('field'),foil=$('foil'),symbols=$('symbols'),msg=$('msg'),again=$('again'),claim=$('claim'),lastEl=$('last'),game=$('game'),prize=$('prize'),top=$('top'),sub=$('sub');
 const fx=foil.getContext('2d');
-const KEY='advent-23-v3';
+const KEY='advent-23-v5';
 const SF='-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Inter,system-ui,sans-serif';
 
 const gift='<div class="sym"><div class="giftwrap"><img class="gift" src="geschenk-gold.png" alt="Geschenk"><span class="shine"></span></div></div>';
@@ -709,46 +714,71 @@ $('back').addEventListener('click',()=>{sfx('tap');goStep(step===3?2:step>1?(don
 /* ===== Gurken-Wurfspiel ===== */
 const tossZone=$('tossZone'),rack=$('rack'),jarEls=[...document.querySelectorAll('.jar')],tossStatus=$('tossStatus');
 const heldG=document.createElement('img');heldG.className='held-gurke';heldG.src='gurke-hand.webp';heldG.alt='';heldG.hidden=true;heldG.setAttribute('aria-hidden','true');heldG.draggable=false;document.body.appendChild(heldG);
-const MOUTH=.08;
-let jarsFull=[false,false,false],tossBusy=false,tgrip=null;
-function resetJars(){jarsFull=[false,false,false];tossBusy=false;tgrip=null;heldG.hidden=true;rack.hidden=false;rack.classList.remove('hide');jarEls.forEach(j=>{j.classList.remove('full','wob');j.disabled=false});tossStatus.textContent=''}
-const jarGeom=j=>{const r=j.querySelector('.je').getBoundingClientRect();return{cx:r.left+r.width/2,my:r.top+r.height*MOUTH,w:r.width}};
+const MOUTH=.08,FULLS=['jar-full.webp','jar-full-2.webp','jar-full-3.webp'];
+let jarsFull=[false,false,false],tossBusy=false,tgrip=null,tossN=0;
+function resetJars(){jarsFull=[false,false,false];tossBusy=false;tgrip=null;tossN=0;heldG.hidden=true;rack.hidden=false;rack.classList.remove('hide');jarEls.forEach(j=>{j.classList.remove('full','wob','rimhit');j.disabled=false});field.querySelectorAll('.lying').forEach(x=>x.remove());tossStatus.textContent=''}
+const jarGeom=j=>{const r=j.querySelector('.je').getBoundingClientRect();return{cx:r.left+r.width/2,my:r.top+r.height*MOUTH,w:r.width,h:r.height,top:r.top,bot:r.bottom}};
 const plop=()=>{if(!ac||!soundOn)return;const t=ac.currentTime+.01;
   const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(820,t);o.frequency.exponentialRampToValueAtTime(170,t+.14);
   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.55,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+.2);o.connect(g);g.connect(master);o.start(t);o.stop(t+.22);
   const len=Math.floor(ac.sampleRate*.28),buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3);
   const n=ac.createBufferSource();n.buffer=buf;const f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=2400;f.Q.value=.7;const g2=ac.createGain();g2.gain.value=.2;n.connect(f);f.connect(g2);g2.connect(master);n.start(t+.04)};
-const clink=()=>{if(!ac||!soundOn)return;const t=ac.currentTime+.01;[2650,3980].forEach((fr,k)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=fr;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(k?.08:.16,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+.45);o.connect(g);g.connect(master);o.start(t);o.stop(t+.5)})};
-const splash=(x,y)=>{if(reduce)return;for(let i=0;i<10;i++){const d=document.createElement('span');d.className='drop';document.body.appendChild(d);const a=-Math.PI/2+(Math.random()-.5)*1.7,v=22+Math.random()*34;
-  const an=d.animate([{transform:`translate(${x}px,${y}px) scale(1)`,opacity:1},{transform:`translate(${x+Math.cos(a)*v}px,${y+Math.sin(a)*v}px) scale(.9)`,opacity:.95,offset:.45},{transform:`translate(${x+Math.cos(a)*v*1.5}px,${y+18}px) scale(.6)`,opacity:0}],{duration:560,easing:'cubic-bezier(.2,.6,.4,1)'});an.onfinish=()=>d.remove()}};
-const flyGurke=(from,to,hit,side,cb)=>{
-  if(reduce||!document.body.animate){cb();return}
-  const p=document.createElement('img');p.src='gurke.webp';p.alt='';p.className='fly-gurke';document.body.appendChild(p);
-  const apex=Math.min(from.y,to.y)-Math.max(60,(from.y-to.y)*.32);
-  const spin=(side<0?-1:1)*(320+Math.random()*160);
-  const T=(x,y,r,s)=>`translate(${x-22}px,${y-18}px) rotate(${r}deg) scale(${s})`;
-  const fr=hit?[{transform:T(from.x,from.y,-20,1.05)},{transform:T((from.x+to.x)/2,apex,spin*.55,.92),offset:.5},{transform:T(to.x,to.y-14,spin*.9,.8),offset:.82},{transform:T(to.x,to.y+30,spin,.66),opacity:0}]
-    :[{transform:T(from.x,from.y,-20,1.05)},{transform:T((from.x+to.x)/2,apex,spin*.5,.92),offset:.42},{transform:T(to.x,to.y-6,spin*.85,.8),offset:.66},{transform:T(to.x+side*46,to.y-34,spin*1.15,.78),offset:.78},{transform:T(to.x+side*84,to.y+150,spin*1.6,.74),opacity:0}];
+const clink=(vol=1)=>{if(!ac||!soundOn)return;const t=ac.currentTime+.01;[2650,3980].forEach((fr,k)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=fr;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime((k?.08:.16)*vol,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+.45);o.connect(g);g.connect(master);o.start(t);o.stop(t+.5)})};
+const thud=(vol=1)=>{if(!ac||!soundOn)return;const t=ac.currentTime+.01;const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(190,t);o.frequency.exponentialRampToValueAtTime(70,t+.09);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.45*vol,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+.14);o.connect(g);g.connect(master);o.start(t);o.stop(t+.16)};
+const splash=(x,y)=>{if(reduce)return;for(let i=0;i<10;i++){const d=document.createElement('span');d.className='drop';document.body.appendChild(d);const a=-Math.PI/2+(Math.random()-.5)*1.7,v=16+Math.random()*26;
+  const an=d.animate([{transform:`translate(${x}px,${y}px) scale(1)`,opacity:1},{transform:`translate(${x+Math.cos(a)*v}px,${y+Math.sin(a)*v}px) scale(.9)`,opacity:.95,offset:.45},{transform:`translate(${x+Math.cos(a)*v*1.5}px,${y+14}px) scale(.6)`,opacity:0}],{duration:520,easing:'cubic-bezier(.2,.6,.4,1)'});an.onfinish=()=>d.remove()}};
+const T=(x,y,r,s=1)=>`translate(${x-19}px,${y-16}px) rotate(${r}deg) scale(${s})`;
+const sprite=()=>{const p=document.createElement('img');p.src='gurke.webp';p.alt='';p.className='fly-gurke';document.body.appendChild(p);return p};
+// mode: hit | miss | rim
+const flyGurke=(from,g,mode,side,cb)=>{
+  if(reduce||!document.body.animate){cb(null);return}
+  const p=sprite(),spin=side*(300+Math.random()*120);
+  const apex=Math.min(from.y,g.my)-Math.max(70,(from.y-g.my)*.3);
+  let fr,dur,ev=[];
+  if(mode==='hit'){
+    fr=[{transform:T(from.x,from.y,-20,1.15)},{transform:T((from.x+g.cx)/2,apex,spin*.55,1)},{transform:T(g.cx,g.my-12,spin*.9,.92),offset:.8},{transform:T(g.cx,g.my+g.h*.35,spin*.95+20,.85),opacity:0}];
+    fr[1].offset=.5;dur=720;
+  }else if(mode==='miss'){
+    const sx=g.cx+side*g.w*.52,sy=g.top+g.h*.38;
+    fr=[{transform:T(from.x,from.y,-20,1.15)},{transform:T((from.x+sx)/2,apex,spin*.5,1),offset:.45},{transform:T(sx,sy,spin*.8,.95),offset:.68},{transform:T(sx+side*38,sy-26,spin*1.1,.95),offset:.78},{transform:T(sx+side*70,g.bot+120,spin*1.6,.95),opacity:0}];
+    dur=950;ev=[[.68,()=>clink(1)]];
+  }else{ // rim: lands on rim, bounces, falls in front of the jar and stays there
+    const rx=g.cx+side*g.w*.36,ry=g.my-2,lx=g.cx+side*g.w*.12,ly=g.bot+g.h*.03;
+    fr=[{transform:T(from.x,from.y,-20,1.15)},{transform:T((from.x+rx)/2,apex,spin*.5,1),offset:.4},{transform:T(rx,ry-6,spin*.75,.95),offset:.6},
+        {transform:T(rx+side*14,ry-34,spin*.75+side*70,.97),offset:.7},{transform:T(lx+side*8,g.top+g.h*.55,40+side*180,1),offset:.83},
+        {transform:T(lx,ly,40,1),offset:.91},{transform:T(lx+side*3,ly-8,46,1),offset:.95},{transform:T(lx+side*4,ly,40,1)}];
+    dur=1300;ev=[[.6,()=>clink(.8)],[.91,()=>thud(1)],[.99,()=>thud(.35)]];
+  }
   whoosh(true);
-  const an=p.animate(fr,{duration:hit?640:900,easing:'cubic-bezier(.32,.1,.55,1)',fill:'forwards'});
-  if(!hit)setTimeout(clink,600);
-  an.onfinish=()=>{p.remove();cb()};
+  const an=p.animate(fr,{duration:dur,easing:'cubic-bezier(.3,.08,.6,1)',fill:'forwards'});
+  ev.forEach(([f,fn])=>setTimeout(fn,dur*f));
+  an.onfinish=()=>{if(mode==='rim'){cb(p)}else{p.remove();cb(null)}};
 };
-const throwGurke=(from,i,hit,aimX)=>{
-  if(done||tossBusy)return;tossBusy=true;msg.textContent='';rack.classList.add('hide');
+const settleLying=(p)=>{if(!p)return;const fr=field.getBoundingClientRect(),r=p.getBoundingClientRect();const cx=r.left+r.width/2,cy=r.top+r.height/2;
+  const k=document.createElement('img');k.src='gurke.webp';k.alt='';k.className='lying';field.appendChild(k);
+  k.style.left=(cx-fr.left-19)+'px';k.style.top=(cy-fr.top-16)+'px';k.style.transform='rotate(40deg)';p.remove()};
+const nearestEmpty=x=>{let best=-1,bd=1e9;jarEls.forEach((j,k)=>{if(jarsFull[k])return;const d=Math.abs(jarGeom(j).cx-x);if(d<bd){bd=d;best=k}});return best};
+const throwGurke=(from,aimX)=>{
+  if(done||tossBusy)return;
+  const i=nearestEmpty(aimX);if(i<0)return;
+  tossN++;tossBusy=true;msg.textContent='';rack.classList.add('hide');
+  const mode=tossN===1?'miss':tossN===3?'rim':'hit';
   const j=jarEls[i],g=jarGeom(j);
-  const to=hit?{x:g.cx,y:g.my}:{x:aimX,y:g.my};
-  const side=aimX<g.cx?-1:1;
-  flyGurke(from,to,hit,side,()=>{
+  const side=(aimX<g.cx?-1:1)*(mode==='hit'?1:1);
+  flyGurke(from,g,mode,side,(p)=>{
     tossBusy=false;rack.classList.remove('hide');
-    if(!hit){const m=jarsFull[i]?'Da ist schon eine drin! Nimm ein anderes Glas.':'Knapp daneben! Versuch’s nochmal.';msg.textContent=m;tossStatus.textContent=m;if(typeof sfx==='function')sfx('tap');return}
-    jarsFull[i]=true;j.classList.remove('wob');void j.offsetWidth;j.classList.add('full','wob');j.disabled=true;plop();splash(g.cx,g.my+6);
-    const n=jarsFull.filter(Boolean).length;tossStatus.textContent=n+' von 3 Gläsern gefüllt.';
-    if(n===3){rack.hidden=true;setTimeout(reveal,500);return}
+    if(mode==='miss'){const m='Knapp daneben! Versuch’s nochmal.';msg.textContent=m;tossStatus.textContent=m;return}
+    if(mode==='rim'){j.classList.remove('rimhit');void j.offsetWidth;j.classList.add('rimhit');settleLying(p);const m='Oh nein, vom Rand abgeprallt! Nochmal.';msg.textContent=m;tossStatus.textContent=m;
+      if(!$('pola').classList.contains('sad')){wSet('sad','sad');playSample('dsad',.12);wTimer=setTimeout(()=>{if(!done)wSet('watch','')},1700)}return}
+    jarsFull[i]=true;const n=jarsFull.filter(Boolean).length;
+    j.querySelector('.jf').src=FULLS[n-1];
+    j.classList.remove('wob');void j.offsetWidth;j.classList.add('full','wob');j.disabled=true;plop();splash(g.cx,g.my+4);
+    tossStatus.textContent=n+' von 3 Gläsern gefüllt.';
+    if(n===3){rack.hidden=true;setTimeout(reveal,550);return}
     wSet('happy','happy');if(!playSample('dhappy',.12))playSample('hop',.025,1.1);wTimer=setTimeout(()=>{if(!done)wSet('watch','')},1700);
   });
 };
-const rackPoint=()=>{const r=rack.querySelector('img').getBoundingClientRect();return{x:r.left+r.width*.2,y:r.top+r.height*.12}};
+const rackPoint=()=>{const r=rack.querySelector('img').getBoundingClientRect();return{x:r.left+r.width*.2,y:r.top+r.height*.1}};
 const handAt=(pt,tilt=0)=>{heldG.style.transform=`translate(${pt.x}px,${pt.y}px) translate(-20%,-10%) rotate(${tilt}deg)`};
 const recG=e=>{const pt={x:e.clientX,y:e.clientY,time:e.timeStamp};const last=tgrip.pts.at(-1);tgrip.pts=tgrip.pts.filter(q=>pt.time-q.time<=180);if(!tgrip.pts.length&&last)tgrip.pts.push({...last,time:pt.time-120});tgrip.pts.push(pt);return pt};
 const endGrip=()=>{tgrip=null;heldG.hidden=true;if(!tossBusy)rack.classList.remove('hide')};
@@ -766,22 +796,16 @@ tossZone.addEventListener('pointerup',e=>{
   const end=recG(e),tapJar=tgrip.jar,pts=tgrip.pts;
   const first=pts.find(q=>q.y-end.y>=10&&end.time-q.time<=180);
   endGrip();
-  if(!first){
-    const moved=Math.hypot(end.x-pts[0].x,end.y-pts[0].y);
-    if(tapJar&&moved<12){const i=jarEls.indexOf(tapJar);if(!jarsFull[i])throwGurke(rackPoint(),i,true,jarGeom(tapJar).cx)}
-    return}
+  if(!first){const moved=Math.hypot(end.x-pts[0].x,end.y-pts[0].y);if(tapJar&&moved<12)throwGurke(rackPoint(),jarGeom(tapJar).cx);return}
   const up=first.y-end.y,el=Math.max(24,end.time-first.time);
   if(up/el<.05)return;
   const my=jarGeom(jarEls[0]).my;
   const heading=Math.max(-1.6,Math.min(1.6,(end.x-first.x)/Math.max(up,18)));
   const aimX=end.x+heading*Math.max(30,end.y-my);
-  let best=0,bd=1e9;jarEls.forEach((j,k)=>{const d=Math.abs(jarGeom(j).cx-aimX);if(d<bd){bd=d;best=k}});
-  const g=jarGeom(jarEls[best]);
-  const hit=!jarsFull[best]&&bd<=g.w*.62;
-  throwGurke({x:end.x,y:Math.max(end.y,g.my+40)},best,hit,aimX);
+  throwGurke({x:end.x,y:Math.max(end.y,my+60)},aimX);
 });
 for(const n of ['pointercancel','lostpointercapture'])tossZone.addEventListener(n,e=>{if(tgrip&&tgrip.id===e.pointerId)endGrip()});
-jarEls.forEach((j,i)=>j.addEventListener('click',e=>{if(e.detail!==0)return;if(!jarsFull[i])throwGurke(rackPoint(),i,true,jarGeom(j).cx)}));
+jarEls.forEach(j=>j.addEventListener('click',e=>{if(e.detail!==0)return;throwGurke(rackPoint(),jarGeom(j).cx)}));
 const start=()=>{if(won){phase='win';showPrize();}else setRound(1);};
 if(document.readyState==='complete')start();else addEventListener('load',start);
 new ResizeObserver(()=>{if(!done&&!won&&!game.hidden&&symbols.children.length)paintFoil()}).observe(field);
