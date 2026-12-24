@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Adventslos #24</title>
-<link rel="preload" as="image" href="schnee-hand.webp"><link rel="preload" as="image" href="schneemann.webp"><link rel="preload" as="image" href="schneemann-hit.webp"><link rel="preload" as="image" href="hut.webp"><link rel="preload" as="image" href="ball.webp">
+<link rel="preload" as="image" href="schnee-hand.webp"><link rel="preload" as="image" href="dose.webp"><link rel="preload" as="image" href="stand.webp"><link rel="preload" as="image" href="ball.webp">
 <meta name="robots" content="noindex,nofollow">
 <meta property="og:title" content="Adventslos #6 🎄">
 <meta property="og:description" content="Rubbel dein Türchen frei">
@@ -294,11 +294,13 @@ body.won .dish{height:clamp(110px,25svh,290px)!important}
 .watcher.party .fshadow{display:block;position:absolute;left:50%;bottom:-2px;width:34%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),rgba(0,0,0,0));transform:translateX(-50%);opacity:.55;z-index:1;pointer-events:none}
 
 #foil,#symbols,#sheen{display:none!important}
-#field{aspect-ratio:3/1.22}
+#field{aspect-ratio:3/2.15}
 .toss-zone{position:relative;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
 .jars{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:3%;padding:0 1%}
 .jar::after{content:"";position:absolute;left:12%;right:12%;bottom:5%;height:9%;border-radius:50%;background:radial-gradient(rgba(120,160,200,.35),rgba(200,225,245,.25) 55%,transparent 72%);pointer-events:none}
-.hat-lying{position:absolute;z-index:4;height:auto;pointer-events:none}
+.stand{position:absolute;height:auto;pointer-events:none;z-index:1;filter:drop-shadow(0 6px 6px rgba(60,40,20,.18))}
+.cans{position:absolute;inset:0;z-index:2;pointer-events:none}
+.can{position:absolute;height:auto;filter:drop-shadow(0 3px 3px rgba(60,40,20,.2));will-change:transform}
 .fly-hat{position:fixed;left:0;top:0;z-index:13;width:34px;height:auto;pointer-events:none;will-change:transform}
 .snowp{position:fixed;left:0;top:0;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(150,180,210,.35);z-index:14;pointer-events:none}
 .jar{position:relative;border:0;background:none;padding:0;margin:0;height:100%;touch-action:none;cursor:inherit;-webkit-tap-highlight-color:transparent;transform-origin:50% 100%}
@@ -317,7 +319,7 @@ body.won .dish{height:clamp(110px,25svh,290px)!important}
 @media(prefers-reduced-motion:reduce){.rack img{animation:none}}
 .held-gurke{position:fixed;left:0;top:0;z-index:12;width:150px;height:auto;pointer-events:none;transform-origin:20% 10%;filter:drop-shadow(0 5px 6px rgba(65,36,25,.25))}
 .held-gurke[hidden]{display:none}
-.fly-gurke{position:fixed;left:0;top:0;z-index:13;width:40px;height:auto;pointer-events:none;will-change:transform;filter:drop-shadow(0 3px 3px rgba(40,40,10,.3))}
+.fly-gurke{position:fixed;left:0;top:0;z-index:13;width:54px;height:auto;pointer-events:none;will-change:transform;filter:drop-shadow(0 3px 3px rgba(40,40,10,.3))}
 .drop{position:fixed;left:0;top:0;width:6px;height:6px;border-radius:50%;background:rgba(222,200,90,.9);z-index:14;pointer-events:none}
 .toss-hint{display:block;margin-top:5px;font-size:14px;font-weight:500}
 .lying{position:absolute;z-index:4;width:58px;height:auto;pointer-events:none;filter:drop-shadow(0 3px 2px rgba(40,30,10,.3))}
@@ -337,15 +339,15 @@ body.won .dish{aspect-ratio:1/1;height:auto!important}
     <div class="band"><span>Adventslos</span><span class="badge3" aria-label="Türchen 24">24</span><span>Nr. 24 / 24</span></div>
     <div class="head">
       <span class="num">24</span>
-      <p class="sub" id="sub">Triff die Schneemänner!</p>
+      <p class="sub" id="sub">Wirf alle Dosen um!</p>
     </div>
 
     <div class="game" id="game">
-      <div class="toss-zone" id="tossZone">
+      <div class="toss-zone" id="tossZone" tabindex="0" role="button" aria-label="Schneeball auf die Dosen werfen">
       <div class="field" id="field">
         <div class="symbols" id="symbols" aria-hidden="true"></div>
         <canvas id="foil" aria-hidden="true"></canvas>
-        <div class="jars" id="jars"><button type="button" class="jar" aria-label="Schneeball auf den ersten Schneemann werfen"><img class="je" src="schneemann.webp" alt="" draggable="false"><img class="jf" src="schneemann-hit.webp" alt="" draggable="false"></button><button type="button" class="jar" aria-label="Schneeball auf den zweiten Schneemann werfen"><img class="je" src="schneemann.webp" alt="" draggable="false"><img class="jf" src="schneemann-hit.webp" alt="" draggable="false"></button><button type="button" class="jar" aria-label="Schneeball auf den dritten Schneemann werfen"><img class="je" src="schneemann.webp" alt="" draggable="false"><img class="jf" src="schneemann-hit.webp" alt="" draggable="false"></button></div>
+        <img class="stand" id="stand" src="stand.webp" alt="" draggable="false"><div class="cans" id="cans"></div>
         <div class="sheen" id="sheen" aria-hidden="true"><span></span><span></span><span></span></div>
       </div>
       <div class="rack" id="rack" aria-hidden="true"><img src="schnee-hand.webp" alt="" draggable="false"></div>
@@ -358,7 +360,7 @@ body.won .dish{aspect-ratio:1/1;height:auto!important}
     </div>
 
     <div class="prize" id="prize" hidden>
-      <div class="dishwrap"><img class="dish" src="spa.webp" alt="Simon und Dorsa im Thermalbecken am Scharmützelsee" style="object-position:50% 50%"></div>
+      <div class="dishwrap"><img class="dish" src="spa.webp" alt="Simon und Dorsa im Bademantel auf den Liegen in der Therme" style="object-position:50% 50%"></div>
       <h2 style="font-size:clamp(22px,6.6vw,28px);white-space:nowrap">Spa-Tag</h2>
       <p class="sub4">in der SaarowTherme am Scharmützelsee ♨️</p>
       <div class="pick">
@@ -396,7 +398,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
 const field=$('field'),foil=$('foil'),symbols=$('symbols'),msg=$('msg'),again=$('again'),claim=$('claim'),lastEl=$('last'),game=$('game'),prize=$('prize'),top=$('top'),sub=$('sub');
 const fx=foil.getContext('2d');
-const KEY='advent-24-v1';
+const KEY='advent-24-v3';
 const SF='-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Inter,system-ui,sans-serif';
 
 const gift='<div class="sym"><div class="giftwrap"><img class="gift" src="geschenk-gold.png" alt="Geschenk"><span class="shine"></span></div></div>';
@@ -542,7 +544,8 @@ const STYLES={
   win:{bpm:96,ch:[[60,64,67,71],[57,60,64,67],[53,57,60,64],[55,59,62,64]],bs:[36,33,41,43],lp:2600,lvl:.55,hats:1,
     mel:[[79,0],[76,.5],[72,1],[76,1.5],[81,4],[79,4.5],[76,5],[72,5.5],[77,8],[76,8.5],[72,9],[69,9.5],[74,12],[76,12.5],[79,13],[84,14]]}
 };
-const startMusic=(style=phase)=>{if(!ac||!soundOn||music)return;const S=STYLES[style];if(!S)return;
+const songEl=new Audio('song.m4a');songEl.loop=true;songEl.preload='auto';songEl.volume=.85;
+const startMusic=(style=phase)=>{if(!soundOn)return;if(songEl.paused)songEl.play().catch(()=>{});return;const S=STYLES[style];if(!S)return;
   const bus=ac.createGain();bus.gain.value=0;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=S.lp;bus.connect(lp);lp.connect(master);
   bus.gain.linearRampToValueAtTime(S.lvl,ac.currentTime+1.5);
   const beat=60/S.bpm;let next=ac.currentTime+.08;const m={bus,timer:null};
@@ -621,7 +624,7 @@ const setPhase=p=>{phase=p;clearTimeout(musicDelay);stopMusic();if(p==='scratch'
 const sbtn=$('sound');
 sbtn.addEventListener('click',e=>{e.stopPropagation();ensureAudio();if(ac&&ac.state==='suspended')ac.resume();
   soundOn=!soundOn;sbtn.classList.toggle('on',soundOn);sbtn.setAttribute('aria-pressed',String(soundOn));sbtn.setAttribute('aria-label',soundOn?'Ton ausschalten':'Ton einschalten');
-  if(soundOn){master.gain.setTargetAtTime(.55,ac.currentTime,.05);startMusic(phase)}else{stopMusic(.1);scratchLevel(0)}});
+  if(soundOn){master.gain.setTargetAtTime(.55,ac.currentTime,.05);startMusic(phase)}else{stopMusic(.1);scratchLevel(0);songEl.pause()}});
 
 
 /* Simon slides in from the right and kisses Dorsa's cheek */
@@ -714,69 +717,80 @@ const goStep=n=>{
   setRound(n);scrollTo({top:0});
 };
 $('back').addEventListener('click',()=>{sfx('tap');goStep(step===3?2:step>1?(done?step:step-1):1)});
-/* ===== Schneeball-Wurfspiel ===== */
-const tossZone=$('tossZone'),rack=$('rack'),jarEls=[...document.querySelectorAll('.jar')],tossStatus=$('tossStatus');
+/* ===== Dosenwerfen mit Schneeball ===== */
+const tossZone=$('tossZone'),rack=$('rack'),cansBox=$('cans'),standImg=$('stand'),tossStatus=$('tossStatus');
 const heldG=document.createElement('img');heldG.className='held-gurke';heldG.src='schnee-hand.webp';heldG.alt='';heldG.hidden=true;heldG.setAttribute('aria-hidden','true');heldG.draggable=false;document.body.appendChild(heldG);
-let jarsFull=[false,false,false],tossBusy=false,tgrip=null,tossN=0;
-function resetJars(){jarsFull=[false,false,false];tossBusy=false;tgrip=null;tossN=0;heldG.hidden=true;rack.hidden=false;rack.classList.remove('hide');jarEls.forEach(j=>{j.classList.remove('full','wob','rimhit');j.disabled=false});field.querySelectorAll('.hat-lying').forEach(x=>x.remove());tossStatus.textContent=''}
-const jarGeom=j=>{const r=j.querySelector('.je').getBoundingClientRect();return{cx:r.left+r.width/2,my:r.top+r.height*.08,w:r.width,h:r.height,top:r.top,bot:r.bottom}};
-const noiseHit=(f0,q,vol,dur)=>{if(!ac||!soundOn)return;const t=ac.currentTime+.01;const len=Math.floor(ac.sampleRate*dur),buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.2);
-  const n=ac.createBufferSource();n.buffer=buf;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=f0;f.Q.value=q;const g=ac.createGain();g.gain.value=vol;n.connect(f);f.connect(g);g.connect(master);n.start(t)};
-const splatS=()=>{noiseHit(1800,.8,.75,.22);if(!ac||!soundOn)return;const t=ac.currentTime+.01,o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(240,t);o.frequency.exponentialRampToValueAtTime(80,t+.1);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.35,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+.14);o.connect(g);g.connect(master);o.start(t);o.stop(t+.16)};
+// pyramid 3-2-1; can k = {r,i}
+const CANS=[];[[0,0],[0,1],[0,2],[1,0],[1,1],[2,0]].forEach(([r,i],k)=>{const im=document.createElement('img');im.src='dose.webp';im.alt='';im.className='can';im.draggable=false;cansBox.appendChild(im);CANS.push({r,i,el:im,down:false})});
+let tossBusy=false,tgrip=null,tossN=0,G={};window.__CANS=CANS;
+const layout=()=>{const W=field.clientWidth,H=field.clientHeight;const sw=W*.98,sh=sw*380/600,st=H-sh-2;const cw=Math.round(W*.08),ch=cw*221/140,plankTop=st+sh*.632;
+  G={W,H,cw,ch,plankTop,cx:W/2,ground:H-6};
+  standImg.style.width=Math.round(sw)+'px';standImg.style.left=Math.round(W/2-sw/2)+'px';standImg.style.top=Math.round(st)+'px';
+  CANS.forEach(c=>{if(c.down)return;const n=3-c.r,x=G.cx+(c.i-(n-1)/2)*cw*1.03,y=plankTop-(c.r+1)*ch;c.x=x;c.y=y;c.el.style.width=cw+'px';c.el.style.height=ch+'px';c.el.style.left=(x-cw/2)+'px';c.el.style.top=y+'px'})};
+addEventListener('resize',()=>{if(!tossBusy)layout()});
+function resetJars(){tossBusy=false;tgrip=null;tossN=0;heldG.hidden=true;rack.hidden=false;rack.classList.remove('hide');CANS.forEach(c=>{c.down=false;c.el.getAnimations().forEach(a=>a.cancel());c.el.style.transform='';c.el.classList.remove('wob')});tossStatus.textContent='';requestAnimationFrame(layout)}
+const noiseHit=(f0,q,vol,dur,type='lowpass')=>{if(!ac||!soundOn)return;const t=ac.currentTime+.01;const len=Math.floor(ac.sampleRate*dur),buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.2);
+  const n=ac.createBufferSource();n.buffer=buf;const f=ac.createBiquadFilter();f.type=type;f.frequency.value=f0;f.Q.value=q;const g=ac.createGain();g.gain.value=vol;n.connect(f);f.connect(g);g.connect(master);n.start(t)};
+const clank=(v=1,p=1)=>{noiseHit(3000,.7,.35*v,.12,'highpass');if(!ac||!soundOn)return;const t=ac.currentTime+.01;[[520,.22],[1310,.12],[2470,.07],[3630,.04]].forEach(([fr,a])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=fr*p*(1+(Math.random()-.5)*.04);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(a*v,t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+.45);o.connect(g);g.connect(master);o.start(t);o.stop(t+.5)})};
 const puffS=(v=1)=>noiseHit(900,.6,.45*v,.18);
-const plop=splatS;
+const plop=()=>clank(1);
 const snowBurst=(x,y,n=12,spread=1.8,up=1)=>{if(reduce)return;for(let i=0;i<n;i++){const d=document.createElement('span');d.className='snowp';const sz=3+Math.random()*6;d.style.width=d.style.height=sz+'px';document.body.appendChild(d);const a=-Math.PI/2+(Math.random()-.5)*spread*1.6,v=(14+Math.random()*30)*up;
   const an=d.animate([{transform:`translate(${x}px,${y}px)`,opacity:1},{transform:`translate(${x+Math.cos(a)*v}px,${y+Math.sin(a)*v}px)`,opacity:1,offset:.45},{transform:`translate(${x+Math.cos(a)*v*1.4}px,${y+18}px)`,opacity:0}],{duration:560+Math.random()*200,easing:'cubic-bezier(.2,.6,.4,1)'});an.onfinish=()=>d.remove()}};
-const T=(x,y,r,s=1)=>`translate(${x-20}px,${y-20}px) rotate(${r}deg) scale(${s})`;
+const BS=54;const T=(x,y,r,s=1)=>`translate(${x-BS/2}px,${y-BS/2}px) rotate(${r}deg) scale(${s})`;
 const sprite=()=>{const p=document.createElement('img');p.src='ball.webp';p.alt='';p.className='fly-gurke';document.body.appendChild(p);return p};
-const flyHat=(g,side)=>{if(reduce||!document.body.animate)return;const h=document.createElement('img');h.src='hut.webp';h.alt='';h.className='fly-hat';document.body.appendChild(h);
-  const x0=g.cx-17,y0=g.top+g.h*.02,dx=side*(40+Math.random()*25);
-  const an=h.animate([{transform:`translate(${x0}px,${y0}px) rotate(0deg)`},{transform:`translate(${x0+dx*.5}px,${y0-46}px) rotate(${side*160}deg)`,offset:.35},{transform:`translate(${x0+dx}px,${g.bot-14}px) rotate(${side*330}deg)`,offset:.82},{transform:`translate(${x0+dx*1.08}px,${g.bot-20}px) rotate(${side*345}deg)`,offset:.9},{transform:`translate(${x0+dx*1.12}px,${g.bot-14}px) rotate(${side*350}deg)`}],{duration:1400,easing:'cubic-bezier(.3,.1,.55,1)',fill:'forwards'});
-  setTimeout(()=>puffS(.5),1150);an.onfinish=()=>{const fr=field.getBoundingClientRect(),r=h.getBoundingClientRect();const k=document.createElement('img');k.src='hut.webp';k.alt='';k.className='hat-lying';k.style.left=(x0+dx*1.12-fr.left)+'px';k.style.top=(g.bot-14-fr.top)+'px';k.style.width='34px';k.style.transform=`rotate(${side*350}deg)`;field.appendChild(k);h.remove()}};
-// modes: hit | past | short
-const flyBall=(from,g,mode,side,cb)=>{
+const standing=()=>CANS.filter(c=>!c.down);
+const supportsOf=c=>c.r===0?[]:CANS.filter(o=>o.r===c.r-1&&(o.i===c.i||o.i===c.i+1));
+// fall a can; dir -1/1; strength 0..1
+const knock=(c,dir,str,delay)=>{c.down=true;setTimeout(()=>{
+  let fx=c.x+dir*(G.W*(.12+Math.random()*.3));fx=Math.max(G.ch*.6,Math.min(G.W-G.ch*.6,fx));const gx=fx-c.x,landY=G.ground-G.cw/2-(c.y+G.ch/2)-Math.random()*6;const rot=dir*(86+Math.random()*10)+(Math.random()<.5?0:180);
+  const up=-(25+40*str);
+  const an=c.el.animate([{transform:'translate(0,0) rotate(0deg)'},{transform:`translate(${gx*.35}px,${up}px) rotate(${rot*.45}deg)`,offset:.3},{transform:`translate(${gx*.9}px,${landY}px) rotate(${rot}deg)`,offset:.82},{transform:`translate(${gx*.96}px,${landY-7}px) rotate(${rot+dir*6}deg)`,offset:.9},{transform:`translate(${gx}px,${landY}px) rotate(${rot+dir*8}deg)`}],{duration:720+Math.random()*160,easing:'cubic-bezier(.3,.1,.5,1)',fill:'forwards'});
+  setTimeout(()=>clank(.45,.8+Math.random()*.3),560);
+},delay)};
+const collapse=(dirBase)=>{let changed=true,d=1,list=[];while(changed){changed=false;standing().forEach(c=>{const sup=supportsOf(c);if(sup.length&&sup.some(s=>s.down)){knock(c,Math.random()<.7?(dirBase||1):-(dirBase||1),.35,110*d+Math.random()*60);changed=true;list.push(c)}});d++}return list};
+const flyBall=(from,tx,ty,mode,cb)=>{
   if(reduce||!document.body.animate){cb();return}
-  const p=sprite(),spin=side*(200+Math.random()*120);
-  const apex=Math.min(from.y,g.top)-Math.max(60,(from.y-g.top)*.28);
-  let fr,dur,ev=[];
-  if(mode==='hit'){const tx=g.cx,ty=g.top+g.h*.73;
-    fr=[{transform:T(from.x,from.y,0,1.15)},{transform:T((from.x+tx)/2,apex,spin*.5,.95),offset:.5},{transform:T(tx,ty,spin,.8),offset:.97},{transform:T(tx,ty,spin,1.1),opacity:0}];dur=640;
-  }else if(mode==='past'){const sx=g.cx+side*g.w*.62,sy=g.top+g.h*.42,lx=g.cx+side*g.w*1.05,ly=g.bot-6;
-    fr=[{transform:T(from.x,from.y,0,1.15)},{transform:T((from.x+sx)/2,apex,spin*.5,.95),offset:.45},{transform:T(sx,sy,spin*.8,.82),offset:.7},{transform:T(lx,ly,spin*1.1,.78),offset:.92},{transform:T(lx,ly,spin*1.1,1),opacity:0}];dur=900;ev=[[.92,()=>{puffS(.8);snowBurst(lx,ly,9,1.2,.7)}]];
-  }else{const lx=g.cx+side*g.w*.15,ly=g.bot+4;
-    fr=[{transform:T(from.x,from.y,0,1.15)},{transform:T((from.x+lx)/2,Math.min(from.y,ly)-Math.max(45,(from.y-ly)*.35),spin*.5,.95),offset:.55},{transform:T(lx,ly,spin*.9,.85),offset:.9},{transform:T(lx,ly,spin*.9,1.05),opacity:0}];dur=760;ev=[[.9,()=>{puffS(1);snowBurst(lx,ly,10,1.4,.8)}]];}
+  const p=sprite(),spin=(tx<from.x?-1:1)*(220+Math.random()*120);
+  const apex=Math.min(from.y,ty)-Math.max(55,(from.y-ty)*.3);
+  let fr,dur;
+  if(mode==='hit'){fr=[{transform:T(from.x,from.y,0,1.2)},{transform:T((from.x+tx)/2,apex,spin*.5,.95),offset:.5},{transform:T(tx,ty,spin,.46),offset:.97},{transform:T(tx,ty,spin,.66),opacity:0}];dur=620}
+  else{const ex=tx+(tx-from.x)*.25,ey=ty-24;fr=[{transform:T(from.x,from.y,0,1.2)},{transform:T((from.x+tx)/2,apex,spin*.5,.95),offset:.5},{transform:T(tx,ty,spin,.5),offset:.8},{transform:T(ex,ey+4,spin*1.2,.35),opacity:.0}];dur=760}
   whoosh(true);
   const an=p.animate(fr,{duration:dur,easing:'cubic-bezier(.3,.08,.6,1)',fill:'forwards'});
-  ev.forEach(([f,fn])=>setTimeout(fn,dur*f));
   an.onfinish=()=>{p.remove();cb()};
 };
-const nearestEmpty=x=>{let best=-1,bd=1e9;jarEls.forEach((j,k)=>{if(jarsFull[k])return;const d=Math.abs(jarGeom(j).cx-x);if(d<bd){bd=d;best=k}});return best};
 const throwGurke=(from,aimX)=>{
   if(done||tossBusy)return;
-  const i=nearestEmpty(aimX);if(i<0)return;
+  if(!standing().length)return;
   tossN++;tossBusy=true;msg.textContent='';rack.classList.add('hide');
-  const mode=tossN===1?'past':tossN===3?'short':'hit';
-  const j=jarEls[i],g=jarGeom(j);
-  const side=aimX<g.cx?-1:1;
-  flyBall(from,g,mode,side,()=>{
+  const fr=field.getBoundingClientRect();
+  const x=aimX-fr.left+(Math.random()-.5)*G.cw*.7; // field coords with a little spread
+  const tol=G.cw*.5+BS*.46*.3;
+  let cand=standing().filter(c=>Math.abs(x-c.x)<tol);
+  let hit=null;if(cand.length){const minR=Math.min(...cand.map(c=>c.r));cand=cand.filter(c=>c.r===minR);hit=cand.sort((a,b)=>Math.abs(x-a.x)-Math.abs(x-b.x))[0]}
+  const tx=fr.left+(hit?hit.x+(x-hit.x)*.4:x),ty=fr.top+(hit?hit.y+G.ch*.45:G.plankTop-G.ch*1.6);
+  flyBall(from,tx,ty,hit?'hit':'miss',()=>{
     tossBusy=false;rack.classList.remove('hide');
-    if(mode!=='hit'){const m=mode==='past'?'Knapp vorbei! Nochmal.':'Zu kurz! Mehr Schwung.';msg.textContent=m;tossStatus.textContent=m;
-      if(mode==='short'&&!$('pola').classList.contains('sad')){wSet('sad','sad');playSample('dsad',.12);wTimer=setTimeout(()=>{if(!done)wSet('watch','')},1700)}return}
-    jarsFull[i]=true;const n=jarsFull.filter(Boolean).length;
-    j.classList.remove('wob');void j.offsetWidth;j.classList.add('full','wob');j.disabled=true;splatS();snowBurst(g.cx,g.top+g.h*.73,14,2,1);flyHat(g,side);
-    tossStatus.textContent=n+' von 3 Schneemännern getroffen.';
-    if(n===3){rack.hidden=true;setTimeout(reveal,1550);return}
+    if(!hit){const m=tossN===1?'Daneben! Ziel genauer.':'Daneben! Nochmal.';msg.textContent=m;tossStatus.textContent=m;puffS(.4);
+      if(!$('pola').classList.contains('sad')){wSet('sad','sad');playSample('dsad',.12);wTimer=setTimeout(()=>{if(!done)wSet('watch','')},1700)}return}
+    clank(1);snowBurst(tx,ty,14,2,1);
+    const dir=x<hit.x?1:-1;knock(hit,dir===0?1:dir,1,0);
+    const more=collapse(dir);
+    const left=standing().length,n=1+more.length;
+    const m=left?(n===1?'Eine Dose runter! Noch '+left+'.':n+' Dosen runter! Noch '+left+'.'):'';
+    msg.textContent=m;tossStatus.textContent=m||'Alle Dosen sind runter.';
+    if(!left){rack.hidden=true;setTimeout(reveal,1400);return}
     wSet('happy','happy');if(!playSample('dhappy',.12))playSample('hop',.025,1.1);wTimer=setTimeout(()=>{if(!done)wSet('watch','')},1700);
   });
 };
-const rackPoint=()=>{const r=rack.querySelector('img').getBoundingClientRect();return{x:r.left+r.width*.2,y:r.top+r.height*.1}};
-const handAt=(pt,tilt=0)=>{heldG.style.transform=`translate(${pt.x}px,${pt.y}px) translate(-20%,-10%) rotate(${tilt}deg)`};
+const rackPoint=()=>{const r=rack.querySelector('img').getBoundingClientRect();return{x:r.left+r.width*.25,y:r.top+r.height*.12}};
+const handAt=(pt,tilt=0)=>{heldG.style.transform=`translate(${pt.x}px,${pt.y}px) translate(-25%,-12%) rotate(${tilt}deg)`};
 const recG=e=>{const pt={x:e.clientX,y:e.clientY,time:e.timeStamp};const last=tgrip.pts.at(-1);tgrip.pts=tgrip.pts.filter(q=>pt.time-q.time<=180);if(!tgrip.pts.length&&last)tgrip.pts.push({...last,time:pt.time-120});tgrip.pts.push(pt);return pt};
 const endGrip=()=>{tgrip=null;heldG.hidden=true;if(!tossBusy)rack.classList.remove('hide')};
 tossZone.addEventListener('pointerdown',e=>{
   if(done||tossBusy||tgrip||e.button!==0)return;
   if(soundOn&&!music&&typeof startMusic==='function')startMusic('scratch');
-  tgrip={id:e.pointerId,pts:[],jar:e.target.closest&&e.target.closest('.jar')};
+  tgrip={id:e.pointerId,pts:[]};
   if(e.cancelable)e.preventDefault();
   try{tossZone.setPointerCapture(e.pointerId)}catch(_){}
   rack.classList.add('hide');handAt(recG(e));heldG.hidden=false;
@@ -784,19 +798,20 @@ tossZone.addEventListener('pointerdown',e=>{
 tossZone.addEventListener('pointermove',e=>{if(!tgrip||tgrip.id!==e.pointerId)return;const prev=tgrip.pts.at(-1),pt=recG(e);handAt(pt,Math.max(-18,Math.min(18,(pt.x-prev.x)*.8)))});
 tossZone.addEventListener('pointerup',e=>{
   if(!tgrip||tgrip.id!==e.pointerId)return;
-  const end=recG(e),tapJar=tgrip.jar,pts=tgrip.pts;
+  const end=recG(e),pts=tgrip.pts;
   const first=pts.find(q=>q.y-end.y>=10&&end.time-q.time<=180);
   endGrip();
-  if(!first){const moved=Math.hypot(end.x-pts[0].x,end.y-pts[0].y);if(tapJar&&moved<12)throwGurke(rackPoint(),jarGeom(tapJar).cx);return}
+  if(!first)return;
   const up=first.y-end.y,el=Math.max(24,end.time-first.time);
   if(up/el<.05)return;
-  const my=jarGeom(jarEls[0]).my;
+  const fr=field.getBoundingClientRect(),my=fr.top+G.plankTop-G.ch*1.5;
   const heading=Math.max(-1.6,Math.min(1.6,(end.x-first.x)/Math.max(up,18)));
   const aimX=end.x+heading*Math.max(30,end.y-my);
-  throwGurke({x:end.x,y:Math.max(end.y,my+60)},aimX);
+  throwGurke({x:end.x,y:Math.max(end.y,my+80)},aimX);
 });
 for(const n of ['pointercancel','lostpointercapture'])tossZone.addEventListener(n,e=>{if(tgrip&&tgrip.id===e.pointerId)endGrip()});
-jarEls.forEach(j=>j.addEventListener('click',e=>{if(e.detail!==0)return;throwGurke(rackPoint(),jarGeom(j).cx)}));
+tossZone.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();const s=standing();if(!s.length)return;const c=s.sort((a,b)=>a.r-b.r)[0],fr=field.getBoundingClientRect();throwGurke(rackPoint(),fr.left+c.x)});
+requestAnimationFrame(layout);setTimeout(layout,300);
 const start=()=>{if(won){phase='win';showPrize();}else setRound(1);};
 if(document.readyState==='complete')start();else addEventListener('load',start);
 new ResizeObserver(()=>{if(!done&&!won&&!game.hidden&&symbols.children.length)paintFoil()}).observe(field);
