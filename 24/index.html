@@ -385,7 +385,7 @@ body.won .dish{aspect-ratio:1/1;height:auto!important}
     <div class="prize" id="prize" hidden>
       <div class="dishwrap"><img class="dish" src="spa.webp" alt="Simon und Dorsa im Bademantel auf den Liegen in der Therme" style="object-position:50% 50%"></div>
       <h2 style="font-size:clamp(22px,6.6vw,28px);white-space:nowrap">Spa-Tag</h2>
-      <p class="sub4">in der SaarowTherme am Scharmützelsee ♨️</p>
+      <p class="sub4">in der SaarowTherme (Brandenburg) ♨️</p>
       <div class="pick">
         <p class="q">Wann gehen wir in die Therme?</p>
         <p class="ask" id="ask">Datum auswählen</p>
@@ -424,7 +424,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
 const field=$('field'),foil=$('foil'),symbols=$('symbols'),msg=$('msg'),again=$('again'),claim=$('claim'),lastEl=$('last'),game=$('game'),prize=$('prize'),top=$('top'),sub=$('sub');
 const fx=foil.getContext('2d');
-const KEY='advent-24-v5';
+const KEY='advent-24-v6';
 const SF='-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Inter,system-ui,sans-serif';
 
 const gift='<div class="sym"><div class="giftwrap"><img class="gift" src="geschenk-gold.png" alt="Geschenk"><span class="shine"></span></div></div>';
@@ -518,7 +518,7 @@ claim.addEventListener('click',()=>{if(revealing)return;revealing=true;
 
 /* date pick: own calendar, spa day from January 2027 */
 const ok=$('ok'),cal=$('cal'),grid=$('grid');
-const MIN=new Date(2027,0,9),MAXM=new Date(2028,0,1),MAXD=new Date(2027,11,31);
+const MIN=new Date(2027,0,9),MAXM=new Date(2028,0,1),MAXD=new Date(2027,11,31);const BLK0=new Date(2027,0,20),BLK1=new Date(2027,1,14);
 let view=new Date(2027,0,1),chosen=null;
 try{const d=localStorage.getItem(KEY+'-date');if(d){const [y,m,dd]=d.split('-');chosen=new Date(+y,+m-1,+dd);view=new Date(+y,+m-1,1)}}catch(e){}
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -530,7 +530,7 @@ const renderCal=()=>{
   const first=(new Date(view.getFullYear(),view.getMonth(),1).getDay()+6)%7,days=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
   for(let k=0;k<first;k++)h+='<span></span>';
   for(let dd=1;dd<=days;dd++){const d=new Date(view.getFullYear(),view.getMonth(),dd);
-    const sel=chosen&&iso(chosen)===iso(d);h+='<button type="button" data-d="'+iso(d)+'"'+(d<MIN||d>MAXD?' disabled':'')+(sel?' class="sel"':'')+'>'+dd+'</button>'}
+    const sel=chosen&&iso(chosen)===iso(d);h+='<button type="button" data-d="'+iso(d)+'"'+(d<MIN||d>MAXD||(d>=BLK0&&d<=BLK1)?' disabled':'')+(sel?' class="sel"':'')+'>'+dd+'</button>'}
   grid.innerHTML=h;
 };
 grid.addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b||b.disabled)return;
